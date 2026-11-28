@@ -1,0 +1,19 @@
+---
+/**
+ * RelatedLinks - hand-picked "Related guides" cards for one page.
+ * Uses the .more grid from styles/guide.css, so import that on the page.
+ * Usage: <RelatedLinks links={[['/tally', 'Tally e-invoicing guide', 'Short description']]} />
+ */
+export interface Props {
+  title?: string;
+  links: [href: string, label: string, desc: string][];
+}
+const { title = 'Related guides & articles', links } = Astro.props;
+---
+
+<section class="wide">
+  <h2>{title}</h2>
+  <div class="more">
+    {links.map(([href, label, desc]) => <a href={href}>{label}<span>{desc}</span></a>)}
+  </div>
+</section>

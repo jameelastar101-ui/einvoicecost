@@ -185,10 +185,10 @@ import { WA, PRICES, SOFTWARE as SW, CONNECTOR_SUB, fmt, price } from "../config
           <p class="handle-big">We handle it<br>for you.</p></td>`;
       body += `</tr>`;
     }
-    body += `<tr class="ctarow"><td></td>${CK.map((k,i)=> td(i, `<a class="mini ${SW[k].own ? "line" : "solid"}" id="cl-${k}" href="#" target="_blank" rel="noopener">${ctaLabel(k)}</a><a class="glink" href="${SW[k].guide}">Full guide →</a>`)).join("")}</tr>`;
+    body += `<tr class="ctarow"><td></td>${CK.map((k,i)=> td(i, `<a class="mini ${SW[k].own ? "line" : "solid"}" id="cl-${k}" href="#" target="_blank" rel="noopener">${ctaLabel(k)}</a><a class="glink" href="${SW[k].guide}">${SW[k].name} guide&nbsp;→</a>`)).join("")}</tr>`;
     body += "</tbody>";
     t.innerHTML = cols + grp + names + body;
-    $("cmpCards").innerHTML = ORDER.map(k => `<div class="mc"><div class="mc-head"><span class="mc-name">${SW[k].name}</span><span class="badge ${SW[k].own ? "own" : "need"}">${SW[k].own ? "Built-in" : "Needs an ASP"}</span></div><div class="mc-tot"><div><p class="lab">First year</p><p class="mval"><small>AED</small><span id="mfy-${k}">0</span></p>${SW[k].other ? '<p class="plus">+ connector price</p>' : ""}</div><div><p class="lab">Every year after</p><p class="mval"><small>AED</small><span id="mny-${k}">0</span></p></div></div><p class="mc-note" id="mnote-${k}"></p><div class="mc-cta"><a class="mini ${SW[k].own ? "line" : "solid"}" id="ml-${k}" href="#" target="_blank" rel="noopener">${ctaLabel(k)}</a><a class="glink" href="${SW[k].guide}">Full guide →</a></div></div>`).join("");
+    $("cmpCards").innerHTML = ORDER.map(k => `<div class="mc"><div class="mc-head"><span class="mc-name">${SW[k].name}</span><span class="badge ${SW[k].own ? "own" : "need"}">${SW[k].own ? "Built-in" : "Needs an ASP"}</span></div><div class="mc-tot"><div><p class="lab">First year</p><p class="mval"><small>AED</small><span id="mfy-${k}">0</span></p>${SW[k].other ? '<p class="plus">+ connector price</p>' : ""}</div><div><p class="lab">Every year after</p><p class="mval"><small>AED</small><span id="mny-${k}">0</span></p></div></div><p class="mc-note" id="mnote-${k}"></p><div class="mc-cta"><a class="mini ${SW[k].own ? "line" : "solid"}" id="ml-${k}" href="#" target="_blank" rel="noopener">${ctaLabel(k)}</a><a class="glink" href="${SW[k].guide}">${SW[k].name} guide&nbsp;→</a></div></div>`).join("");
 
     // column hover + select
     const colOf = el => { const m = (el.className.match(/\bc(\d)\b/)||[])[1]; return m === undefined ? -1 : +m; };

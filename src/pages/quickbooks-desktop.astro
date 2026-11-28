@@ -1,6 +1,7 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
 import '../styles/guide.css';
 import PriceBox from '../components/PriceBox.astro';
 import PriceTable from '../components/PriceTable.astro';
@@ -95,6 +96,8 @@ const breadcrumbs = [
       <p class="small"><a href="/blog/uae-e-invoicing-cost#formula">See how the price is calculated →</a></p>
       <p class="small">More than 10,000 invoices a year? <a id="bigWa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a> for a price. The yearly fees are paid in advance.</p>
       <p class="small">Your QuickBooks Desktop licence is separate and not included.</p>
+      <p class="callout">Try your invoice count in the <a href="/">UAE e-invoicing cost calculator</a>, or read our <a href="/blog/uae-e-invoicing-cost">UAE e-invoicing software cost comparison</a>. Trading or wholesale business? See <a href="/blog/uae-e-invoicing-small-traders">UAE e-invoicing for small traders</a> and the <a href="/blog/quickbooks-desktop-e-invoicing-uae-guide">QuickBooks Desktop e-invoicing guide</a>. On the cloud version? See <a href="/quickbooks-online">QuickBooks Online e-invoicing</a>.</p>
+      <p class="callout">Want to avoid connector and platform fees? <a href="/tally">Tally</a>, <a href="/zoho-books">Zoho Books</a> and <a href="/wafeq">Wafeq</a> are their own ASPs. Their software costs are separate, and moving your data is a one-time cost.</p>
     </section>
     <section id="covers">
       <h2>What do the fees cover?</h2>
@@ -158,6 +161,17 @@ const breadcrumbs = [
       <h2>E-invoicing cost for other software</h2>
       <div class="more"><a href="/quickbooks-online">QuickBooks Online<span>Needs an ASP</span></a><a href="/excel">Excel / no software<span>Needs an ASP</span></a><a href="/zoho-books">Zoho Books<span>Built-in ASP</span></a><a href="/tally">Tally Prime<span>Built-in ASP</span></a><a href="/wafeq">Wafeq<span>Built-in ASP</span></a><a href="/other-software">Other software<span>Get a price</span></a><a href="/#compare">Compare all<span>Side by side</span></a></div>
     </section>
+    <RelatedLinks links={[
+      ['/','UAE e-invoicing cost calculator','Your exact price by software and invoice count'],
+      ['/blog/uae-e-invoicing-cost','UAE e-invoicing cost guide','Prices by software, formula and examples'],
+      ['/blog/quickbooks-desktop-e-invoicing-uae-guide','QuickBooks Desktop e-invoicing UAE guide','Editions, costs and setup by business type'],
+      ['/blog/quickbooks-online-vs-other-software-uae-e-invoicing','QuickBooks Online vs Zoho, Tally and Wafeq','3-year costs and when to stay or switch'],
+      ['/blog/uae-e-invoicing-small-traders','UAE e-invoicing for small traders','Deadlines, rules and software choices'],
+      ['/quickbooks-online','QuickBooks Online e-invoicing','Price and setup with a connector'],
+      ['/tally','Tally e-invoicing','Built-in ASP: TSS costs and setup steps'],
+      ['/zoho-books','Zoho Books e-invoicing','Built-in ASP: packs and setup steps'],
+      ['/wafeq','Wafeq e-invoicing','Built-in ASP: plans and setup steps'],
+    ]} />
     <SiteFooter />
   </main>
   <div class="dock">

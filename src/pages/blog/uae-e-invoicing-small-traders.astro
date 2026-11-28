@@ -2,6 +2,7 @@
 import SiteFooter from '../../components/SiteFooter.astro';
 import RelatedGuides from '../../components/RelatedGuides.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 import '../../styles/guide.css';
 import '../../styles/blog.css';
 import { PRICES as P, WA, fmt, aed, price } from '../../config/prices.js';
@@ -132,7 +133,7 @@ const toc = [
       <p>The main factor is the type of customer you sell to.</p>
 
       <h3 class="sm">Wholesale traders</h3>
-      <p>Yes. Wholesalers usually sell to other businesses, so their B2B invoices fall within the rules. Imagine you import mobile phone accessories and sell them to phone shops, electronics retailers, online stores, corporate purchasing departments and other distributors. These sales need structured e-invoices once the rules become mandatory for you. Keep customer records correct: company names, addresses and tax identification details.</p>
+      <p>Yes. Wholesalers usually sell to other businesses, so their B2B invoices fall within the rules. Imagine you import mobile phone accessories and sell them to phone shops, electronics retailers, online stores, corporate purchasing departments and other distributors. These sales need structured e-invoices once the rules become mandatory for you. Keep customer records correct: company names, addresses and tax identification details. Many trading firms run <a href="/tally">TallyPrime</a>, <a href="/zoho-books">Zoho Books</a> or <a href="/quickbooks-desktop">QuickBooks Desktop</a>.</p>
       <p><b>Returns.</b> If a customer buys 100 phone chargers and returns 10 damaged ones, you cannot simply change the original invoice. You must issue an electronic credit note through the system.</p>
 
       <h3 class="sm">Retail shops</h3>
@@ -149,7 +150,7 @@ const toc = [
       <p>A customer who buys two coffees gets a normal consumer receipt. A company that orders 100 lunch boxes for a training session gets an invoice, and that invoice must follow the e-invoicing rules. Restaurants that supply food to offices, schools or hotels should prepare for B2B e-invoicing.</p>
 
       <h3 class="sm">Maintenance and repair businesses</h3>
-      <p>Yes, when they serve businesses or government entities. An AC technician repairing a unit in a private villa issues a B2C receipt. The same technician repairing several units in an office building must issue an e-invoice. This also applies to plumbing, electrical, cleaning, painting, building maintenance, pest control and equipment repair businesses.</p>
+      <p>Yes, when they serve businesses or government entities. An AC technician repairing a unit in a private villa issues a B2C receipt. The same technician repairing several units in an office building must issue an e-invoice. This also applies to plumbing, electrical, cleaning, painting, building maintenance, pest control and equipment repair businesses. If you bill by progress certificate, read <a href="/blog/uae-e-invoicing-contractors">UAE e-invoicing for contractors</a>.</p>
 
       <h3 class="sm">Free Zone businesses</h3>
       <p>No exemption. A small electronics trader in JAFZA or SAIF Zone that sells to mainland UAE businesses must follow the e-invoicing rules for those B2B sales, with the same deadlines as a mainland shop.</p>
@@ -172,7 +173,8 @@ const toc = [
       <p>Your current billing software can make the change easy or hard. The right setup depends on the tools you use today.</p>
       <ul class="know">
         <li><b>Zoho Books:</b> you may not need to replace it. Zoho is an ASP itself, so you appoint Zoho on EmaraTax and need no other provider. You need the Professional plan or higher (Free and Standard plans do not include e-invoicing) and a one-time e-invoicing pack. Packs cost about AED 185 for 500 invoices and AED 330 for 1,000. The first 100 invoices are free once. <a href="/zoho-books">Zoho Books guide</a></li>
-        <li><b>QuickBooks Online:</b> creating an invoice in QuickBooks does not make it a compliant UAE e-invoice. QuickBooks is not an ASP, so you need an outside ASP and a connector. Confirm that your version supports the required UAE fields, that invoices can be sent automatically, that received invoices can be processed and what the integration costs. <a href="/quickbooks-online">QuickBooks Online guide</a></li>
+        <li><b>QuickBooks Online:</b> creating an invoice in QuickBooks does not make it a compliant UAE e-invoice. QuickBooks is not an ASP, so you need an outside ASP and a connector. Confirm that your version supports the required UAE fields, that invoices can be sent automatically, that received invoices can be processed and what the integration costs. <a href="/quickbooks-online">QuickBooks Online guide</a>. On the desktop version, see the <a href="/quickbooks-desktop">QuickBooks Desktop guide</a>.</li>
+        <li><b>Wafeq:</b> it is an ASP itself, so you need no outside ASP. E-invoicing is included in paid plans, from AED 690 a year. <a href="/wafeq">Wafeq guide</a></li>
         <li><b>Xero:</b> check its UAE e-invoicing plans before changing systems. Confirm it can create the structured invoice data, connect to an approved ASP and support credit notes and incoming supplier invoices. If a separate integration is needed, ask about cost and setup. <a href="/other-software">Other software guide</a></li>
         <li><b>TallyPrime:</b> it is an ASP itself, with e-invoicing built in. You need no outside ASP, connector or platform fee, and there is no per-invoice fee while your TSS subscription is active (TSS Silver renewal is about AED 468 a year). Keep TSS active, run a current version, start the ASP appointment from inside TallyPrime and clean up customer TRNs and item VAT codes. <a href="/tally">TallyPrime guide</a></li>
         <li><b>Sage 50 and other desktop software:</b> older versions may not support direct e-invoice transmission. Ask your provider whether a UAE connector exists before replacing anything. A building materials trader on Sage 50, for example, may need a supported version or another compatible platform.</li>
@@ -260,7 +262,7 @@ const toc = [
         <tr><td>Zoho Books, TallyPrime, Wafeq (built in)</td><td class="txt">No ASP, connector or platform fee. Setup free if you do it yourself, or {aed(P.help)} if we do it.</td><td class="txt">Software costs only</td></tr>
       </tbody></table></div>
       <p>Above {N0} invoices you pay AED {perExtra} for each extra invoice, with no slabs. Invoices you receive from suppliers are not counted. A small trading business using Excel with 300 invoices a year pays {aed(first('excel'))} in the first year and {aed(every('excel'))} a year after.</p>
-      <p class="callout">See the <a href="/blog/uae-e-invoicing-cost">complete UAE e-invoicing cost guide</a> for the price formula and worked examples, or use the <a href="/">einvoicecost.ae calculator</a> for your exact price.</p>
+      <p class="callout">See the <a href="/blog/uae-e-invoicing-cost">full UAE e-invoicing cost guide</a> for the price formula and worked examples, or use the <a href="/">einvoicecost.ae calculator</a> for your exact price.</p>
     </section>
 
     <section id="prepare">
@@ -313,6 +315,17 @@ const toc = [
       </ul>
       <p class="small">Prices on this page are einvoicecost.ae prices, checked on {UPDATED}. This guide is general information, not tax or legal advice. Rules can change, so always check the latest updates from the UAE Ministry of Finance and the Federal Tax Authority (FTA).</p>
     </section>
+
+    <RelatedLinks title="Related guides & tools" links={[
+      ['/','UAE e-invoicing cost calculator','Your exact price by software and invoice count'],
+      ['/blog/uae-e-invoicing-cost','UAE e-invoicing cost guide','Prices by software, formula and examples'],
+      ['/tally','Tally e-invoicing','Built-in ASP: TSS costs and setup steps'],
+      ['/zoho-books','Zoho Books e-invoicing','Built-in ASP: packs and setup steps'],
+      ['/wafeq','Wafeq e-invoicing','Built-in ASP: plans and setup steps'],
+      ['/quickbooks-desktop','QuickBooks Desktop e-invoicing','Price and setup with a connector'],
+      ['/excel','Excel e-invoicing','Upload a template, no connector'],
+      ['/blog/uae-e-invoicing-contractors','UAE e-invoicing for contractors','Retention, IPCs and variation orders'],
+    ]} />
 
     <RelatedGuides current="uae-e-invoicing-small-traders" />
 

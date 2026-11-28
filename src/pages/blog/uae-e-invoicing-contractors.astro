@@ -2,6 +2,7 @@
 import SiteFooter from '../../components/SiteFooter.astro';
 import RelatedGuides from '../../components/RelatedGuides.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
 import '../../styles/guide.css';
 import '../../styles/blog.css';
 import { PRICES as P, WA, fmt, aed, price, invoiceFee } from '../../config/prices.js';
@@ -197,7 +198,7 @@ New e-invoice (net)       = 180,000 + VAT 5% 9,000 = 189,000</p><p class="xans">
       <p>E-invoicing works in both directions. Your ASP also <b>receives</b> the e-invoices your subcontractors and suppliers send you.</p>
       <ul class="know">
         <li><b>Collect IDs early.</b> Ask each subcontractor and supplier for its TIN, TRN and Peppol ID, and each client for the same.</li>
-        <li><b>Dates differ.</b> A subcontractor under AED 50 million revenue goes live on 1 July 2027. A main contractor of AED 50 million or more goes live on 1 January 2027. Ask each subcontractor when it will start issuing e-invoices.</li>
+        <li><b>Dates differ.</b> A subcontractor under AED 50 million revenue goes live on 1 July 2027. A main contractor of AED 50 million or more goes live on 1 January 2027. Ask each subcontractor when it will start issuing e-invoices. Smaller suppliers can start with our <a href="/blog/uae-e-invoicing-small-traders">UAE e-invoicing guide for small traders</a>.</li>
         <li><b>Input VAT.</b> Ask your tax adviser how invoices received before a supplier's go-live date, and invoices rejected or missing, should be handled for input VAT recovery.</li>
         <li><b>Check your ASP's counting rule.</b> Some providers count received invoices in your volume. For a main contractor that can be several times the number of invoices it sends.</li>
       </ul>
@@ -205,7 +206,7 @@ New e-invoice (net)       = 180,000 + VAT 5% 9,000 = 189,000</p><p class="xans">
 
     <section id="cost">
       <h2>What it costs</h2>
-      <p>Prices are the same for contractors and everyone else. The full explanation, with all tables, is in our <a href="/blog/uae-e-invoicing-cost">complete UAE e-invoicing price guide</a>. In short:</p>
+      <p>Prices are the same for contractors and everyone else. The full explanation, with all tables, is in our <a href="/blog/uae-e-invoicing-cost">breakdown of UAE e-invoicing implementation costs</a>. In short:</p>
       <div class="formula"><p class="fh">einvoicecost.ae price formula (AED, excl. VAT)</p><pre>{`Invoice fee        = ${fmt(P.feeMin)}                      if n is ${fmt(N0)} or less
                    = ${fmt(P.feeMin)} + ${perExtra} × (n − ${fmt(N0)})   if n is more than ${fmt(N0)}
 
@@ -251,13 +252,13 @@ Every year after = ${fmt(P.platform)} + ${fmt(feeAt(900))} = ${fmt(every('other'
       <h2>Software contractors use</h2>
       <p>Whether your software is an ASP itself decides most of your cost. Software that is not an ASP needs an outside ASP plus a connector or an upload template.</p>
       <div class="tablewrap"><table class="w700"><thead><tr><th>Software</th><th>Is it an ASP?</th><th>Typical user</th><th>Our price, up to {N0} invoices</th></tr></thead><tbody>
-        <tr><td>TallyPrime</td><td>Yes</td><td>Subcontractors, trading and fit-out firms</td><td class="txt">Setup {aed(P.help)}, optional. Needs active TSS.</td></tr>
-        <tr><td>Zoho Books</td><td>Yes</td><td>Small and mid-size contractors</td><td class="txt">Setup {aed(P.help)}, optional. Packs paid to Zoho.</td></tr>
-        <tr><td>Wafeq</td><td>Yes</td><td>Small contractors and subcontractors</td><td class="txt">Setup {aed(P.help)}, optional.</td></tr>
-        <tr><td>QuickBooks Online</td><td>No</td><td>Mid-size contractors</td><td class="txt">{fmt(first('qbo'))} first year, {fmt(every('qbo'))} after</td></tr>
-        <tr><td>QuickBooks Desktop</td><td>No</td><td>Established contractors</td><td class="txt">{fmt(first('qbd'))} first year, {fmt(every('qbd'))} after</td></tr>
-        <tr><td>Excel / no software</td><td>No</td><td>Small subcontractors</td><td class="txt">{fmt(first('excel'))} first year, {fmt(every('excel'))} after</td></tr>
-        <tr><td>SAP, Oracle, Dynamics, Odoo, Sage, Xero, ERPNext</td><td>Usually no</td><td>Larger main contractors</td><td class="txt">{fmt(first('other'))} + connector first year, {fmt(every('other'))} after</td></tr>
+        <tr><td><a href="/tally">TallyPrime</a></td><td>Yes</td><td>Subcontractors, trading and fit-out firms</td><td class="txt">Setup {aed(P.help)}, optional. Needs active TSS.</td></tr>
+        <tr><td><a href="/zoho-books">Zoho Books</a></td><td>Yes</td><td>Small and mid-size contractors</td><td class="txt">Setup {aed(P.help)}, optional. Packs paid to Zoho.</td></tr>
+        <tr><td><a href="/wafeq">Wafeq</a></td><td>Yes</td><td>Small contractors and subcontractors</td><td class="txt">Setup {aed(P.help)}, optional.</td></tr>
+        <tr><td><a href="/quickbooks-online">QuickBooks Online</a></td><td>No</td><td>Mid-size contractors</td><td class="txt">{fmt(first('qbo'))} first year, {fmt(every('qbo'))} after</td></tr>
+        <tr><td><a href="/quickbooks-desktop">QuickBooks Desktop</a></td><td>No</td><td>Established contractors</td><td class="txt">{fmt(first('qbd'))} first year, {fmt(every('qbd'))} after</td></tr>
+        <tr><td><a href="/excel">Excel / no software</a></td><td>No</td><td>Small subcontractors</td><td class="txt">{fmt(first('excel'))} first year, {fmt(every('excel'))} after</td></tr>
+        <tr><td><a href="/other-software">SAP, Oracle, Dynamics, Odoo, Sage, Xero, ERPNext</a></td><td>Usually no</td><td>Larger main contractors</td><td class="txt">{fmt(first('other'))} + connector first year, {fmt(every('other'))} after</td></tr>
       </tbody></table></div>
       <p class="small">Guides: <a href="/quickbooks-online">QuickBooks Online</a> · <a href="/quickbooks-desktop">QuickBooks Desktop</a> · <a href="/excel">Excel</a> · <a href="/zoho-books">Zoho Books</a> · <a href="/tally">Tally</a> · <a href="/wafeq">Wafeq</a> · <a href="/other-software">Other software</a>. Software subscriptions are paid to the software company.</p>
     </section>
@@ -304,6 +305,17 @@ Every year after = ${fmt(P.platform)} + ${fmt(feeAt(900))} = ${fmt(every('other'
       </ul>
       <p class="small">Prices on this page are einvoicecost.ae prices, checked on {UPDATED}. Software plan prices are approximate and set by each software company. This guide is general information, not tax or legal advice. VAT treatment of retention, variations and deductions depends on your contract.</p>
     </section>
+
+    <RelatedLinks title="Related guides & tools" links={[
+      ['/','UAE e-invoicing cost calculator','Your exact price by software and invoice count'],
+      ['/blog/uae-e-invoicing-cost','UAE e-invoicing cost guide','Prices by software, formula and examples'],
+      ['/quickbooks-online','QuickBooks Online e-invoicing','Price and setup with a connector'],
+      ['/zoho-books','Zoho Books e-invoicing','Built-in ASP: packs and setup steps'],
+      ['/wafeq','Wafeq e-invoicing','Built-in ASP: plans and setup steps'],
+      ['/tally','Tally e-invoicing','Built-in ASP: TSS costs and setup steps'],
+      ['/other-software','ERP and other software','SAP, Oracle, Dynamics, Odoo and more'],
+      ['/blog/uae-e-invoicing-small-traders','UAE e-invoicing for small traders','Deadlines, rules and software choices'],
+    ]} />
 
     <RelatedGuides current="uae-e-invoicing-contractors" />
 

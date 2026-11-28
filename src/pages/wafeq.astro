@@ -1,6 +1,7 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
 import '../styles/guide.css';
 import PriceBox from '../components/PriceBox.astro';
 import PriceTable from '../components/PriceTable.astro';
@@ -97,6 +98,7 @@ const breadcrumbs = [
         <tr><td>Premium</td><td>2,400</td><td>Included</td></tr>
       </tbody></table></div>
       <p class="small">Wafeq announced e-invoicing in all paid plans on 7 October 2026. Check Wafeq for current plan limits.</p>
+      <p class="callout"><b>Related guide:</b> <a href="/blog/wafeq-e-invoicing-uae-guide">Read our complete Wafeq UAE e-invoicing guide</a>. To compare prices, use the <a href="/">UAE e-invoicing cost calculator</a> or read the <a href="/blog/uae-e-invoicing-cost">UAE e-invoicing cost guide</a>. Other software with a built-in ASP: <a href="/zoho-books">Zoho Books e-invoicing</a> and <a href="/tally">Tally e-invoicing</a>.</p>
     </section>
     <section id="steps">
       <h2>How to set up e-invoicing in Wafeq yourself</h2>
@@ -146,6 +148,14 @@ const breadcrumbs = [
       <h2>E-invoicing cost for other software</h2>
       <div class="more"><a href="/quickbooks-online">QuickBooks Online<span>Needs an ASP</span></a><a href="/quickbooks-desktop">QuickBooks Desktop<span>Needs an ASP</span></a><a href="/excel">Excel / no software<span>Needs an ASP</span></a><a href="/zoho-books">Zoho Books<span>Built-in ASP</span></a><a href="/tally">Tally Prime<span>Built-in ASP</span></a><a href="/other-software">Other software<span>Get a price</span></a><a href="/#compare">Compare all<span>Side by side</span></a></div>
     </section>
+    <RelatedLinks links={[
+      ['/blog/wafeq-e-invoicing-uae-guide','Wafeq UAE e-invoicing guide','Plans, setup and examples by business type'],
+      ['/','UAE e-invoicing cost calculator','Your exact price by software and invoice count'],
+      ['/blog/uae-e-invoicing-cost','UAE e-invoicing cost guide','Prices by software, formula and examples'],
+      ['/blog/cheap-e-invoicing-solution-dubai','Cheap e-invoicing solutions in Dubai','Five low-cost routes with AED prices'],
+      ['/zoho-books','Zoho Books e-invoicing','Built-in ASP: packs and setup steps'],
+      ['/tally','Tally e-invoicing','Built-in ASP: TSS costs and setup steps'],
+    ]} />
     <SiteFooter />
   </main>
   <div class="dock">

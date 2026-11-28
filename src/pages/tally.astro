@@ -1,6 +1,7 @@
 ---
 import SiteFooter from '../components/SiteFooter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
 import '../styles/guide.css';
 import PriceBox from '../components/PriceBox.astro';
 import PriceTable from '../components/PriceTable.astro';
@@ -107,6 +108,7 @@ const breadcrumbs = [
         <tr><td>TallyPrime subscription, single user</td><td data-label="About AED">78 a month</td><td class="txt" data-label="Note">Instead of buying a licence</td></tr>
       </tbody></table></div>
       <p class="small">Licence and TSS prices are approximate prices from Tally partners in the UAE. Check with your Tally partner.</p>
+      <p class="callout">Check your price in the <a href="/">UAE e-invoicing cost calculator</a> or see the <a href="/blog/uae-e-invoicing-cost">complete UAE e-invoicing cost breakdown</a>. Trading business? Read the <a href="/blog/uae-e-invoicing-small-traders">UAE e-invoicing guide for small traders</a> and our <a href="/blog/tally-e-invoicing-uae-guide">Tally e-invoicing UAE guide</a>. On a budget? See <a href="/blog/cheap-e-invoicing-solution-dubai">cheap e-invoicing solutions in Dubai</a>, or compare <a href="/zoho-books">Zoho Books e-invoicing</a> and <a href="/wafeq">Wafeq e-invoicing</a>.</p>
     </section>
     <section id="steps">
       <h2>How to set up e-invoicing in Tally yourself</h2>
@@ -156,6 +158,15 @@ const breadcrumbs = [
       <h2>E-invoicing cost for other software</h2>
       <div class="more"><a href="/quickbooks-online">QuickBooks Online<span>Needs an ASP</span></a><a href="/quickbooks-desktop">QuickBooks Desktop<span>Needs an ASP</span></a><a href="/excel">Excel / no software<span>Needs an ASP</span></a><a href="/zoho-books">Zoho Books<span>Built-in ASP</span></a><a href="/wafeq">Wafeq<span>Built-in ASP</span></a><a href="/other-software">Other software<span>Get a price</span></a><a href="/#compare">Compare all<span>Side by side</span></a></div>
     </section>
+    <RelatedLinks links={[
+      ['/','UAE e-invoicing cost calculator','Your exact price by software and invoice count'],
+      ['/blog/uae-e-invoicing-cost','UAE e-invoicing cost guide','Prices by software, formula and examples'],
+      ['/blog/uae-e-invoicing-small-traders','UAE e-invoicing for small traders','Deadlines, rules and software choices'],
+      ['/blog/tally-e-invoicing-uae-guide','Tally e-invoicing UAE: full guide','TSS, licence costs, setup and examples'],
+      ['/blog/cheap-e-invoicing-solution-dubai','Cheap e-invoicing solutions in Dubai','Five low-cost routes with AED prices'],
+      ['/zoho-books','Zoho Books e-invoicing','Built-in ASP: packs and setup steps'],
+      ['/wafeq','Wafeq e-invoicing','Built-in ASP: plans and setup steps'],
+    ]} />
     <SiteFooter />
   </main>
   <div class="dock">

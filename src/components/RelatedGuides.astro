@@ -18,7 +18,7 @@ const others = posts.filter((p) => p.slug !== current);
 ---
 
 <section id="related">
-  <h2>Related guides</h2>
+  <h2>Further reading</h2>
   <ul class="srclist">
     {others.map((p) => (
       <li><a href={`/blog/${p.slug}`}>{p.title}</a>. {p.desc}</li>
