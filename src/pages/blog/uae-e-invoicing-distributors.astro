@@ -8,8 +8,8 @@ import { PRICES as P, WA, fmt, aed, price, invoiceFee } from '../../config/price
 
 /** Update these whenever prices or rules change. */
 const PUBLISHED = '2026-11-14';
-const UPDATED_ISO = '2026-11-14';
-const UPDATED = '14 November 2026';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
 
 const URL = 'https://einvoicecost.ae/blog/uae-e-invoicing-distributors';
 const N0 = P.feeCovered;
@@ -48,7 +48,7 @@ const faqs: FAQ[] = [
   { q: "How do ASPs charge a distributor, and where is the break-even?", a: "Providers usually charge either per document, typically AED 0.35 to AED 1.00 each, falling at higher volume, or a monthly subscription from about AED 1,500 for mid-sized businesses up to AED 50,000 for high-volume enterprises. One UAE pricing guide puts the break-even at roughly 2,000 invoices a month: below that, per-invoice pricing is usually cheaper, and above it a flat subscription saves more. Always check whether received supplier invoices count toward the volume." },
   { q: "Do the invoices a distributor receives from suppliers count in the price?", a: "Not with einvoicecost.ae. Our invoice fee counts only the sales invoices and credit notes you send. Many providers also count the purchase invoices you receive, which matters for a distributor that buys from many suppliers. Ask any provider how it counts before you sign." },
   { q: "Does the FTA approve each of a distributor's invoices before it is valid?", a: "No. The UAE uses a decentralised model, not a clearance model. The distributor's ASP checks the invoice, delivers it to the customer's ASP over Peppol and reports the tax data to the Federal Tax Authority. The FTA does not approve each invoice before it is issued." },
-  { q: "What are the penalties for a distributor that is not ready?", a: "Under Cabinet Decision No. 106 of 2025, not implementing e-invoicing or not appointing an ASP on time costs AED 5,000 for each month. Not issuing or sending an e-invoice can cost AED 100 per invoice, up to AED 5,000 a month, and the same applies to e-credit notes. A distributor issuing thousands of invoices a month reaches the cap quickly." },
+  { q: "What are the penalties for a distributor that is not ready?", a: "Under Cabinet Decision No. 173 of 2026, not implementing e-invoicing or not appointing an ASP on time costs AED 5,000 for each month, up to AED 50,000 in any 12 months. Not issuing or sending an e-invoice can cost AED 100 per invoice, up to AED 5,000 a month, and the same applies to e-credit notes. A distributor issuing thousands of invoices a month reaches the cap quickly." },
   { q: "What if a distributor's customers or suppliers are not ready for e-invoicing?", a: "Each business has its own deadline, so a customer under AED 50 million revenue may go live months after a large distributor. Collect every customer's and supplier's TIN, TRN and Peppol ID early, ask each when it will start, and ask your tax adviser how invoices received before a supplier's start date should be treated for input VAT." },
   { q: "How long does a distributor have to keep e-invoices?", a: "Plan to archive e-invoices, credit notes and supporting data for five years. Many ASPs include compliant cloud storage in their plans, but some charge extra for large volumes of signed XML files, so ask what is included and how you can export your documents." },
 ];
@@ -292,9 +292,9 @@ Average per invoice = ${fmt(feeAt(10000))} ÷ 10,000 = ${(feeAt(10000) / 10000).
 
     <section id="penalties">
       <h2>Penalties</h2>
-      <p>Cabinet Decision No. 106 of 2025 sets the penalties. They apply once your phase starts or your appointment deadline passes, on top of normal VAT penalties.</p>
+      <p>Cabinet Decision No. 173 of 2026 sets the penalties. They apply once your phase starts or your appointment deadline passes, on top of normal VAT penalties.</p>
       <div class="tablewrap"><table><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody>
-        <tr><td>Not implementing e-invoicing or not appointing an ASP on time</td><td>AED 5,000 for each month</td></tr>
+        <tr><td>Not implementing e-invoicing or not appointing an ASP on time</td><td>AED 5,000 for each month, up to AED 50,000 in any 12 months</td></tr>
         <tr><td>Not issuing or sending an e-invoice</td><td>AED 100 per invoice, up to AED 5,000 a month</td></tr>
         <tr><td>Not issuing or sending an e-credit note</td><td>AED 100 per credit note, up to AED 5,000 a month</td></tr>
       </tbody></table></div>
@@ -312,11 +312,11 @@ Average per invoice = ${fmt(feeAt(10000))} ÷ 10,000 = ${(feeAt(10000) / 10000).
       <h2>Sources</h2>
       <ul class="srclist">
         <li><a href="https://mof.gov.ae/en/about-ministry/mof-initiatives/einvoicing/pre-approved-einvoicing-service-providers" target="_blank" rel="noopener">UAE Ministry of Finance: eInvoicing Accredited Service Providers</a></li>
-        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-Violations-and-Penalties-eInvoicing-24.11.25.pdf" target="_blank" rel="noopener">Cabinet Decision No. 106 of 2025 on e-invoicing violations and penalties</a></li>
+        <li><a href="https://www.hawksford.com/insights-and-guides/uae-e-invoicing" target="_blank" rel="noopener">Hawksford: UAE e-invoicing penalties under Cabinet Decision No. 173 of 2026</a></li>
         <li><a href="https://www.bdo.global/en-gb/insights/tax/indirect-tax/united-arab-emirates-e-invoicing-the-regulatory-build-out-and-the-road-ahead" target="_blank" rel="noopener">BDO: UAE e-invoicing, the regulatory build-out and the road ahead</a></li>
         <li><a href="https://docs.sovos.com/indirect-tax/indirect-tax-products/einvoicing/compliance-network/country-setup-guides/united-arab-emirates/about-united-arab-emirates" target="_blank" rel="noopener">Sovos: UAE e-invoicing compliance model (DCTCE)</a></li>
       </ul>
-      <p class="small">Prices on this page are einvoicecost.ae prices, checked on {UPDATED}. Market ranges and rates for other providers come from published provider price lists and UAE pricing guides, and vary by provider. Software plan prices are approximate and set by each software company. This guide is general information, not tax or legal advice. VAT treatment of free-zone sales, exports, rebates and returns depends on your facts, so confirm it with your tax adviser.</p>
+      <p class="small">Prices on this page are einvoicecost.ae prices, checked on 14 November 2026. Market ranges and rates for other providers come from published provider price lists and UAE pricing guides, and vary by provider. Software plan prices are approximate and set by each software company. This guide is general information, not tax or legal advice. VAT treatment of free-zone sales, exports, rebates and returns depends on your facts, so confirm it with your tax adviser.</p>
     </section>
 
     <RelatedGuides current="uae-e-invoicing-distributors" />

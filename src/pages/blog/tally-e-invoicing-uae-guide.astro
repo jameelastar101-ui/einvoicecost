@@ -8,8 +8,8 @@ import { PRICES as P, WA, fmt, aed } from '../../config/prices.js';
 
 /** Update these whenever prices or rules change. */
 const PUBLISHED = '2026-11-16';
-const UPDATED_ISO = '2026-11-16';
-const UPDATED = '16 November 2026';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
 
 const URL = 'https://einvoicecost.ae/blog/tally-e-invoicing-uae-guide';
 
@@ -41,7 +41,7 @@ const faqs: FAQ[] = [
   { q: "How does a contractor bill retention in Tally?", a: "Keep retention outside the invoice total. The progress e-invoice covers the net certified amount. When the retention is released, you issue a separate e-invoice for it." },
   { q: "How do I handle returns in Tally?", a: "Issue an e-credit note linked to the original invoice. If the sale must be billed again, send a new e-invoice." },
   { q: "When is the e-invoicing deadline for Tally users?", a: "It is the same as for every business. With revenue under AED 50 million, appoint an ASP by 31 March 2027 and go live on 1 July 2027. With revenue of AED 50 million or more, the appointment date was 30 October 2026 and go-live is 1 January 2027. Government entities go live on 1 October 2027." },
-  { q: "What is the penalty for missing the e-invoicing deadline?", a: "Not appointing an ASP on time costs AED 5,000 for each month. After go-live, each invoice not issued electronically can cost AED 100, up to AED 5,000 a month. Credit notes have their own cap." },
+  { q: "What is the penalty for missing the e-invoicing deadline?", a: "Not appointing an ASP on time costs AED 5,000 for each month, up to AED 50,000 in any 12 months. After go-live, each invoice not issued electronically can cost AED 100, up to AED 5,000 a month. Credit notes have their own cap." },
   { q: "Can einvoicecost.ae set up Tally e-invoicing for me?", a: `Yes. We do the full setup for ${aed(P.help)}, one time. It covers data fixes, your EmaraTax appointment, registration, a test invoice and credit note, and fixes for rejected invoices. Or set it up yourself for free with the steps in this guide.` },
 ];
 
@@ -138,11 +138,11 @@ const toc = [
         <tr><td>Revenue under AED 50 million</td><td><b>31 March 2027</b></td><td><b>1 July 2027</b></td></tr>
         <tr><td>Government entities</td><td>31 March 2027</td><td>1 October 2027</td></tr>
       </tbody></table></div>
-      <p>The same dates apply to Tally users. Being on Tally does not give you extra time. If your revenue is AED 50 million or more, go-live is about six weeks away. The appointment date has already passed, so appoint Tally now. If your revenue is under AED 50 million, you have more time. But data clean-up takes longer than most owners expect. Start early.</p>
+      <p>The same dates apply to Tally users. Being on Tally does not give you extra time. If your revenue is AED 50 million or more, go-live is less than four weeks away. The appointment date has already passed, so appoint Tally now. If your revenue is under AED 50 million, you have more time. But data clean-up takes longer than most owners expect. Start early.</p>
       <h3 class="sm">What a missed deadline costs</h3>
-      <p>Cabinet Decision No. 106 of 2025 sets the penalties. They are on top of normal VAT penalties.</p>
+      <p>Cabinet Decision No. 173 of 2026 sets the penalties. They are on top of normal VAT penalties.</p>
       <div class="tablewrap"><table class="w700"><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody>
-        <tr><td>Not appointing an ASP or implementing e-invoicing on time</td><td>AED 5,000 for each month</td></tr>
+        <tr><td>Not appointing an ASP or implementing e-invoicing on time</td><td>AED 5,000 for each month, up to AED 50,000 in any 12 months</td></tr>
         <tr><td>Not issuing or sending an e-invoice</td><td>AED 100 per invoice, up to AED 5,000 a month</td></tr>
         <tr><td>Not issuing or sending an e-credit note</td><td>AED 100 per credit note, up to AED 5,000 a month</td></tr>
       </tbody></table></div>
@@ -332,7 +332,7 @@ E-invoices sent       = 0 extra, at any volume`}</pre></div>
       <ul class="srclist">
         <li><a href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/" target="_blank" rel="noopener">UAE Ministry of Finance: e-invoicing</a></li>
         <li><a href="https://help.tallysolutions.com/uae-e-invoicing-in-tallyprime/" target="_blank" rel="noopener">Tally Help: UAE e-invoicing in TallyPrime</a></li>
-        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-Violations-and-Penalties-eInvoicing-24.11.25.pdf" target="_blank" rel="noopener">Cabinet Decision No. 106 of 2025 on e-invoicing violations and penalties</a></li>
+        <li><a href="https://www.hawksford.com/insights-and-guides/uae-e-invoicing" target="_blank" rel="noopener">Hawksford: UAE e-invoicing penalties under Cabinet Decision No. 173 of 2026</a></li>
         <li><a href="/tally">einvoicecost.ae: Tally e-invoicing cost and setup</a></li>
       </ul>
       <p class="small">Licence and TSS prices are approximate prices from Tally and its UAE partners, last checked on 16 November 2026. Tally can change them, so check with your Tally partner before you buy. Examples use made-up businesses and round numbers. This guide is general information, not tax or legal advice. VAT treatment of retention, exports and re-billed costs depends on your contract and facts.</p>

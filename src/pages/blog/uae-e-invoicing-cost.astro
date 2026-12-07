@@ -8,8 +8,8 @@ import { PRICES as P, WA, fmt, aed, invoiceFee, zohoFee, price, firstYearText, e
 
 /** Update these two whenever prices or rules change. */
 const PUBLISHED = '2026-11-13';
-const UPDATED_ISO = '2026-11-13';
-const UPDATED = '13 November 2026';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
 
 const URL = 'https://einvoicecost.ae/blog/uae-e-invoicing-cost';
 const N0 = P.feeCovered; // 500
@@ -55,7 +55,7 @@ const costFaqs: FAQ[] = [
   { q: 'Do I need e-invoicing if I only sell to consumers (B2C)?', a: 'B2C transactions are excluded from UAE e-invoicing for now. If you also sell to businesses or government, those invoices are in scope.' },
   { q: 'Is a PDF invoice still valid after e-invoicing starts?', a: 'Not for invoices in scope. They must be sent as structured e-invoices (PINT AE format) through an accredited service provider. A PDF or scanned invoice does not count.' },
   { q: 'What is the deadline for UAE e-invoicing?', a: 'Businesses with revenue under AED 50 million must appoint an ASP by 31 March 2027 and go live on 1 July 2027. Businesses with AED 50 million or more had to appoint by 30 October 2026 and go live on 1 January 2027. Government entities go live on 1 October 2027.' },
-  { q: 'What is the penalty for not appointing an ASP on time?', a: 'AED 5,000 for each month under Cabinet Decision No. 106 of 2025. Not issuing an e-invoice or e-credit note can cost AED 100 each, up to AED 5,000 a month for each type.' },
+  { q: 'What is the penalty for not appointing an ASP on time?', a: 'AED 5,000 for each month, up to AED 50,000 in any 12 months, under Cabinet Decision No. 173 of 2026. Not issuing an e-invoice or e-credit note can cost AED 100 each, up to AED 5,000 a month for each type.' },
   { q: 'What is an ASP?', a: "An Accredited Service Provider approved by the UAE Ministry of Finance. It checks each invoice, converts it to the UAE format (PINT AE), sends it through the Peppol network to your customer's ASP and reports the data to the Federal Tax Authority. You appoint your ASP on EmaraTax." },
   { q: 'Do both the seller and the buyer need an ASP?', a: 'Yes. Each business in scope appoints one ASP, which handles the e-invoices it sends and receives.' },
   { q: 'Can I keep using QuickBooks or Excel?', a: 'Yes. QuickBooks and Excel are not ASPs, so they need an outside ASP plus a connector (QuickBooks) or an upload template (Excel). You do not have to change your accounting software.' },
@@ -380,12 +380,12 @@ Every year after: ${ny} × 1.05 = ${vat(every('qbo'))}`}</p><p class="xans">AED 
 
     <section id="penalties">
       <h2>Penalties: the cost of doing nothing</h2>
-      <p>Cabinet Decision No. 106 of 2025 sets the e-invoicing penalties. They apply once your phase starts, and they are on top of normal VAT penalties.</p>
+      <p>Cabinet Decision No. 173 of 2026 sets the e-invoicing penalties. They apply once your phase starts, and they are on top of normal VAT penalties.</p>
       <div class="tablewrap"><table class="w700"><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody>
-        <tr><td>Not implementing e-invoicing or not appointing an ASP on time</td><td>AED 5,000 for each month</td></tr>
+        <tr><td>Not implementing e-invoicing or not appointing an ASP on time</td><td>AED 5,000 for each month, up to AED 50,000 in any 12 months</td></tr>
         <tr><td>Not issuing or sending an e-invoice</td><td>AED 100 per invoice, up to AED 5,000 a month</td></tr>
         <tr><td>Not issuing or sending an e-credit note</td><td>AED 100 per credit note, up to AED 5,000 a month</td></tr>
-        <tr><td>Not telling your ASP about changes to your business data in time</td><td>AED 1,000 for each day</td></tr>
+        <tr><td>Not telling your ASP about changes to your business data in time</td><td>AED 250 for each day, up to AED 5,000 a month</td></tr>
       </tbody></table></div>
       <p>Waiting is not free. Six months without an ASP after the deadline can cost <b>AED {fmt(penalty6)}</b> in fines alone, far more than setting up e-invoicing.</p>
     </section>
@@ -448,12 +448,12 @@ Every year after: ${ny} × 1.05 = ${vat(every('qbo'))}`}</p><p class="xans">AED 
       <h2>Sources</h2>
       <ul class="srclist">
         <li><a href="https://mof.gov.ae/en/about-ministry/mof-initiatives/einvoicing/pre-approved-einvoicing-service-providers" target="_blank" rel="noopener">UAE Ministry of Finance: eInvoicing Accredited Service Providers</a></li>
-        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-Violations-and-Penalties-eInvoicing-24.11.25.pdf" target="_blank" rel="noopener">Cabinet Decision No. 106 of 2025 on e-invoicing violations and penalties</a></li>
+        <li><a href="https://www.hawksford.com/insights-and-guides/uae-e-invoicing" target="_blank" rel="noopener">Hawksford: UAE e-invoicing penalties under Cabinet Decision No. 173 of 2026</a></li>
         <li><a href="https://kpmg.com/us/en/taxnewsflash/news/2025/10/uae-framework-scope-implementation-e-invoicing-system.html" target="_blank" rel="noopener">KPMG: UAE framework, scope and implementation of the e-invoicing system</a></li>
         <li><a href="https://thenationalnews.com/business/2026/10/19/uae-amends-e-invoicing-regulations-as-implementation-deadline-draws-closer" target="_blank" rel="noopener">The National: UAE amends e-invoicing regulations (October 2026)</a></li>
         <li><a href="https://www.zoho.com/ae/books/academy/taxes-and-compliance/faq-einvoicing-uae.html" target="_blank" rel="noopener">Zoho Books: UAE e-invoicing FAQ</a></li>
       </ul>
-      <p class="small">Prices on this page are einvoicecost.ae prices, checked on {UPDATED}. Software plan prices are approximate and set by each software company. This guide is general information, not tax or legal advice.</p>
+      <p class="small">Prices on this page are einvoicecost.ae prices, checked on 13 November 2026. Software plan prices are approximate and set by each software company. This guide is general information, not tax or legal advice.</p>
     </section>
 
     <RelatedGuides current="uae-e-invoicing-cost" />

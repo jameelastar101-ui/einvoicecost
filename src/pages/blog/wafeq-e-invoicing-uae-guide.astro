@@ -8,8 +8,8 @@ import { PRICES as P, WA, fmt, aed } from '../../config/prices.js';
 
 /** Update these whenever prices or rules change. */
 const PUBLISHED = '2026-11-16';
-const UPDATED_ISO = '2026-11-16';
-const UPDATED = '16 November 2026';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
 
 const URL = 'https://einvoicecost.ae/blog/wafeq-e-invoicing-uae-guide';
 
@@ -40,7 +40,7 @@ const faqs: FAQ[] = [
   { q: "Can I move my data from QuickBooks or Excel to Wafeq?", a: "Yes. We move your data and quote the price on WhatsApp, because it depends on your data. See our switching page." },
   { q: "What if I already use another ASP?", a: "You can switch to Wafeq. Offboard your current ASP on EmaraTax, then appoint Wafeq right after." },
   { q: "When is the e-invoicing deadline for Wafeq users?", a: "It is the same as for every business. With revenue under AED 50 million, appoint an ASP by 31 March 2027 and go live on 1 July 2027. With revenue of AED 50 million or more, the appointment date was 30 October 2026 and go-live is 1 January 2027. Government entities go live on 1 October 2027." },
-  { q: "What is the penalty for missing the e-invoicing deadline?", a: "Not appointing an ASP on time costs AED 5,000 for each month. After go-live, each invoice not issued electronically can cost AED 100, up to AED 5,000 a month. Credit notes have the same rule." },
+  { q: "What is the penalty for missing the e-invoicing deadline?", a: "Not appointing an ASP on time costs AED 5,000 for each month, up to AED 50,000 in any 12 months. After go-live, each invoice not issued electronically can cost AED 100, up to AED 5,000 a month. Credit notes have the same rule." },
   { q: "Can einvoicecost.ae set up Wafeq e-invoicing for me?", a: `Yes. We do the full setup for ${aed(P.help)}, one time. It covers data fixes, your EmaraTax appointment, a test invoice and credit note, and fixes for rejected invoices. Or set it up yourself for free with the steps in this guide.` },
 ];
 
@@ -144,11 +144,11 @@ const toc = [
         <tr><td>Revenue under AED 50 million</td><td><b>31 March 2027</b></td><td><b>1 July 2027</b></td></tr>
         <tr><td>Government entities</td><td>31 March 2027</td><td>1 October 2027</td></tr>
       </tbody></table></div>
-      <p>Wafeq users get no extra time. The same dates apply to everyone. If your revenue is AED 50 million or more, go-live is about six weeks away, and the appointment date has passed. Appoint Wafeq now so the monthly fine stops growing. If your revenue is under AED 50 million, you have more time. But data clean-up takes longer than most owners expect. Start early.</p>
+      <p>Wafeq users get no extra time. The same dates apply to everyone. If your revenue is AED 50 million or more, go-live is less than four weeks away, and the appointment date has passed. Appoint Wafeq now so the monthly fine stops growing. If your revenue is under AED 50 million, you have more time. But data clean-up takes longer than most owners expect. Start early.</p>
       <h3 class="sm">What a missed deadline costs</h3>
-      <p>Cabinet Decision No. 106 of 2025 sets the penalties. They come on top of normal VAT penalties.</p>
+      <p>Cabinet Decision No. 173 of 2026 sets the penalties. They come on top of normal VAT penalties.</p>
       <div class="tablewrap"><table class="w700"><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody>
-        <tr><td>Not appointing an ASP or implementing e-invoicing on time</td><td>AED 5,000 for each month</td></tr>
+        <tr><td>Not appointing an ASP or implementing e-invoicing on time</td><td>AED 5,000 for each month, up to AED 50,000 in any 12 months</td></tr>
         <tr><td>Not issuing or sending an e-invoice</td><td>AED 100 per invoice, up to AED 5,000 a month</td></tr>
         <tr><td>Not issuing or sending an e-credit note</td><td>AED 100 per credit note, up to AED 5,000 a month</td></tr>
       </tbody></table></div>
@@ -354,7 +354,7 @@ One-time help      = 1,500, only if you want us to set it up`}</pre></div>
         <li><a href="https://www.wafeq.com/en-ae/press-releases/business-regulations-brief/wafeq-uae-e-invoicing-included-at-no-extra-cost" target="_blank" rel="noopener">Wafeq: UAE e-invoicing included at no extra cost (7 October 2026)</a></li>
         <li><a href="https://www.wafeq.com/en-ae/asp-e-invoicing-uae" target="_blank" rel="noopener">Wafeq: UAE e-invoicing, built into Wafeq Accounting</a></li>
         <li><a href="https://www.wafeq.com/en-ae/features/e-invoicing" target="_blank" rel="noopener">Wafeq: e-invoicing features and setup</a></li>
-        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-Violations-and-Penalties-eInvoicing-24.11.25.pdf" target="_blank" rel="noopener">Cabinet Decision No. 106 of 2025 on e-invoicing violations and penalties</a></li>
+        <li><a href="https://www.hawksford.com/insights-and-guides/uae-e-invoicing" target="_blank" rel="noopener">Hawksford: UAE e-invoicing penalties under Cabinet Decision No. 173 of 2026</a></li>
         <li><a href="/wafeq">einvoicecost.ae: Wafeq e-invoicing cost and setup</a></li>
       </ul>
       <p class="small">Wafeq plan prices come from Wafeq and were last checked on 16 November 2026. Wafeq can change them, so check its plan page before you buy. Our prices exclude 5% VAT. Examples use made-up businesses and round numbers. This guide is general information, not tax or legal advice. VAT treatment of retention and re-billed costs depends on your contract and facts.</p>

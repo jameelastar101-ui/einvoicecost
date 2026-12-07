@@ -8,8 +8,8 @@ import { PRICES as P, WA, fmt, aed, price, invoiceFee, TABLE_INVOICES } from '..
 
 /** Update these whenever prices or rules change. */
 const PUBLISHED = '2026-11-16';
-const UPDATED_ISO = '2026-11-16';
-const UPDATED = '16 November 2026';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
 
 const URL = 'https://einvoicecost.ae/blog/quickbooks-desktop-e-invoicing-uae-guide';
 const N0 = P.feeCovered;
@@ -38,7 +38,7 @@ const faqs: FAQ[] = [
   { q: "Which invoices count toward my yearly invoice fee?", a: "Only the sales invoices and credit notes you send to businesses and government. Invoices you receive from suppliers are not counted. Sales to consumers (B2C) are outside e-invoicing for now, so they are not counted either." },
   { q: "How long does QuickBooks Desktop e-invoicing setup take?", a: "About 2 to 3 weeks, because the connector is installed and tested on your computer. Plan to finish well before your ASP deadline." },
   { q: "What is the e-invoicing deadline for QuickBooks Desktop users?", a: "It depends on revenue, not on the software. Businesses under AED 50 million revenue must appoint an ASP by 31 March 2027 and go live on 1 July 2027. Businesses with AED 50 million or more had to appoint by 30 October 2026 and go live on 1 January 2027. Government entities go live on 1 October 2027." },
-  { q: "What is the penalty for missing the deadline?", a: "Under Cabinet Decision No. 106 of 2025, not appointing an ASP on time costs AED 5,000 for each month. Not issuing an e-invoice or e-credit note can cost AED 100 each, up to AED 5,000 a month for each type." },
+  { q: "What is the penalty for missing the deadline?", a: "Under Cabinet Decision No. 173 of 2026, not appointing an ASP on time costs AED 5,000 for each month, up to AED 50,000 in any 12 months. Not issuing an e-invoice or e-credit note can cost AED 100 each, up to AED 5,000 a month for each type." },
   { q: "Can I still email PDF invoices from QuickBooks Desktop?", a: "You can send a PDF as a copy, but for invoices in scope the PDF is not the e-invoice. The legal invoice is the structured PINT AE file sent through your ASP once your phase starts." },
   { q: "How do contractors show retention on a QuickBooks Desktop e-invoice?", a: "Under the UAE e-invoicing guidelines as summarised in our contractor guide, the progress e-invoice may cover the net amount after retention. When the retention is released, a separate e-invoice is issued for it. Keep retention as its own item outside the invoice total, and confirm the treatment for your contract with a tax adviser." },
   { q: "Can I edit an e-invoice after it is sent?", a: "No. A sent e-invoice cannot be edited or deleted. You correct it with an e-credit note and, if needed, a new e-invoice." },
@@ -352,9 +352,9 @@ With VAT           = Price × 1.05`}</pre></div>
         <tr><td>Government entities</td><td>31 March 2027</td><td>1 October 2027</td></tr>
       </tbody></table></div>
       <p>Missed the October date? Appoint now, so the monthly fine stops growing. Check the Ministry of Finance for any later change.</p>
-      <p>Cabinet Decision No. 106 of 2025 sets the penalties. They apply once your phase starts.</p>
+      <p>Cabinet Decision No. 173 of 2026 sets the penalties. They apply once your phase starts.</p>
       <div class="tablewrap"><table class="w700"><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody>
-        <tr><td>Not appointing an ASP on time</td><td>AED 5,000 for each month</td></tr>
+        <tr><td>Not appointing an ASP on time</td><td>AED 5,000 for each month, up to AED 50,000 in any 12 months</td></tr>
         <tr><td>Not issuing or sending an e-invoice</td><td>AED 100 per invoice, up to AED 5,000 a month</td></tr>
         <tr><td>Not issuing or sending an e-credit note</td><td>AED 100 per credit note, up to AED 5,000 a month</td></tr>
       </tbody></table></div>
@@ -397,7 +397,7 @@ With VAT           = Price × 1.05`}</pre></div>
       <h2>Sources</h2>
       <ul class="srclist">
         <li><a href="https://mof.gov.ae/en/about-ministry/mof-initiatives/einvoicing/pre-approved-einvoicing-service-providers" target="_blank" rel="noopener">UAE Ministry of Finance: eInvoicing Accredited Service Providers</a></li>
-        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-Violations-and-Penalties-eInvoicing-24.11.25.pdf" target="_blank" rel="noopener">Cabinet Decision No. 106 of 2025 on e-invoicing violations and penalties</a></li>
+        <li><a href="https://www.hawksford.com/insights-and-guides/uae-e-invoicing" target="_blank" rel="noopener">Hawksford: UAE e-invoicing penalties under Cabinet Decision No. 173 of 2026</a></li>
         <li><a href="https://quickbooks.intuit.com/desktop/enterprise/industry-solutions/" target="_blank" rel="noopener">Intuit: QuickBooks Desktop Enterprise industry editions</a></li>
         <li><a href="https://quickbooks.intuit.com/desktop/enterprise/resources/faq/" target="_blank" rel="noopener">Intuit: QuickBooks Desktop Enterprise inventory tools</a></li>
         <li><a href="https://fitsmallbusiness.com/quickbooks-pro-vs-premier-vs-enterprise-vs-accountant/" target="_blank" rel="noopener">Fit Small Business: QuickBooks Pro vs Premier vs Enterprise</a></li>
