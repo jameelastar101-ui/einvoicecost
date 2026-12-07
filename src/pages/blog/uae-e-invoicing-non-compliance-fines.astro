@@ -1,0 +1,387 @@
+---
+import SiteFooter from '../../components/SiteFooter.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+import { WA } from '../../config/prices.js';
+
+/** Update these whenever the rules change. */
+const PUBLISHED = '2026-12-05';
+const UPDATED_ISO = '2026-12-05';
+const UPDATED = '5 December 2026';
+
+const URL = 'https://einvoicecost.ae/blog/uae-e-invoicing-non-compliance-fines';
+const title = "UAE E-Invoicing Non-Compliance Fines: 2027 Guide";
+const description = "UAE e-invoicing fines under Cabinet Decision No. 173 of 2026: AED 5,000 a month, the AED 50,000 cap, AED 100 per invoice, deadlines and how to avoid them.";
+const ogDescription = "What UAE e-invoicing fines cost under Cabinet Decision No. 173 of 2026, when they start and how to avoid them.";
+
+const faqs = [
+  {
+    "q": "What are the UAE e-invoicing non-compliance fines?",
+    "a": "The UAE e-invoicing non-compliance fines are AED 100 per missed document, AED 250 a day for late data updates and AED 5,000 a month for late implementation. They are set by Cabinet Decision No. 173 of 2026."
+  },
+  {
+    "q": "What is the fine for appointing an ASP late?",
+    "a": "The fine for appointing an ASP late is AED 5,000 at first. It is then AED 5,000 for each month, or part of a month, that the failure continues."
+  },
+  {
+    "q": "How much is the penalty for a missed e-invoice?",
+    "a": "The penalty for a missed e-invoice is AED 100 per invoice. It is limited to AED 5,000 per calendar month."
+  },
+  {
+    "q": "How much is the penalty for a missed e-credit note?",
+    "a": "The penalty for a missed e-credit note is AED 100 per credit note. It is limited to AED 5,000 per calendar month."
+  },
+  {
+    "q": "What is the fine for reporting data changes late?",
+    "a": "The fine for reporting data changes late is AED 250 for each day of delay, or part of a day. It is limited to AED 5,000 per calendar month."
+  },
+  {
+    "q": "What changed under Cabinet Decision No. 173 of 2026?",
+    "a": "What changed under Cabinet Decision No. 173 of 2026 is mainly the size and reach of some fines. It added a 12-month cap, lowered one daily fine and removed another."
+  },
+  {
+    "q": "How does the AED 50,000 penalty cap work?",
+    "a": "The AED 50,000 penalty cap works over any period of 12 consecutive months. It limits the total fines for implementation failures in that period."
+  },
+  {
+    "q": "Which e-invoicing fines were reduced or removed?",
+    "a": "The e-invoicing fine that was reduced is the one for late notice of data changes. It fell from AED 1,000 a day to AED 250 a day, with a monthly limit of AED 5,000."
+  },
+  {
+    "q": "When do UAE e-invoicing fines start?",
+    "a": "UAE e-invoicing fines start when the system becomes mandatory for you and you miss a duty. Your date depends on your revenue or on whether you are a government entity."
+  },
+  {
+    "q": "What is the deadline for revenue of AED 50 million or more?",
+    "a": "The deadline for revenue of AED 50 million or more was 30 October 2026 for appointing an ASP. Implementation is due by 1 January 2027."
+  },
+  {
+    "q": "What is the deadline for revenue under AED 50 million?",
+    "a": "The deadline for revenue under AED 50 million is 31 March 2027 for appointing an ASP. Implementation is due by 1 July 2027."
+  },
+  {
+    "q": "When must government entities start e-invoicing?",
+    "a": "Government entities must start e-invoicing by 1 October 2027. They must appoint an ASP by 31 March 2027."
+  },
+  {
+    "q": "How are UAE e-invoicing fines calculated?",
+    "a": "UAE e-invoicing fines are calculated per month, per document or per day, depending on the violation. Then the relevant limit is applied."
+  },
+  {
+    "q": "How much do 80 missed invoices cost in one month?",
+    "a": "The cost of 80 missed invoices in one month is AED 5,000. The basic sum is 80 × AED 100, which is AED 8,000. The monthly limit reduces it to AED 5,000."
+  },
+  {
+    "q": "How much does an 8-day delay in reporting changes cost?",
+    "a": "The cost of an 8-day delay in reporting changes is AED 2,000. The sum is 8 × AED 250."
+  },
+  {
+    "q": "Who must comply with UAE e-invoicing?",
+    "a": "Those who must comply with UAE e-invoicing are persons conducting business in the UAE, unless they or their transactions are excluded. VAT registration is not the only test."
+  },
+  {
+    "q": "Which transactions are in scope?",
+    "a": "The transactions in scope are business transactions that are not specifically excluded. In practice, this centres on business-to-business (B2B) and business-to-government (B2G) dealings."
+  },
+  {
+    "q": "Which transactions are excluded?",
+    "a": "The transactions that are excluded include certain sovereign government activities, certain airline services, certain financial services and, for a limited time, dealings within a tax group."
+  },
+  {
+    "q": "How can you avoid UAE e-invoicing fines?",
+    "a": "You can avoid UAE e-invoicing fines by appointing a provider on time, preparing your data and checking every document after go-live."
+  },
+  {
+    "q": "How do you appoint an accredited service provider?",
+    "a": "You appoint an accredited service provider by choosing one from the Ministry of Finance list and completing the appointment through EmaraTax."
+  },
+  {
+    "q": "What data should you check before go-live?",
+    "a": "The data you should check before go-live includes your own details, your customer records, your item records and your tax settings."
+  },
+  {
+    "q": "Who pays the fine, the seller or the buyer?",
+    "a": "The party that pays the fine is the one that failed in its duty. The seller, as issuer, pays for missed e-invoices and credit notes. Either the seller or the buyer can be fined for implementation failures or late data notices."
+  },
+  {
+    "q": "What is the maximum fine for late implementation?",
+    "a": "The maximum fine for late implementation is AED 50,000 in any 12 consecutive months. Other e-invoicing violations have separate limits."
+  },
+  {
+    "q": "How are voluntary users treated under the penalty rules?",
+    "a": "Voluntary users are outside the penalty decision while their use is voluntary. Fines can apply once the system becomes mandatory for them."
+  },
+  {
+    "q": "What happened to the system failure fine?",
+    "a": "The system failure fine was removed from the table of penalties by Cabinet Decision No. 173 of 2026. Keep a record of any outage and ask your ASP what steps to follow."
+  },
+  {
+    "q": "Which law sets UAE e-invoicing penalties?",
+    "a": "The law that sets UAE e-invoicing penalties is Cabinet Decision No. 173 of 2026. It replaced Cabinet Decision No. 106 of 2025."
+  }
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://einvoicecost.ae/' },
+  { name: 'UAE e-invoicing fines', url: URL },
+];
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: UPDATED_ISO,
+  author: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  publisher: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  mainEntityOfPage: URL,
+  inLanguage: 'en',
+};
+
+const toc = [["what-are-the-uae-e-invoicing-non-compliance-fines","What are the UAE e-invoicing non-compliance fines?"],["what-changed-under-cabinet-decision-no-173-of-2026","What changed under Cabinet Decision No. 173 of 2026?"],["when-do-uae-e-invoicing-fines-start","When do UAE e-invoicing fines start?"],["how-are-uae-e-invoicing-fines-calculated","How are UAE e-invoicing fines calculated?"],["who-must-comply-with-uae-e-invoicing","Who must comply with UAE e-invoicing?"],["how-can-you-avoid-uae-e-invoicing-fines","How can you avoid UAE e-invoicing fines?"],["uae-e-invoicing-fines-common-questions","UAE e-invoicing fines: common questions"],["sources","Sources"]];
+---
+
+<BaseLayout title={title} description={description} ogDescription={ogDescription} canonicalURL={URL} ogType="article" faqs={faqs} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  </Fragment>
+
+  <div class="band-navy">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">einvoicecost<span>.ae</span></a>
+        <div class="top-right">
+          <a class="link" href="/#compare">Compare all software</a>
+          <a class="btn-top" href={`https://wa.me/${WA}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> WhatsApp</a>
+        </div>
+      </header>
+      <nav class="gnav" aria-label="Software guides"><span class="gl">Guides</span><div class="gscroll"><a href="/quickbooks-online">QuickBooks Online</a><a href="/quickbooks-desktop">QuickBooks Desktop</a><a href="/excel">Excel</a><a href="/zoho-books">Zoho Books</a><a href="/tally">Tally</a><a href="/wafeq">Wafeq</a><a href="/other-software">Other software</a><a href="/switch-accounting-software">Switch software</a></div></nav>
+      <p class="crumb"><a href="/">Home</a> › Blog › UAE e-invoicing fines</p>
+      <p class="eyebrow">Blog · Penalties and compliance</p>
+      <h1>{title}</h1>
+      <p class="byline"><span>Updated <b>{UPDATED}</b></span></p>
+      <div class="answer" id="answer">
+        <p><b>Quick answer:</b> Under <b>Cabinet Decision No. 173 of 2026</b>, not implementing e-invoicing or not appointing an Accredited Service Provider (ASP) on time costs <b>AED 5,000</b>, then <b>AED 5,000 for each month or part of a month</b> it continues, up to <b>AED 50,000 in any 12 consecutive months</b>. A missed e-invoice or e-credit note costs <b>AED 100</b>, up to <b>AED 5,000 a month</b> for each type. Telling your ASP late about changed registration data costs <b>AED 250 a day</b>, up to <b>AED 5,000 a month</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap blog">
+    <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+    <section>
+      <p>E-invoicing is becoming mandatory in the UAE. Missing a date or a duty can cost money every month.</p>
+      <p>This guide explains each fine in plain words. It also shows when fines start, how they add up and how to avoid them. The rules were checked on 5 December 2026.</p>
+    </section>
+
+    <section id="what-are-the-uae-e-invoicing-non-compliance-fines">
+      <h2>What are the UAE e-invoicing non-compliance fines?</h2>
+      <p>The UAE e-invoicing non-compliance fines are AED 100 per missed document, AED 250 a day for late data updates and AED 5,000 a month for late implementation. They are set by <b>Cabinet Decision No. 173 of 2026</b>.</p>
+      <p>There are four fines. Each one covers a different failure. Each has its own limit.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Violation</th><th>Fine</th><th>Limit</th><th>Who pays</th></tr></thead><tbody>
+        <tr><td>Late implementation or ASP appointment</td><td class="txt">AED 5,000, then AED 5,000 per month or part of a month</td><td class="txt">AED 50,000 in any 12 consecutive months</td><td class="txt">Issuer or recipient</td></tr>
+        <tr><td>Missed e-invoice</td><td class="txt">AED 100 per invoice</td><td class="txt">AED 5,000 per calendar month</td><td class="txt">Issuer</td></tr>
+        <tr><td>Missed e-credit note</td><td class="txt">AED 100 per credit note</td><td class="txt">AED 5,000 per calendar month</td><td class="txt">Issuer</td></tr>
+        <tr><td>Late notice of data changes to your ASP</td><td class="txt">AED 250 per day or part of a day</td><td class="txt">AED 5,000 per calendar month</td><td class="txt">Issuer or recipient</td></tr>
+      </tbody></table></div>
+      <p>The <b>issuer</b> is the business that sends the invoice. The <b>recipient</b> is the business that receives it. Most companies are both.</p>
+      <p>An <b>ASP</b> is an Accredited Service Provider. It sends and receives your e-invoices through the government system. You appoint one from the Ministry of Finance list.</p>
+      <h3 class="sm" id="what-is-the-fine-for-appointing-an-asp-late">What is the fine for appointing an ASP late?</h3>
+      <p>The fine for appointing an ASP late is AED 5,000 at first. It is then AED 5,000 for each month, or part of a month, that the failure continues.</p>
+      <p>The total is limited to AED 50,000 in any 12 consecutive months.</p>
+      <p>The same fine covers a failure to implement the e-invoicing system. Appointing a provider is only one part of implementation. You also need to connect your system, check your data and start sending e-invoices.</p>
+      <p>Buyers are covered too. A business that mainly receives invoices still has to meet its duties. A recipient that has implemented the system must also stay compliant.</p>
+      <p>A part of a month counts. Waiting a few extra days can therefore add another monthly amount.</p>
+      <h3 class="sm" id="how-much-is-the-penalty-for-a-missed-e-invoice">How much is the penalty for a missed e-invoice?</h3>
+      <p>The penalty for a missed e-invoice is AED 100 per invoice. It is limited to AED 5,000 per calendar month.</p>
+      <p>A missed e-invoice is one that was not issued and sent to the recipient through the Electronic Invoicing System. Emailing a PDF is not enough for a transaction in scope.</p>
+      <p>Timing matters. The amended rules refer to <b>14 business days</b> from the date of the business transaction. VAT-registered businesses should also check the invoice timing rules in the VAT law, because those can apply.</p>
+      <p>Small numbers add up quickly. Ten missed invoices cost AED 1,000. Fifty missed invoices reach the monthly limit of AED 5,000.</p>
+      <p>The limit resets by calendar month. Missing invoices over several months can lead to a fine in each of those months.</p>
+      <h3 class="sm" id="how-much-is-the-penalty-for-a-missed-e-credit-note">How much is the penalty for a missed e-credit note?</h3>
+      <p>The penalty for a missed e-credit note is AED 100 per credit note. It is limited to AED 5,000 per calendar month.</p>
+      <p>A credit note reduces or cancels an amount you billed before. You may need one for a return, a discount, a pricing error or a cancelled order.</p>
+      <p>An e-credit note must also go through the system. A handwritten note, a PDF or a manual adjustment in your books does not replace it.</p>
+      <p>The credit note limit is separate from the invoice limit. A business that misses both in one month can face both amounts.</p>
+      <p>Credit notes are easy to forget. Sales teams often agree a return or discount before accounts hears about it. Set a clear process so every adjustment reaches your billing system.</p>
+      <h3 class="sm" id="what-is-the-fine-for-reporting-data-changes-late">What is the fine for reporting data changes late?</h3>
+      <p>The fine for reporting data changes late is AED 250 for each day of delay, or part of a day. It is limited to AED 5,000 per calendar month.</p>
+      <p>This fine is about your ASP. When data registered with the Federal Tax Authority (FTA) changes, you must tell your provider in writing.</p>
+      <p>Ministerial Decision No. 243 of 2025 gives <b>5 business days</b> from the FTA confirming the change.</p>
+      <p>Registered data can include details such as your business name or address. Keep a simple checklist. When you amend your FTA record, notify your ASP as the next step.</p>
+      <p>Both sellers and buyers have this duty.</p>
+    </section>
+
+    <section id="what-changed-under-cabinet-decision-no-173-of-2026">
+      <h2>What changed under Cabinet Decision No. 173 of 2026?</h2>
+      <p>What changed under Cabinet Decision No. 173 of 2026 is mainly the size and reach of some fines. It added a 12-month cap, lowered one daily fine and removed another.</p>
+      <p>The Ministry of Finance announced the new decision on 30 October 2026. It replaces Cabinet Decision No. 106 of 2025. Many older articles still quote the old figures, so check which decision a source uses.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Item</th><th>Old rule (106 of 2025)</th><th>Current rule (173 of 2026)</th></tr></thead><tbody>
+        <tr><td>Late implementation or ASP appointment</td><td class="txt">AED 5,000 a month, no 12-month cap</td><td class="txt">AED 5,000, then AED 5,000 a month, capped at AED 50,000 in 12 months</td></tr>
+        <tr><td>Late notice of data changes</td><td class="txt">AED 1,000 a day</td><td class="txt">AED 250 a day, up to AED 5,000 a month</td></tr>
+        <tr><td>Late notice of a system failure to the FTA</td><td class="txt">AED 1,000 a day</td><td class="txt">Fine removed</td></tr>
+        <tr><td>Missed e-invoice or e-credit note</td><td class="txt">AED 100 each, up to AED 5,000 a month</td><td class="txt">No change</td></tr>
+      </tbody></table></div>
+      <h3 class="sm" id="how-does-the-aed-50-000-penalty-cap-work">How does the AED 50,000 penalty cap work?</h3>
+      <p>The AED 50,000 penalty cap works over any period of 12 consecutive months. It limits the total fines for implementation failures in that period.</p>
+      <p>It is not tied to the calendar year. A new January does not automatically restart the count.</p>
+      <p>The cap covers late implementation, including a late ASP appointment. It also covers a recipient that fails to stay compliant after implementing.</p>
+      <p>The cap does <b>not</b> cover every e-invoicing fine. Missed invoices, missed credit notes and late data notices have their own monthly limits.</p>
+      <p>The cap is not a safe budget either. Paying a fine does not complete your setup. You still have to appoint a provider and comply.</p>
+      <h3 class="sm" id="which-e-invoicing-fines-were-reduced-or-removed">Which e-invoicing fines were reduced or removed?</h3>
+      <p>The e-invoicing fine that was reduced is the one for late notice of data changes. It fell from AED 1,000 a day to AED 250 a day, with a monthly limit of AED 5,000.</p>
+      <p>The fine that was removed is the one for failing to tell the FTA about a system failure. It was AED 1,000 a day under the old decision.</p>
+      <p>The new decision also deals with double penalties. When one person is both issuer and recipient for the same violation, only one penalty applies.</p>
+      <p>The fines for missed invoices and credit notes stayed the same.</p>
+    </section>
+
+    <section id="when-do-uae-e-invoicing-fines-start">
+      <h2>When do UAE e-invoicing fines start?</h2>
+      <p>UAE e-invoicing fines start when the system becomes mandatory for you and you miss a duty. Your date depends on your revenue or on whether you are a government entity.</p>
+      <p>The rollout is set by Ministerial Decision No. 244 of 2025 and its amendments.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Group</th><th>Appoint an ASP by</th><th>Implement by</th></tr></thead><tbody>
+        <tr><td>Revenue AED 50 million or more</td><td class="txt">30 October 2026 (passed)</td><td class="txt">1 January 2027</td></tr>
+        <tr><td>Revenue under AED 50 million</td><td class="txt">31 March 2027</td><td class="txt">1 July 2027</td></tr>
+        <tr><td>Government entities</td><td class="txt">31 March 2027</td><td class="txt">1 October 2027</td></tr>
+      </tbody></table></div>
+      <p>Revenue means gross income for your most recent accounting period. It is based on your financial statements. Where none are available, other documents accepted by the FTA can be used. It is not your profit.</p>
+      <h3 class="sm" id="what-is-the-deadline-for-revenue-of-aed-50-million-or-more">What is the deadline for revenue of AED 50 million or more?</h3>
+      <p>The deadline for revenue of AED 50 million or more was 30 October 2026 for appointing an ASP. Implementation is due by 1 January 2027.</p>
+      <p>The appointment date was first 31 July 2026. The Ministry extended it in May 2026. The go-live date did not move.</p>
+      <p>If you have not appointed a provider, act now. The date has passed. Choose a provider, sign, appoint it and begin testing. Ask a tax adviser to review your position.</p>
+      <h3 class="sm" id="what-is-the-deadline-for-revenue-under-aed-50-million">What is the deadline for revenue under AED 50 million?</h3>
+      <p>The deadline for revenue under AED 50 million is 31 March 2027 for appointing an ASP. Implementation is due by 1 July 2027.</p>
+      <p>These are two separate dates. Do not wait until July to start. The provider must be appointed first.</p>
+      <p>Plan backwards from March. Allow time to compare providers, clean your records and connect your software.</p>
+      <h3 class="sm" id="when-must-government-entities-start-e-invoicing">When must government entities start e-invoicing?</h3>
+      <p>Government entities must start e-invoicing by 1 October 2027. They must appoint an ASP by 31 March 2027.</p>
+      <p>Suppliers should note this too. Business-to-government transactions are part of the system. If you sell to public bodies, check that your customer records are ready.</p>
+    </section>
+
+    <section id="how-are-uae-e-invoicing-fines-calculated">
+      <h2>How are UAE e-invoicing fines calculated?</h2>
+      <p>UAE e-invoicing fines are calculated per month, per document or per day, depending on the violation. Then the relevant limit is applied.</p>
+      <p>Use three steps. First, identify the violation. Second, count the months, documents or days. Third, apply the limit.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Illustration</th><th>Calculation</th><th>Fine</th></tr></thead><tbody>
+        <tr><td>20 missed e-invoices in one month</td><td class="txt">20 × AED 100</td><td class="txt">AED 2,000</td></tr>
+        <tr><td>80 missed e-invoices in one month</td><td class="txt">AED 8,000, limited to AED 5,000</td><td class="txt">AED 5,000</td></tr>
+        <tr><td>80 missed e-invoices and 10 missed e-credit notes</td><td class="txt">AED 5,000 + AED 1,000</td><td class="txt">AED 6,000</td></tr>
+        <tr><td>Data notice 8 days late</td><td class="txt">8 × AED 250</td><td class="txt">AED 2,000</td></tr>
+        <tr><td>Data notice 30 days late within one month</td><td class="txt">AED 7,500, limited to AED 5,000</td><td class="txt">AED 5,000</td></tr>
+      </tbody></table></div>
+      <p>These are made-up examples. The FTA decides any actual penalty on the facts.</p>
+      <h3 class="sm" id="how-much-do-80-missed-invoices-cost-in-one-month">How much do 80 missed invoices cost in one month?</h3>
+      <p>The cost of 80 missed invoices in one month is AED 5,000. The basic sum is 80 × AED 100, which is AED 8,000. The monthly limit reduces it to AED 5,000.</p>
+      <p>Now add 10 missed credit notes in the same month. They cost AED 1,000 under their own limit. The total becomes AED 6,000.</p>
+      <p>Suppose the 80 invoices were split evenly across two months. Each month would have 40 invoices, or AED 4,000. The total would be AED 8,000, because neither month reaches the limit.</p>
+      <h3 class="sm" id="how-much-does-an-8-day-delay-in-reporting-changes-cost">How much does an 8-day delay in reporting changes cost?</h3>
+      <p>The cost of an 8-day delay in reporting changes is AED 2,000. The sum is 8 × AED 250.</p>
+      <p>Here, the 8 days are counted after the notice period has ended. A 20-day delay within one month would reach AED 5,000. Further days in that month would not raise the amount.</p>
+    </section>
+
+    <section id="who-must-comply-with-uae-e-invoicing">
+      <h2>Who must comply with UAE e-invoicing?</h2>
+      <p>Those who must comply with UAE e-invoicing are persons conducting business in the UAE, unless they or their transactions are excluded. VAT registration is not the only test.</p>
+      <p>Free zone and mainland businesses should both check their position. A small size does not by itself remove the duty. It mainly affects your date.</p>
+      <h3 class="sm" id="which-transactions-are-in-scope">Which transactions are in scope?</h3>
+      <p>The transactions in scope are business transactions that are not specifically excluded. In practice, this centres on business-to-business (B2B) and business-to-government (B2G) dealings.</p>
+      <p>Common examples include:</p>
+      <ul class="know">
+        <li>A trader selling goods to another company.</li>
+        <li>A consultant billing a corporate client.</li>
+        <li>A contractor invoicing a developer.</li>
+        <li>A supplier billing a government department.</li>
+        <li>A credit note issued for a returned business order.</li>
+      </ul>
+      <p>A retailer can also be in scope. Selling mostly to consumers does not remove duties for sales to businesses. You may also need to receive e-invoices from your suppliers.</p>
+      <h3 class="sm" id="which-transactions-are-excluded">Which transactions are excluded?</h3>
+      <p>The transactions that are excluded include certain sovereign government activities, certain airline services, certain financial services and, for a limited time, dealings within a tax group.</p>
+      <p>The list below is based on Ministerial Decision No. 197 of 2026.</p>
+      <ul class="know">
+        <li>Government activities in a sovereign capacity that do not compete with the private sector.</li>
+        <li>International passenger transport by airline where an electronic ticket is issued.</li>
+        <li>Related airline passenger services where an electronic miscellaneous document is issued.</li>
+        <li>International goods transport by airline with an airway bill, for 24 months from when the system takes effect.</li>
+        <li>Financial services that are VAT-exempt or zero-rated under the stated VAT rules.</li>
+        <li>Transactions between members of the same tax group, for 24 months from 1 January 2027.</li>
+      </ul>
+      <p>Business-to-consumer (B2C) sales are also outside the system for now.</p>
+      <p>Exclusions are narrow. One excluded activity does not mean your whole business is excluded. Check each type of transaction.</p>
+    </section>
+
+    <section id="how-can-you-avoid-uae-e-invoicing-fines">
+      <h2>How can you avoid UAE e-invoicing fines?</h2>
+      <p>You can avoid UAE e-invoicing fines by appointing a provider on time, preparing your data and checking every document after go-live.</p>
+      <p>Start with this short plan.</p>
+      <ol class="olist">
+        <li><b>Confirm your date.</b> Check your revenue group.</li>
+        <li><b>Name an owner.</b> Give one person responsibility for the project.</li>
+        <li><b>Appoint an ASP.</b> Do it before your deadline.</li>
+        <li><b>Test early.</b> Send sample invoices and credit notes.</li>
+        <li><b>Monitor daily.</b> Fix rejected documents quickly.</li>
+        <li><b>Report changes.</b> Tell your ASP when registered data changes.</li>
+      </ol>
+      <h3 class="sm" id="how-do-you-appoint-an-accredited-service-provider">How do you appoint an accredited service provider?</h3>
+      <p>You appoint an accredited service provider by choosing one from the Ministry of Finance list and completing the appointment through EmaraTax.</p>
+      <ol class="olist">
+        <li>Check whether your accounting software company is already an accredited provider.</li>
+        <li>Compare providers on price, connection method and support.</li>
+        <li>Agree the contract.</li>
+        <li>Log in to EmaraTax and open the e-invoicing section.</li>
+        <li>Select your provider and complete the verification steps.</li>
+        <li>Finish onboarding and connect your software.</li>
+      </ol>
+      <p>Signing a quote is not the same as completing the appointment. Check that the status is confirmed. Keep a record of the date.</p>
+      <p>For price estimates, see our <a href="/blog/uae-e-invoicing-cost">UAE e-invoicing cost guide</a>.</p>
+      <h3 class="sm" id="what-data-should-you-check-before-go-live">What data should you check before go-live?</h3>
+      <p>The data you should check before go-live includes your own details, your customer records, your item records and your tax settings.</p>
+      <ul class="know">
+        <li><b>Your business:</b> legal name, address and Tax Registration Number or Tax Identification Number.</li>
+        <li><b>Customers:</b> legal name, address and tax number.</li>
+        <li><b>Items:</b> clear descriptions and units of measure.</li>
+        <li><b>Tax:</b> correct VAT category and rate on each line.</li>
+        <li><b>Documents:</b> unique invoice numbers, dates and totals.</li>
+        <li><b>Credit notes:</b> a clear link to the original sale.</li>
+      </ul>
+      <p>Remove duplicate customer records. Fill in missing fields. Then test a standard invoice, a zero-rated or exempt sale if you have one, and a credit note.</p>
+      <p>Read each rejection message. Fix the cause in your master data, not only on that one invoice.</p>
+      <p>After go-live, reconcile your sales records with your sent e-invoices every week. This helps you find gaps early.</p>
+    </section>
+
+    <section id="uae-e-invoicing-fines-common-questions">
+      <h2>UAE e-invoicing fines: common questions</h2>
+      <h3 class="sm" id="who-pays-the-fine-the-seller-or-the-buyer">Who pays the fine, the seller or the buyer?</h3>
+      <p>The party that pays the fine is the one that failed in its duty. The seller, as issuer, pays for missed e-invoices and credit notes. Either the seller or the buyer can be fined for implementation failures or late data notices.</p>
+      <h3 class="sm" id="what-is-the-maximum-fine-for-late-implementation">What is the maximum fine for late implementation?</h3>
+      <p>The maximum fine for late implementation is AED 50,000 in any 12 consecutive months. Other e-invoicing violations have separate limits.</p>
+      <h3 class="sm" id="how-are-voluntary-users-treated-under-the-penalty-rules">How are voluntary users treated under the penalty rules?</h3>
+      <p>Voluntary users are outside the penalty decision while their use is voluntary. Fines can apply once the system becomes mandatory for them.</p>
+      <h3 class="sm" id="what-happened-to-the-system-failure-fine">What happened to the system failure fine?</h3>
+      <p>The system failure fine was removed from the table of penalties by Cabinet Decision No. 173 of 2026. Keep a record of any outage and ask your ASP what steps to follow.</p>
+      <h3 class="sm" id="which-law-sets-uae-e-invoicing-penalties">Which law sets UAE e-invoicing penalties?</h3>
+      <p>The law that sets UAE e-invoicing penalties is Cabinet Decision No. 173 of 2026. It replaced Cabinet Decision No. 106 of 2025.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="srclist">
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf" target="_blank" rel="noopener">Ministry of Finance: Ministerial Decision No. 243 of 2025</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-%E2%80%93-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf" target="_blank" rel="noopener">Ministerial Decision No. 197 of 2026 (text)</a></li>
+        <li><a href="https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System%20-%20publishing%20-%2007%202026.pdf" target="_blank" rel="noopener">Federal Tax Authority: Ministerial Decision No. 244 of 2025 and amendments</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf" target="_blank" rel="noopener">Cabinet Decision No. 173 of 2026 on e-invoicing violations and penalties</a></li>
+        <li><a href="https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/" target="_blank" rel="noopener">Ministry of Finance: updated e-invoicing penalties (30 October 2026)</a></li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/" target="_blank" rel="noopener">Ministry of Finance: ASP appointment deadline extension</a></li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-amends-electronic-invoicing-regulations-to-ease-the-burden-on-businesses/" target="_blank" rel="noopener">Ministry of Finance: Ministerial Decision No. 197 of 2026 amendments</a></li>
+        <li><a href="https://www.crowe.com/ae/news/new-violations-and-administrative-penalties" target="_blank" rel="noopener">Crowe UAE: old and new penalties compared</a></li>
+      </ul>
+      <p class="small">Updated 5 December 2026. This guide is general information, not tax or legal advice.</p>
+    </section>
+
+    <RelatedGuides current="uae-e-invoicing-non-compliance-fines" />
+
+    <SiteFooter />
+  </main>
+</BaseLayout>

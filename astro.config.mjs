@@ -9,8 +9,13 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      serialize: (item) =>
-        item.url.endsWith('/blog/uae-e-invoicing-asp-list') ? { ...item, lastmod: '2026-12-07' } : item,
+      serialize: (item) => {
+        const lastmod = {
+          '/blog/uae-e-invoicing-asp-list': '2026-12-07',
+          '/blog/uae-e-invoicing-non-compliance-fines': '2026-12-05',
+        }[new URL(item.url).pathname];
+        return lastmod ? { ...item, lastmod } : item;
+      },
     }),
   ],
 });
