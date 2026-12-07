@@ -1,0 +1,317 @@
+---
+import SiteFooter from '../../components/SiteFooter.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+import { WA } from '../../config/prices.js';
+
+/** Update these whenever rules change. */
+const PUBLISHED = "2026-12-07";
+const UPDATED_ISO = "2026-12-07";
+const UPDATED = '7 December 2026';
+
+const URL = "https://einvoicecost.ae/blog/peppol-e-invoicing-uae-guide";
+const title = "Peppol E-Invoicing in the UAE: The Complete 2027 Guide";
+const description = "Peppol e-invoicing in the UAE explained: the 5-corner model, PINT AE format, 2027 deadlines, penalties and how to connect your accounting software.";
+
+const wa = (t: string) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const ctaWa = wa('Hi, I read your Peppol e-invoicing guide. I use [software], about [number] invoices a year. Please send me my price.');
+
+const faqs = [
+  {
+    "q": "What is the difference between Peppol and PINT AE?",
+    "a": "Peppol is the network and its rules. PINT AE is the UAE invoice format sent over it. Think of Peppol as the delivery system and PINT AE as the standard form being delivered. You need both: a connection to the network through an ASP and invoice data that follows the UAE rules. Example: Like courier delivery of a standard application form, the courier moves it, while the form decides what information must be filled in."
+  },
+  {
+    "q": "Who registers your Peppol ID?",
+    "a": "Your ASP registers it, using your TIN. You still need to give your ASP accurate company details and complete the required onboarding. If you change providers, ask how your registration will be moved so that incoming invoices are not interrupted. Example: After you appoint an ASP and complete onboarding, it registers 0235 plus your TIN so that suppliers can send invoices to you."
+  },
+  {
+    "q": "What happens if your buyer is outside the UAE?",
+    "a": "You report the export e-invoice through your ASP. If the buyer has no Peppol ID, use the export address above and send the buyer a copy in the agreed format. Agree the format with your customer before the first shipment. The e-invoice meets the UAE side of the process, while your buyer may also need a PDF or other documents under their own rules or contract. Example: An exporter issues the e-invoice through its ASP and emails the overseas buyer a PDF copy for payment processing."
+  },
+  {
+    "q": "How much does UAE e-invoicing cost?",
+    "a": "The cost depends on your software, invoice volume and provider. See our UAE e-invoicing cost guide. Budget for more than the provider's fee. You may also have setup, integration, data cleaning, training and support costs. Ask for a written quote that shows one-time and yearly charges separately. Example: A business with 100 invoices a month should estimate about 1,200 sales invoices a year, add any received invoices the provider charges for, and use that volume when comparing quotes."
+  }
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://einvoicecost.ae/' },
+  { name: 'Blog', url: 'https://einvoicecost.ae/blog' },
+  { name: 'Peppol e-invoicing in the UAE', url: URL },
+];
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: UPDATED_ISO,
+  author: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  publisher: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  mainEntityOfPage: URL,
+  inLanguage: 'en',
+};
+
+const toc = [["what-is-peppol-e-invoicing-in-the-uae","What Is Peppol E-Invoicing in the UAE?"],["how-does-the-uae-5-corner-model-work","How Does the UAE 5-Corner Model Work?"],["what-is-the-pint-ae-invoice-format","What Is the PINT AE Invoice Format?"],["when-are-the-uae-e-invoicing-deadlines","When Are the UAE E-Invoicing Deadlines?"],["who-must-comply-with-uae-e-invoicing","Who Must Comply With UAE E-Invoicing?"],["what-are-the-penalties-for-non-compliance","What Are the Penalties for Non-Compliance?"],["how-can-you-connect-your-accounting-software-to","How Can You Connect Your Accounting Software to Peppol?"],["how-should-you-prepare-for-uae-e-invoicing","How Should You Prepare for UAE E-Invoicing?"],["faq","Frequently Asked Questions"],["sources","Sources"]];
+---
+
+<BaseLayout title={title} description={description} canonicalURL={URL} ogType="article" faqs={faqs} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  </Fragment>
+
+  <div class="band-navy">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">einvoicecost<span>.ae</span></a>
+        <div class="top-right">
+          <a class="link" href="/#compare">Compare all software</a>
+          <a class="btn-top" href={`https://wa.me/${WA}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> WhatsApp</a>
+        </div>
+      </header>
+      <nav class="gnav" aria-label="Software guides"><span class="gl">Guides</span><div class="gscroll"><a href="/quickbooks-online">QuickBooks Online</a><a href="/quickbooks-desktop">QuickBooks Desktop</a><a href="/excel">Excel</a><a href="/zoho-books">Zoho Books</a><a href="/tally">Tally</a><a href="/wafeq">Wafeq</a><a href="/other-software">Other software</a><a href="/switch-accounting-software">Switch software</a></div></nav>
+      <p class="crumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › Peppol e-invoicing in the UAE</p>
+      <p class="eyebrow">Blog · Compliance guide</p>
+      <h1>{title}</h1>
+      <p class="byline"><span>Updated <b>{UPDATED}</b></span></p>
+      <div class="answer" id="answer">
+        <p class="eyebrow">Quick answer</p>
+        <p>Peppol e-invoicing is the exchange of structured invoice data between businesses through Accredited Service Providers (ASPs), with tax data reported to the Federal Tax Authority (FTA). It covers business-to-business (B2B) and business-to-government (B2G) transactions, whether or not you are VAT-registered, unless an exclusion applies.</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap blog">
+    <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+    <section id="what-is-peppol-e-invoicing-in-the-uae">
+      <h2>What Is Peppol E-Invoicing in the UAE?</h2>
+      <p>In practice, you keep raising invoices in your own software, but the invoice data now passes through your ASP before it reaches your customer. The ASP checks the data, converts it into the required format, delivers it to the customer's provider and reports the tax details. This changes how invoices are created, sent, received and stored, so finance, IT and sales teams all need to be involved.</p>
+      <p><b>Example:</b> A Dubai office supplies company sells furniture to a trading company in Sharjah. Its software sends the invoice data to its ASP, which delivers a structured invoice to the buyer's ASP and reports the tax data to the FTA.</p>
+      <h3 class="sm">What does Peppol stand for?</h3>
+      <p>Peppol originally stood for Pan-European Public Procurement Online. It is now an international network, governed by OpenPeppol, that lets different software systems exchange business documents.</p>
+      <p>The name comes from the network's origin as a European project to simplify public procurement. Today it is used well beyond Europe. Its main advantage is that you connect once through a provider and can then exchange documents with other participants, instead of building a separate link for every customer or supplier.</p>
+      <p><b>Example:</b> A supplier using one accounting system can send an invoice to a customer using a completely different ERP, because both follow the same Peppol rules.</p>
+      <h3 class="sm">How is an e-invoice different from a PDF invoice?</h3>
+      <p>An e-invoice is a structured XML file that software can read and process automatically. A PDF is made for people to read and does not count as an e-invoice.</p>
+      <p>A PDF shows information visually, so someone must read it or use scanning software to capture it. In an e-invoice, each item, such as the invoice number, TIN, quantity and tax amount, sits in its own defined field. The receiving system can check and record these without retyping.</p>
+      <p><b>Example:</b> If you email a PDF for AED 10,500, your customer's accountant may type the figures into their system. With an e-invoice, the AED 10,000 net amount and AED 500 VAT arrive as separate data fields.</p>
+      <h3 class="sm">What is the role of the Federal Tax Authority?</h3>
+      <p>The FTA receives tax data from each e-invoice. Your invoice does not wait for FTA approval before it is sent to your buyer's provider.</p>
+      <p>The FTA receives a copy of the key tax data, which gives it a near real-time view of in-scope transactions. It does not deliver your invoice or collect payment for you. You remain responsible for the accuracy of the information, even though your ASP transmits it.</p>
+      <p><b>Example:</b> If you enter the wrong VAT category on a sale, the wrong category is reported. You need to correct it with a credit note and, where needed, a new invoice.</p>
+    </section>
+
+    <section id="how-does-the-uae-5-corner-model-work">
+      <h2>How Does the UAE 5-Corner Model Work?</h2>
+      <p>The invoice travels from the supplier to the buyer through each side's ASP, while the tax data goes to the FTA as the fifth corner.</p>
+      <p>The first four corners handle the business exchange between seller and buyer, much like a postal service with a sorting office on each side. The fifth corner handles tax reporting. You and your buyer can use different ASPs, because the providers communicate over the same network.</p>
+      <p><b>Example:</b> Your company uses ASP A and your customer uses ASP B. You do not need to join ASP B, as the invoice moves from A to B over Peppol.</p>
+      <h3 class="sm">What happens at each of the five corners?</h3>
+      <div class="tablewrap"><table><thead><tr><th>Corner</th><th>Who</th><th>What happens</th></tr></thead><tbody>
+        <tr><td class="txt">1</td><td class="txt">Supplier</td><td class="txt">Creates the invoice data in accounting or ERP software</td></tr>
+        <tr><td class="txt">2</td><td class="txt">Supplier's ASP</td><td class="txt">Converts and validates the data, sends the invoice and reports the tax data</td></tr>
+        <tr><td class="txt">3</td><td class="txt">Buyer's ASP</td><td class="txt">Receives and validates the invoice</td></tr>
+        <tr><td class="txt">4</td><td class="txt">Buyer</td><td class="txt">Receives the invoice in its system</td></tr>
+        <tr><td class="txt">5</td><td class="txt">FTA</td><td class="txt">Receives the tax data and returns a confirmation</td></tr>
+      </tbody></table></div>
+      <p>If validation fails at the buyer's ASP, the supplier's ASP and the FTA are told, and no tax data is reported.</p>
+      <p>Each corner has a clear job. If something goes wrong, status messages help you see where the problem occurred. Agree with your team who will monitor these messages and fix rejected invoices, as sending data from your software does not by itself mean the invoice was accepted.</p>
+      <p><b>Example:</b> An invoice is missing the buyer's required details. It fails validation, your team receives the error, corrects the customer record and sends the invoice again.</p>
+      <h3 class="sm">How is the UAE model different from Saudi Arabia's clearance model?</h3>
+      <p>In Saudi Arabia, standard B2B tax invoices are cleared by the tax authority before they reach the buyer. In the UAE, exchange and reporting run through ASPs without prior clearance.</p>
+      <p>The difference matters if your business works in both countries. A setup built for Saudi Arabia will not automatically meet UAE requirements, because the invoice format, network and approval process differ. Plan and test each country separately.</p>
+      <p><b>Example:</b> A group with companies in Riyadh and Dubai would need its Saudi entity to follow ZATCA rules, while its Dubai entity connects to a UAE ASP and uses PINT AE.</p>
+      <h3 class="sm">What is a UAE Peppol Participant ID?</h3>
+      <p>It is your electronic address on the network: <b>0235</b> followed by your 10-digit Tax Identification Number (TIN). Each member of a VAT group uses its own TIN, not the representative member's.</p>
+      <p>Other participants use this ID to find where your invoices should be delivered. Your TIN is the first 10 digits of your 15-digit Tax Registration Number (TRN). Ask your customers and suppliers for their IDs early and save them in your master data.</p>
+      <p><b>Example:</b> With a sample TRN of 100123456700003, the TIN is 1001234567 and the Participant ID is <b>0235:1001234567</b>.</p>
+    </section>
+
+    <section id="what-is-the-pint-ae-invoice-format">
+      <h2>What Is the PINT AE Invoice Format?</h2>
+      <p>PINT AE is the UAE version of the Peppol International invoice model. It sets the XML structure, data fields and validation rules for UAE e-invoices.</p>
+      <p>A common format means every provider reads each field the same way. You normally do not need to write XML yourself. Your job is to make sure your software holds the correct information, and your ASP or connector maps it into the right fields.</p>
+      <p><b>Example:</b> The "Customer TRN" box in your software must be mapped to the matching buyer field in PINT AE. If the box is empty or mapped wrongly, the invoice may fail validation.</p>
+      <h3 class="sm">Which data fields must a PINT AE invoice include?</h3>
+      <p>A tax invoice has 51 mandatory fields and a commercial invoice has 49. The main groups are:</p>
+      <ul class="olist">
+        <li>Invoice details: number, date, type and currency</li>
+        <li>Seller and buyer names, addresses and electronic addresses</li>
+        <li>Tax registration and legal registration details</li>
+        <li>Line items: description, quantity, price and tax category</li>
+        <li>Tax breakdown and totals</li>
+      </ul>
+      <p>UAE e-invoices do not need a QR code.</p>
+      <p>Many of these details already appear on your current VAT invoices, but some may be missing or stored as free text. Compare your invoice template and customer records with the official field list to find gaps before testing.</p>
+      <p><b>Example:</b> A line for 10 chairs at AED 200 each should show the description, quantity 10, unit price AED 200, net amount AED 2,000, the VAT category and AED 100 VAT at 5%.</p>
+      <h3 class="sm">How are errors on a sent e-invoice corrected?</h3>
+      <p>You correct a sent invoice with an electronic credit note, followed by a new invoice where needed. One credit note can refer to several earlier tax invoices.</p>
+      <p>A sent invoice stays on record, so you cannot simply overwrite or delete it. The credit note should refer to the original invoice, which keeps a clear audit trail. Credit notes can be for the full amount or only part of it.</p>
+      <p><b>Example:</b> You invoice 10 units at AED 1,000 each plus 5% VAT, totalling AED 10,500. The customer returns 2 units, so you issue an electronic credit note for AED 2,000 plus AED 100 VAT, totalling AED 2,100.</p>
+    </section>
+
+    <section id="when-are-the-uae-e-invoicing-deadlines">
+      <h2>When Are the UAE E-Invoicing Deadlines?</h2>
+      <div class="tablewrap"><table><thead><tr><th>Group</th><th>Appoint an ASP by</th><th>Go live by</th></tr></thead><tbody>
+        <tr><td class="txt">Revenue of AED 50 million or more</td><td class="txt">30 October 2026 (passed)</td><td class="txt">1 January 2027</td></tr>
+        <tr><td class="txt">Revenue below AED 50 million</td><td class="txt">31 March 2027</td><td class="txt">1 July 2027</td></tr>
+        <tr><td class="txt">Government entities</td><td class="txt">31 March 2027</td><td class="txt">1 October 2027</td></tr>
+      </tbody></table></div>
+      <p>There are two dates to track for each group: one to appoint an ASP and one to go live. Treat the appointment date as the start of the technical work, not the end. Integration, data cleaning, testing and staff training all take time.</p>
+      <p><b>Example:</b> A company with a 1 July 2027 go-live that signs with an ASP only on 31 March 2027 has about three months to connect, test and train.</p>
+      <h3 class="sm">When must businesses with revenue of AED 50 million or more comply?</h3>
+      <p>They must go live by <b>1 January 2027</b>. The date to appoint an ASP was 30 October 2026, so any business that has not appointed one should act now.</p>
+      <p>With go-live close, focus on the essentials first: appoint the ASP, finish onboarding, connect your main billing system and test your most common invoice types. Also check how you will receive supplier invoices.</p>
+      <p><b>Example:</b> A distributor with annual revenue of AED 80 million falls in this group and must be ready to exchange e-invoices from 1 January 2027.</p>
+      <h3 class="sm">When must businesses with revenue below AED 50 million comply?</h3>
+      <p>They must appoint an ASP by <b>31 March 2027</b> and go live by <b>1 July 2027</b>.</p>
+      <p>Smaller businesses have more time, but should not leave it until the last weeks. Starting early lets you compare providers, clean your records and fix software gaps. Some may also need to upgrade older accounting software.</p>
+      <p><b>Example:</b> A contracting company with annual revenue of AED 12 million must appoint an ASP by 31 March 2027 and go live by 1 July 2027.</p>
+      <h3 class="sm">When must government entities comply?</h3>
+      <p>Government entities must appoint an ASP by <b>31 March 2027</b> and go live by <b>1 October 2027</b>.</p>
+      <p>This date applies to government entities' own implementation. It does not delay the obligations of private businesses that supply them.</p>
+      <p><b>Example:</b> A supplier with AED 60 million revenue that bills a government entity in February 2027 follows its own 1 January 2027 date, not the government's 1 October 2027 date.</p>
+    </section>
+
+    <section id="who-must-comply-with-uae-e-invoicing">
+      <h2>Who Must Comply With UAE E-Invoicing?</h2>
+      <p>Any person conducting business in the UAE falls within the mandate, regardless of VAT registration, unless excluded.</p>
+      <p>VAT registration is not the test. A business below the VAT registration threshold can still be in scope if it conducts business in the UAE and makes B2B or B2G transactions. Review your transaction types before assuming you are outside the mandate.</p>
+      <p><b>Example:</b> A small consultancy that is not VAT-registered and bills other companies should plan for e-invoicing in line with its revenue group.</p>
+      <h3 class="sm">How are B2B and B2G invoices treated?</h3>
+      <p>Both are in scope. Your own revenue group sets your go-live date, including when your customer is a government entity with a later date. If a buyer has not yet implemented e-invoicing and has no Participant ID, use the address <b>0235:9900000098</b> and also give the buyer a regular tax invoice, such as a PDF.</p>
+      <p>For these sales, the e-invoice goes through your ASP even if the customer is in a later phase. Until that customer is ready, you may need to run two steps: transmit the e-invoice and also share the regular tax invoice. Review your customer list regularly, as more buyers will receive their own IDs over time.</p>
+      <p><b>Example:</b> In February 2027, a large company sells to a small firm that has not yet implemented e-invoicing. It uses 0235:9900000098 on the e-invoice and emails the firm a PDF tax invoice.</p>
+      <h3 class="sm">How are B2C sales treated?</h3>
+      <p>Sales to individuals who are not acting in business are currently outside the mandate. Normal VAT invoicing rules still apply.</p>
+      <p>The key point is who the customer is and whether they are acting in business. If you sell to both consumers and companies, your system should be able to tell them apart, so that business sales go through e-invoicing.</p>
+      <p><b>Example:</b> A furniture shop sells a desk to a person for home use, which is outside the mandate for now. It then sells 20 desks to a company, which is a B2B sale and in scope.</p>
+      <h3 class="sm">What rules apply to exports and imports?</h3>
+      <p>Export tax invoices must be issued as e-invoices. If the overseas buyer has no Peppol ID, use <b>0235:9900000099</b>. Imports of goods and services are not subject to e-invoicing, and normal VAT rules such as reverse charge continue to apply.</p>
+      <p>Exports and imports are treated differently because the mandate focuses on the invoices UAE businesses issue. For exports, your overseas customer may still need a readable copy. For imports, keep your existing process for recording foreign supplier invoices and VAT.</p>
+      <p><b>Example:</b> A Jebel Ali company sells goods to a buyer abroad with no Peppol ID and uses 0235:9900000099. When it buys software from a foreign supplier, that supplier's invoice does not go through UAE e-invoicing.</p>
+      <h3 class="sm">Which transactions are excluded from the mandate?</h3>
+      <ul class="olist">
+        <li>Sovereign activities of government entities that do not compete with the private sector</li>
+        <li>Certain airline passenger transport where an electronic ticket or document is issued</li>
+        <li>Airline transport of goods with an Airway Bill, for a temporary 24-month period</li>
+        <li>VAT-exempt financial services, including those zero-rated when exported</li>
+      </ul>
+      <p>Transactions within a VAT group are in scope but have a 24-month grace period starting 1 January 2027.</p>
+      <p>Exclusions apply to specific transactions, so a business with one excluded activity may still have to issue e-invoices for others. Check each revenue stream separately and record why you treat it as excluded.</p>
+      <p><b>Example:</b> A bank's VAT-exempt service may be excluded, while a standard-rated service it provides to a UAE business customer remains in scope. For VAT groups, the 24-month grace period runs from 1 January 2027 to the end of 2028.</p>
+    </section>
+
+    <section id="what-are-the-penalties-for-non-compliance">
+      <h2>What Are the Penalties for Non-Compliance?</h2>
+      <p>Penalties are set by Cabinet Decision No. 173 of 2026, which replaced Cabinet Decision No. 106 of 2025.</p>
+      <div class="tablewrap"><table><thead><tr><th>Violation</th><th>Penalty</th><th>Cap</th></tr></thead><tbody>
+        <tr><td class="txt">Failure to implement the system, including appointing an ASP</td><td class="txt">AED 5,000, plus AED 5,000 per month or part of a month while it continues</td><td class="txt">AED 50,000 in any 12 consecutive months</td></tr>
+        <tr><td class="txt">E-invoice not issued and sent on time</td><td class="txt">AED 100 per invoice</td><td class="txt">AED 5,000 per calendar month</td></tr>
+        <tr><td class="txt">E-credit note not issued and sent on time</td><td class="txt">AED 100 per credit note</td><td class="txt">AED 5,000 per calendar month</td></tr>
+        <tr><td class="txt">ASP not told of changes to registered data</td><td class="txt">AED 250 per day</td><td class="txt">AED 5,000 per calendar month</td></tr>
+      </tbody></table></div>
+      <p>Different penalties apply to different failures, and each has its own cap. Costs can build up over several months, so fix problems quickly. Keeping records of your ASP appointment, test results and system errors also helps you show what was done and when.</p>
+      <p><b>Example:</b> A business that misses invoices and also fails to report a change in its registered data could face two separate types of penalty.</p>
+      <h3 class="sm">How much is the fine for appointing an ASP late?</h3>
+      <p>It is AED 5,000 for the first instance, plus AED 5,000 for each month or part of a month that non-compliance continues, up to AED 50,000 in any 12 consecutive months. It can apply to recipients as well as issuers.</p>
+      <p>The monthly amount continues while the failure continues, so acting late is still better than delaying further. The cap applies to a rolling period of 12 consecutive months, not only to a calendar year.</p>
+      <p><b>Example:</b> As a simple illustration, an initial AED 5,000 followed by AED 5,000 for each of 3 further months totals AED 20,000. Confirm how months are counted for your own case with a tax advisor.</p>
+      <h3 class="sm">How much is the fine for each missing e-invoice?</h3>
+      <p>It is AED 100 per invoice, up to AED 5,000 per calendar month.</p>
+      <p>The monthly cap limits the amount for this violation, but it does not remove the duty to issue the invoices. Reconcile your sales ledger with your ASP's transmission report each month to catch missing documents.</p>
+      <p><b>Example:</b> Missing 30 invoices in a month would mean AED 3,000. Missing 80 would calculate to AED 8,000, but the cap limits it to AED 5,000 for that month.</p>
+    </section>
+
+    <section id="how-can-you-connect-your-accounting-software-to">
+      <h2>How Can You Connect Your Accounting Software to Peppol?</h2>
+      <p>Your software connects to an ASP, not directly to the FTA. The ASP handles PINT AE conversion, validation, delivery and reporting. Confirm each provider on the Ministry of Finance's list before you sign.</p>
+      <p>The best method depends on your software, invoice volume and how much manual work you can accept. Ask each provider for a demonstration using your own invoice types, and confirm who is responsible for setup, updates and support.</p>
+      <p><b>Example:</b> A business issuing a few invoices a month may manage with a web portal, while one issuing thousands will usually need an automated integration.</p>
+      <h3 class="sm">How do SAP, Oracle and Microsoft Dynamics connect?</h3>
+      <p>Usually through an API, middleware or a connector supplied by the ASP. Check how rejected invoices appear inside your ERP and how supplier invoices are received.</p>
+      <p>These systems often have custom fields, several company codes and high invoice volumes, so mapping and testing can take longer. Involve your ERP partner early and check that statuses and errors flow back into the system your finance team uses.</p>
+      <p><b>Example:</b> A group with three companies on SAP tests each company's TIN, invoice templates and tax codes separately before going live.</p>
+      <h3 class="sm">How do Odoo, NetSuite and TallyPrime connect?</h3>
+      <p>Usually through a plugin or API connector. Ask the provider which versions it supports and whether all mandatory fields are mapped.</p>
+      <p>A ready-made connector can shorten setup, but custom changes in your software may need extra work. Ask whether the connector handles sales, purchases and credit notes, and what happens when your software is updated.</p>
+      <p><b>Example:</b> A company that added a custom discount field in Odoo checks that the connector carries the discount correctly into the invoice totals.</p>
+      <p>Read more: <a href="/blog/tally-e-invoicing-uae-guide">Tally e-invoicing UAE guide</a></p>
+      <h3 class="sm">How do Zoho Books, QuickBooks and Xero connect?</h3>
+      <p>Through a built-in feature or an ASP integration, depending on the product and edition.</p>
+      <p>Check your exact product, edition and region, because features can differ between them. Confirm whether the service is included in your subscription or charged separately, and whether incoming supplier invoices are supported.</p>
+      <p><b>Example:</b> Before choosing, a QuickBooks user asks the ASP whether it supports QuickBooks Online, QuickBooks Desktop or both.</p>
+      <p>Read more: <a href="/blog/zoho-e-invoicing-uae-guide">Zoho e-invoicing guide</a> and <a href="/blog/quickbooks-online-vs-other-software-uae-e-invoicing">QuickBooks Online vs other software</a></p>
+      <h3 class="sm">What are the options for Excel or custom billing systems?</h3>
+      <p>Depending on the ASP, you can upload files, enter invoices in a web portal, or build an SFTP or API link.</p>
+      <p>File upload or manual entry can work for low volumes, but depends on careful data entry. Use a fixed template with required columns and avoid changing it without testing. A custom system with high volume will usually benefit from an API or automated file transfer.</p>
+      <p><b>Example:</b> A trader keeps invoices in Excel, fills in the ASP's template with customer TIN, items and VAT, uploads the file and then checks the rejection report.</p>
+    </section>
+
+    <section id="how-should-you-prepare-for-uae-e-invoicing">
+      <h2>How Should You Prepare for UAE E-Invoicing?</h2>
+      <ol class="olist">
+        <li>Confirm your revenue group and deadlines.</li>
+        <li>Choose and appoint an ASP, and complete onboarding through EmaraTax.</li>
+        <li>Clean your customer and vendor data.</li>
+        <li>Map your invoice data to PINT AE fields.</li>
+        <li>Test before going live.</li>
+        <li>Set up storage and train your team.</li>
+      </ol>
+      <p>Treat this as a small project with an owner, a timeline and clear tasks. Finance usually leads, with help from IT, sales and purchasing. Start with the steps that take longest, usually data cleaning and software integration.</p>
+      <p><b>Example:</b> A company with a July 2027 go-live might select its ASP in January, clean data in February and March, integrate in April, test in May and train staff in June.</p>
+      <h3 class="sm">How do you choose an Accredited Service Provider?</h3>
+      <p>Check that the provider is on the Ministry of Finance list. Then compare software compatibility, price per invoice, setup fees, support and how errors are reported.</p>
+      <p>Compare the total cost, not only the price per invoice. Ask about annual fees, setup charges, charges for received invoices, support hours, data export and contract exit terms.</p>
+      <p><b>Example:</b> One provider may have a low per-invoice price but a high setup fee. Compare both providers on first-year cost using your own invoice volume.</p>
+      <h3 class="sm">What customer and vendor data needs cleaning?</h3>
+      <p>Check legal names, TINs or TRNs, registration details, addresses, emirates and VAT categories.</p>
+      <p>Poor master data is a common reason for rejected invoices. Remove duplicate records, fill in missing fields and set a rule that new customers cannot be invoiced until the required details are complete.</p>
+      <p><b>Example:</b> Your system has "ABC Trading", "A.B.C. Trdg LLC" and "ABC LLC" for one customer. Merge them into one record with the registered legal name and correct TIN.</p>
+      <h3 class="sm">What should you test before going live?</h3>
+      <p>Test sales invoices, purchase invoices, credit notes, foreign-currency invoices, exports and rejected invoices. Tax amounts must also be shown in AED on foreign-currency invoices.</p>
+      <p>Use realistic data and test both successful and failed cases. Check that totals match your accounting records, errors reach the right person and corrected invoices are not recorded twice.</p>
+      <p><b>Example:</b> For a USD 1,000 sale with 5% VAT, the VAT is USD 50. At an assumed rate of 3.6725, the invoice should also show about AED 183.63 of VAT.</p>
+      <h3 class="sm">How long must e-invoices be stored?</h3>
+      <p>Taxable persons generally keep them for 5 years after the tax period, and others for 5 years from the end of the calendar year. Real estate records are kept for 7 years. Disputes, audits and voluntary disclosures can extend the period.</p>
+      <p>Keep the structured invoice data, not just a PDF copy. Confirm where your ASP stores the files, for how long, and how you can download them if you change providers.</p>
+      <p><b>Example:</b> For a taxable person with a tax period ending 31 March 2027, the basic 5-year period runs to 31 March 2032, unless something extends it.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details open><summary>What is the difference between Peppol and PINT AE?</summary><p>Peppol is the network and its rules. PINT AE is the UAE invoice format sent over it.</p><p>Think of Peppol as the delivery system and PINT AE as the standard form being delivered. You need both: a connection to the network through an ASP and invoice data that follows the UAE rules.</p><p><b>Example:</b> Like courier delivery of a standard application form, the courier moves it, while the form decides what information must be filled in.</p></details>
+        <details><summary>Who registers your Peppol ID?</summary><p>Your ASP registers it, using your TIN.</p><p>You still need to give your ASP accurate company details and complete the required onboarding. If you change providers, ask how your registration will be moved so that incoming invoices are not interrupted.</p><p><b>Example:</b> After you appoint an ASP and complete onboarding, it registers 0235 plus your TIN so that suppliers can send invoices to you.</p></details>
+        <details><summary>What happens if your buyer is outside the UAE?</summary><p>You report the export e-invoice through your ASP. If the buyer has no Peppol ID, use the export address above and send the buyer a copy in the agreed format.</p><p>Agree the format with your customer before the first shipment. The e-invoice meets the UAE side of the process, while your buyer may also need a PDF or other documents under their own rules or contract.</p><p><b>Example:</b> An exporter issues the e-invoice through its ASP and emails the overseas buyer a PDF copy for payment processing.</p></details>
+        <details><summary>How much does UAE e-invoicing cost?</summary><p>The cost depends on your software, invoice volume and provider. See our <a href="/blog/uae-e-invoicing-cost">UAE e-invoicing cost guide</a>.</p><p>Budget for more than the provider's fee. You may also have setup, integration, data cleaning, training and support costs. Ask for a written quote that shows one-time and yearly charges separately.</p><p><b>Example:</b> A business with 100 invoices a month should estimate about 1,200 sales invoices a year, add any received invoices the provider charges for, and use that volume when comparing quotes.</p></details>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="srclist">
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf" target="_blank" rel="noopener">Ministry of Finance: UAE Electronic Invoicing Guidelines</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoice-Mandatory-Field-Requirements.pdf" target="_blank" rel="noopener">Ministry of Finance: UAE Electronic Invoice Mandatory Fields</a></li>
+        <li><a href="https://www.crowe.com/ae/news/new-violations-and-administrative-penalties" target="_blank" rel="noopener">Crowe UAE: Cabinet Decision No. 173 of 2026</a></li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-cabinet-resolution-on-administrative-fines-related-to-electronic-invoicing-system/" target="_blank" rel="noopener">Ministry of Finance: Cabinet Decision No. 106 of 2025 (since replaced)</a></li>
+        <li><a href="https://www.cleartax.com/ae/e-invoicing-uae" target="_blank" rel="noopener">ClearTax: e-invoicing in the UAE, deadlines</a></li>
+      </ul>
+      <p class="small">Updated 7 December 2026. This guide is general information, not tax or legal advice. Rules can change, so check the latest Ministry of Finance and FTA publications.</p>
+    </section>
+
+    <RelatedGuides current="peppol-e-invoicing-uae-guide" />
+
+    <section class="final">
+      <div><h2>Get your exact price</h2><p class="sub">Tell us your software and your yearly invoice count. We reply with your price and next steps, usually the same day.</p></div>
+      <a class="btn-wa" href={ctaWa} target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </section>
+
+    <SiteFooter />
+  </main>
+</BaseLayout>

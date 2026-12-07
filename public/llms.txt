@@ -38,6 +38,7 @@ Above 500 invoices you pay for your exact number of invoices, no slabs or bracke
 - [Wafeq](https://einvoicecost.ae/wafeq)
 - [Other software](https://einvoicecost.ae/other-software)
 - [Switch to Zoho Books, Tally or Wafeq](https://einvoicecost.ae/switch-accounting-software)
+- [Peppol E-Invoicing in the UAE: The Complete 2027 Guide](https://einvoicecost.ae/blog/peppol-e-invoicing-uae-guide): 5-corner model, PINT AE format, Participant ID, 2027 deadlines, scope and exclusions, Cabinet Decision No. 173 of 2026 penalties and how to connect accounting software
 - [5 Cheap E-Invoicing Solutions in Dubai: 2027 Comparison](https://einvoicecost.ae/blog/cheap-e-invoicing-solution-dubai): Wafeq from AED 690 a year, Tally no per-invoice fee, Zoho Books about AED 1,265, Excel AED 4,000 and QuickBooks AED 6,000 to 7,000 in year one, plus 7 ways to avoid overpaying
 - [QuickBooks Online vs Zoho, Tally and Wafeq: UAE e-invoicing compared (2027)](https://einvoicecost.ae/blog/quickbooks-online-vs-other-software-uae-e-invoicing): QuickBooks Online AED 6,000 in year one then AED 1,500 vs built-in ASPs, 3-year totals at 500 and 5,000 invoices, four examples and when to stay or switch
 - [QuickBooks Desktop e-invoicing UAE: cost, setup and editions](https://einvoicecost.ae/blog/quickbooks-desktop-e-invoicing-uae-guide): AED 7,000 in year one then AED 1,500, connector and ASP setup, Pro vs Premier vs Enterprise, and examples for service firms, traders, distributors, contractors and subcontractors
