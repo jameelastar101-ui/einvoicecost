@@ -1,0 +1,459 @@
+---
+import SiteFooter from '../../components/SiteFooter.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+import { WA } from '../../config/prices.js';
+
+/** Update these whenever the rules change. */
+const PUBLISHED = '2026-12-07';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
+
+const URL = 'https://einvoicecost.ae/blog/e-invoicing-supply-chain';
+const title = "UAE E-Invoicing for Supply Chain: 2027 Compliance Guide";
+const description = "UAE e-invoicing for supply chains: the 5-corner Peppol model, revenue-based deadlines, and ERP/ASP steps for suppliers, freight forwarders and buyers.";
+
+const faqs = [
+  {
+    "q": "Does a PDF invoice count as an e-invoice?",
+    "a": "No. A PDF, scan, Word file, image or emailed copy is not an e-invoice. The legal e-invoice is an XML file in the UAE format, PINT AE. You can still send a PDF as a convenience copy."
+  },
+  {
+    "q": "Which supply chain transactions are in scope?",
+    "a": "B2B and B2G sales of goods and services are in scope unless a specific exclusion applies. That includes domestic transport, warehousing, customs clearance fees, distribution and exports of goods."
+  },
+  {
+    "q": "Which transactions are excluded?",
+    "a": "The exclusions are a short list. Sales to individuals who are not in business are also outside the system for now."
+  },
+  {
+    "q": "What is supply chain e-invoicing in the UAE?",
+    "a": "Supply chain e-invoicing in the UAE means suppliers, freight forwarders and buyers exchange invoices and credit notes as structured data through Accredited Service Providers, with the tax data reported to the Federal Tax Authority. It covers business-to-business and business-to-government transactions, including those of Free Zone companies and businesses without VAT registration."
+  },
+  {
+    "q": "Who are the five corners?",
+    "a": "Two businesses, their two service providers and the tax authority."
+  },
+  {
+    "q": "What does an Accredited Service Provider (ASP) do?",
+    "a": "An ASP is a provider accredited under Ministry of Finance rules to run your side of the exchange. It checks each document against the UAE rules, sends and receives it over Peppol, reports the tax data and returns status messages. Both issuers and recipients appoint one."
+  },
+  {
+    "q": "What happens if an e-invoice is rejected?",
+    "a": "A document that fails validation gets a failure status back through the providers. Correct the data in your source system and send it again. A commercial dispute is a different thing: if the price or quantity is wrong on a valid e-invoice, the supplier corrects it with an e-credit note."
+  },
+  {
+    "q": "How does the UAE 5-corner e-invoicing model work?",
+    "a": "The supplier sends invoice data to its Accredited Service Provider. That provider validates it, converts it to PINT AE and sends it over the Peppol network to the buyer's provider, which delivers it to the buyer. Tax data goes to the Federal Tax Authority, the fifth corner. The FTA does not pre-approve invoices."
+  },
+  {
+    "q": "What is the deadline for revenue of AED 50 million or more?",
+    "a": "Go-live is 1 January 2027, under four weeks from 7 December 2026. The appointment date has passed, so spend the time left on live-data testing, credit notes and incoming supplier invoices."
+  },
+  {
+    "q": "What is the deadline for revenue below AED 50 million?",
+    "a": "Appoint by 31 March 2027 and go live by 1 July 2027. Don't treat March as the start of the project, because cleaning customer and item data usually has to happen first."
+  },
+  {
+    "q": "What if you missed the ASP appointment deadline?",
+    "a": "Appoint one now. The penalty for late appointment builds month by month, so each month of delay can add to the bill. Keep a dated record of your onboarding steps and speak to your tax adviser about your position."
+  },
+  {
+    "q": "What are the penalties for non-compliance?",
+    "a": "Cabinet Decision No. 173 of 2026 sets the current penalties and replaces the 2025 schedule. They apply only from the date e-invoicing is mandatory for you."
+  },
+  {
+    "q": "When is the UAE e-invoicing deadline for your business?",
+    "a": "Businesses with revenue of AED 50 million or more go live on 1 January 2027 and had to appoint an ASP by 30 October 2026. Businesses below AED 50 million appoint by 31 March 2027 and go live on 1 July 2027. Government entities appoint by 31 March 2027 and start on 1 October 2027."
+  },
+  {
+    "q": "What is the PINT AE format?",
+    "a": "PINT AE is the UAE version of the Peppol international invoice standard. It defines the fields, code lists and validation rules. Businesses without VAT registration issue electronic commercial invoices in the same system."
+  },
+  {
+    "q": "What is a Peppol Participant ID?",
+    "a": "It is your address on the Peppol network: 0235 followed by your 10-digit Tax Identification Number (TIN). For a VAT-registered business, the TIN is the first 10 digits of the TRN."
+  },
+  {
+    "q": "How soon must an e-invoice be issued?",
+    "a": "VAT-registered businesses follow the VAT Law timeline, generally 14 days from the date of supply. Other issuers have 14 business days from the date of the transaction, which is the earlier of the transaction itself or receipt of payment."
+  },
+  {
+    "q": "How long must e-invoices be stored?",
+    "a": "Keep e-invoices, credit notes and related data for the period in the Tax Procedures Law, generally five years, and provide them to the FTA on request. Since 1 October 2026 the data no longer has to be stored inside the UAE."
+  },
+  {
+    "q": "What are the technical requirements for UAE e-invoices?",
+    "a": "UAE e-invoices must be XML files in the PINT AE format, sent through an ASP over Peppol. A tax invoice has 51 mandatory fields and a commercial invoice has 49. Each business needs a Peppol participant ID, must meet the issue deadline and must keep its records. No QR code is required."
+  },
+  {
+    "q": "How does it automate three-way matching?",
+    "a": "Your ERP can compare each incoming line with the purchase order and goods received note without retyping. E-invoicing supplies the data, but it doesn't do the matching. Ask suppliers to quote your PO number and use the same item codes and units that you do."
+  },
+  {
+    "q": "How are freight charges, surcharges and customs duties shown?",
+    "a": "As invoice lines or as charges, each with its own amount and tax treatment. Set up separate charge codes for freight, fuel surcharge, handling and duty so they don't arrive as one lump sum. Foreign-currency tax invoices also need the VAT amount in AED."
+  },
+  {
+    "q": "Can buyers use self-billing?",
+    "a": "Yes, for VAT purposes, if there is an agreement with the supplier and the buyer is on the e-invoicing system. Self-billing isn't available for commercial invoices or for suppliers without VAT registration."
+  },
+  {
+    "q": "How does e-invoicing affect supply chain operations?",
+    "a": "E-invoicing moves invoice errors to the front of the process. Data that used to be fixed by phone after a PDF arrived now has to be right before the invoice passes validation. In return, buyers receive line-level data their systems can match automatically, provided order references, units and tax codes are filled in correctly."
+  },
+  {
+    "q": "Which buyer data should you clean first?",
+    "a": "Start with the customers who get the most invoices. Check legal name, TIN or TRN, address, emirate, country code and Peppol ID. For a buyer not yet on the system, the guidelines give the placeholder endpoint 0235:9900000098. For an export buyer without a Peppol ID, use 0235:9900000099."
+  },
+  {
+    "q": "Which ERP fields need mapping?",
+    "a": "Map seller and buyer identifiers, invoice type, dates, currency, line description, quantity, unit code, price, tax category, tax rate and totals. Replace free-text units such as \"pcs\" with standard codes, and link every credit note to its original invoice."
+  },
+  {
+    "q": "What should suppliers do to prepare?",
+    "a": "Suppliers should clean buyer data, fix item units and tax codes, pick one system event that creates the invoice, and set up a daily check for rejected documents. Manufacturers, distributors and wholesalers carry the issuing penalties, so test invoices, returns, rebates and exports before go-live rather than only a simple sale."
+  },
+  {
+    "q": "Is air cargo exempt from UAE e-invoicing?",
+    "a": "Only partly, and only for a time. The exclusion covers international goods transport by an airline where an Airway Bill is issued, for 24 months. Don't assume it covers a forwarder's own handling, clearance, trucking or warehousing fees. Confirm each charge with your tax adviser."
+  },
+  {
+    "q": "How should disbursements and pass-through charges be billed?",
+    "a": "First decide whether each cost is a true disbursement paid for your client or a service you re-bill, because the VAT treatment differs. An agent may issue an invoice for a disclosed principal, but the principal stays responsible. If you import goods and pay import VAT for another party, you issue the e-invoice and can show that VAT as a document-level charge."
+  },
+  {
+    "q": "Where do Bill of Lading and container numbers go?",
+    "a": "Agree this with your ASP. PINT AE has optional fields for a customs reference number and Incoterms on exports. For Bill of Lading, container and job numbers, ask which reference or note field your ASP will use, and tell your large customers so their systems read it."
+  },
+  {
+    "q": "What should freight forwarders and 3PLs do to prepare?",
+    "a": "Freight forwarders and 3PLs should sort every charge type before connecting an ASP: own service fees, pass-through costs, agent billing, import VAT paid for clients and airline cargo under an Airway Bill. Then map job and shipment references into the invoice data, so shippers can match each bill to a consignment."
+  },
+  {
+    "q": "Do buyers need an ASP to receive e-invoices?",
+    "a": "Yes. A recipient in scope must appoint an ASP and process e-invoices and e-credit notes through the system. A recipient that falls out of compliance after going live can be penalised."
+  },
+  {
+    "q": "Do import invoices come through Peppol?",
+    "a": "No. Imports of goods and concerned services are not subject to e-invoicing, so keep your current process for overseas supplier invoices and reverse charge accounting."
+  },
+  {
+    "q": "What should buyers do to prepare?",
+    "a": "Buyers need an appointed ASP, a Peppol ID and an accounts payable process that accepts structured invoices. Clean supplier records, require purchase order numbers, decide who handles mismatches and test receipt of invoices and credit notes. Retailers and procurement teams that rarely issue B2B invoices still have recipient obligations once their phase starts."
+  },
+  {
+    "q": "How do you connect your ERP to an ASP?",
+    "a": "Connect your ERP to an ASP in five steps: clean master data, appoint an accredited provider, map your fields to PINT AE, test in a sandbox and go live with someone watching rejections. Cloud accounting tools may connect quickly. Large ERPs and transport systems need more mapping and testing, so start early."
+  },
+  {
+    "q": "How much does supply chain e-invoicing cost in the UAE?",
+    "a": "Cost depends mainly on your software and the number of invoices you send. With einvoicecost.ae, up to 500 invoices costs AED 4,000 on Excel, AED 6,000 on QuickBooks Online and AED 7,000 on QuickBooks Desktop in the first year, then AED 1,500 a year. Other ERPs add a quoted connector."
+  },
+  {
+    "q": "Do Free Zone companies need e-invoicing?",
+    "a": "Yes. Free Zone companies follow the same rules for B2B and B2G transactions. The invoice carries a Free Zone flag, and extra beneficiary details can be required."
+  },
+  {
+    "q": "Do businesses that aren't VAT-registered need it?",
+    "a": "Yes, if they conduct business in the UAE and the transaction isn't excluded. They issue electronic commercial invoices."
+  },
+  {
+    "q": "Do UAE e-invoices need a QR code?",
+    "a": "No. UAE e-invoices are XML files and don't carry a QR code or barcode."
+  }
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://einvoicecost.ae/' },
+  { name: 'Blog', url: 'https://einvoicecost.ae/blog' },
+  { name: 'E-invoicing for supply chain', url: URL },
+];
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: UPDATED_ISO,
+  author: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  publisher: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  mainEntityOfPage: URL,
+  inLanguage: 'en',
+};
+
+const toc = [["what","What is it?"],["model","The 5-corner model"],["deadlines","Deadlines and penalties"],["technical","Technical requirements"],["operations","Operational impact"],["suppliers","Suppliers"],["forwarders","Freight forwarders and 3PLs"],["buyers","Buyers"],["connect","Connect your ERP"],["cost","Cost"],["faq","FAQ"],["sources","Sources"]];
+---
+
+<BaseLayout title={title} description={description} canonicalURL={URL} ogType="article" faqs={faqs} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  </Fragment>
+
+  <div class="band-navy">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">einvoicecost<span>.ae</span></a>
+        <div class="top-right">
+          <a class="link" href="/#compare">Compare all software</a>
+          <a class="btn-top" href={`https://wa.me/${WA}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> WhatsApp</a>
+        </div>
+      </header>
+      <nav class="gnav" aria-label="Software guides"><span class="gl">Guides</span><div class="gscroll"><a href="/quickbooks-online">QuickBooks Online</a><a href="/quickbooks-desktop">QuickBooks Desktop</a><a href="/excel">Excel</a><a href="/zoho-books">Zoho Books</a><a href="/tally">Tally</a><a href="/wafeq">Wafeq</a><a href="/other-software">Other software</a><a href="/switch-accounting-software">Switch software</a></div></nav>
+      <p class="crumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › E-invoicing for supply chain</p>
+      <p class="eyebrow">Blog · Supply chain and logistics</p>
+      <h1>{title}</h1>
+      <p class="byline"><span>Updated <b>{UPDATED}</b> · Prices in AED, excluding 5% VAT</span></p>
+    </div>
+  </div>
+
+  <main class="wrap blog">
+    <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+    <section id="what">
+      <h2>What is supply chain e-invoicing in the UAE?</h2>
+      <p>Supply chain e-invoicing in the UAE means suppliers, freight forwarders and buyers exchange invoices and credit notes as structured data through Accredited Service Providers, with the tax data reported to the Federal Tax Authority. It covers business-to-business and business-to-government transactions, including those of Free Zone companies and businesses without VAT registration.</p>
+      <p>The change is in what you send, not what you sell. Your order, delivery and payment terms stay as they are. The invoice at the end of that chain stops being a document a person reads and becomes a record a system reads, so a blank field that someone once overlooked can now stop the invoice.</p>
+      <p>A single shipment can produce a goods invoice, a haulage bill, a customs clearance fee and a credit note for short delivery. Each of those that is in scope now has to travel as data your customer's system can read.</p>
+      <h3 class="sm" id="does-a-pdf-invoice-count-as-an-e-invoice">Does a PDF invoice count as an e-invoice?</h3>
+      <p>No. A PDF, scan, Word file, image or emailed copy is not an e-invoice. The legal e-invoice is an XML file in the UAE format, PINT AE. You can still send a PDF as a convenience copy.</p>
+      <p>The difference is that software can read each field of an XML file without guessing. A PDF is a picture of the information, even when you can select the text. Emailing a PDF to a customer in scope doesn't meet the requirement on its own.</p>
+      <h3 class="sm" id="which-supply-chain-transactions-are-in-scope">Which supply chain transactions are in scope?</h3>
+      <p>B2B and B2G sales of goods and services are in scope unless a specific exclusion applies. That includes domestic transport, warehousing, customs clearance fees, distribution and exports of goods.</p>
+      <p>Look at each transaction rather than each company. One business can have in-scope and excluded sales on the same day, for example a delivery to a retailer and a cash sale to a member of the public.</p>
+      <h3 class="sm" id="which-transactions-are-excluded">Which transactions are excluded?</h3>
+      <p>The exclusions are a short list. Sales to individuals who are not in business are also outside the system for now.</p>
+      <p>An exclusion removes the exchange and reporting requirement for that transaction only. It doesn't change the VAT treatment, and it doesn't exclude the rest of your business. Note the two time-limited items, because your system will need to start sending them when the period ends.</p>
+      <div class="tablewrap"><table class="text">
+        <thead><tr><th>Excluded transaction</th><th>Time limit</th></tr></thead>
+        <tbody>
+          <tr><td>Government activities in a sovereign capacity that don't compete with the private sector</td><td>None stated</td></tr>
+          <tr><td>International airline passenger transport with an electronic ticket, and related passenger services with an electronic miscellaneous document</td><td>None stated</td></tr>
+          <tr><td>International goods transport by an airline where an Airway Bill is issued</td><td>24 months</td></tr>
+          <tr><td>VAT-exempt or zero-rated financial services</td><td>None stated</td></tr>
+          <tr><td>Transactions between members of the same Tax Group</td><td>24 months from 1 January 2027</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="model">
+      <h2>How does the UAE 5-corner e-invoicing model work?</h2>
+      <p>The supplier sends invoice data to its Accredited Service Provider. That provider validates it, converts it to PINT AE and sends it over the Peppol network to the buyer's provider, which delivers it to the buyer. Tax data goes to the Federal Tax Authority, the fifth corner. The FTA does not pre-approve invoices.</p>
+      <p>Think of it like email between two providers, with strict rules about what each message must contain. You don't need to use the same ASP as your customer or supplier. Each side picks its own, and the Peppol network connects the two.</p>
+      <h3 class="sm" id="who-are-the-five-corners">Who are the five corners?</h3>
+      <p>Two businesses, their two service providers and the tax authority.</p>
+      <p>Corners 1 and 4 are your systems and your trading partner's. Corners 2 and 3 do the technical work. You take both roles over time: you are Corner 1 when you bill a customer and Corner 4 when a supplier bills you.</p>
+      <div class="tablewrap"><table class="text">
+        <thead><tr><th>Corner</th><th>Who</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Supplier</td><td>Creates the invoice in its ERP, accounting software or TMS and passes the data to its ASP</td></tr>
+          <tr><td>2</td><td>Supplier's ASP</td><td>Validates, converts to PINT AE, transmits and reports tax data</td></tr>
+          <tr><td>3</td><td>Buyer's ASP</td><td>Receives, validates, confirms back to Corner 2 and reports tax data</td></tr>
+          <tr><td>4</td><td>Buyer</td><td>Gets the invoice into its accounts payable system</td></tr>
+          <tr><td>5</td><td>Federal Tax Authority</td><td>Receives the tax data</td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="sm" id="what-does-an-accredited-service-provider-asp-do">What does an Accredited Service Provider (ASP) do?</h3>
+      <p>An ASP is a provider accredited under Ministry of Finance rules to run your side of the exchange. It checks each document against the UAE rules, sends and receives it over Peppol, reports the tax data and returns status messages. Both issuers and recipients appoint one.</p>
+      <p>When you compare providers, ask practical questions. Does it connect to your software version? Can your team see why a document failed? Is support available when your warehouse is dispatching? How do you get your data back if you leave?</p>
+      <h3 class="sm" id="what-happens-if-an-e-invoice-is-rejected">What happens if an e-invoice is rejected?</h3>
+      <p>A document that fails validation gets a failure status back through the providers. Correct the data in your source system and send it again. A commercial dispute is a different thing: if the price or quantity is wrong on a valid e-invoice, the supplier corrects it with an e-credit note.</p>
+      <p>Common causes are a wrong identifier, a missing mandatory field, an invalid code or totals that don't add up. A rejected document has not met your obligation to issue and send it, so treat the failure queue as urgent while the issue deadline is still running.</p>
+    </section>
+
+    <section id="deadlines">
+      <h2>When is the UAE e-invoicing deadline for your business?</h2>
+      <p>Businesses with revenue of AED 50 million or more go live on 1 January 2027 and had to appoint an ASP by 30 October 2026. Businesses below AED 50 million appoint by 31 March 2027 and go live on 1 July 2027. Government entities appoint by 31 March 2027 and start on 1 October 2027.</p>
+      <p>Your phase follows your own revenue, not your customer's. A small haulier serving a large manufacturer keeps the later date, even though the manufacturer starts issuing e-invoices first. If your revenue is close to AED 50 million, check the figure against your latest financial statements before you plan around either date.</p>
+      <div class="tablewrap"><table class="text">
+        <thead><tr><th>Who</th><th>Appoint an ASP by</th><th>Go live</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue AED 50 million or more</td><td>30 October 2026 (passed)</td><td><b>1 January 2027</b></td></tr>
+          <tr><td>Revenue below AED 50 million</td><td><b>31 March 2027</b></td><td><b>1 July 2027</b></td></tr>
+          <tr><td>Government entities</td><td>31 March 2027</td><td>1 October 2027</td></tr>
+          <tr><td>Voluntary adopters</td><td>Before going live</td><td>Any time from 1 July 2026</td></tr>
+        </tbody>
+      </table></div>
+      <h3 class="sm" id="what-is-the-deadline-for-revenue-of-aed-50-million-or-more">What is the deadline for revenue of AED 50 million or more?</h3>
+      <p>Go-live is 1 January 2027, under four weeks from 7 December 2026. The appointment date has passed, so spend the time left on live-data testing, credit notes and incoming supplier invoices.</p>
+      <p>Freeze non-essential billing changes until after the switch. Agree who is on duty on the first working days of January, how staff report a failed invoice and how customers will be told if something is delayed.</p>
+      <h3 class="sm" id="what-is-the-deadline-for-revenue-below-aed-50-million">What is the deadline for revenue below AED 50 million?</h3>
+      <p>Appoint by 31 March 2027 and go live by 1 July 2027. Don't treat March as the start of the project, because cleaning customer and item data usually has to happen first.</p>
+      <p>A practical plan is to clean data in January and February, appoint the provider before March ends and test from April to June. You can also start voluntarily before July, which gives your team practice before penalties apply to you.</p>
+      <h3 class="sm" id="what-if-you-missed-the-asp-appointment-deadline">What if you missed the ASP appointment deadline?</h3>
+      <p>Appoint one now. The penalty for late appointment builds month by month, so each month of delay can add to the bill. Keep a dated record of your onboarding steps and speak to your tax adviser about your position.</p>
+      <p>Confirm that the appointment shows as complete on EmaraTax. Signing a contract with a provider is not the same as appointing it there. Then move straight to testing, because the go-live date has not moved.</p>
+      <h3 class="sm" id="what-are-the-penalties-for-non-compliance">What are the penalties for non-compliance?</h3>
+      <p>Cabinet Decision No. 173 of 2026 sets the current penalties and replaces the 2025 schedule. They apply only from the date e-invoicing is mandatory for you.</p>
+      <p>The caps limit each penalty type, not your total exposure. For example, 80 invoices missed in one month would be AED 8,000 at AED 100 each, so the AED 5,000 cap applies. Missed credit notes are capped separately. Report changes to your registered data to your ASP within five business days of the FTA confirming them.</p>
+      <div class="tablewrap"><table class="text">
+        <thead><tr><th>Violation</th><th>Penalty</th><th>Cap</th></tr></thead>
+        <tbody>
+          <tr><td>Not implementing the system or not appointing an ASP on time, or a recipient not staying compliant</td><td>AED 5,000, then AED 5,000 for each further month or part month</td><td>AED 50,000 in any 12 consecutive months</td></tr>
+          <tr><td>E-invoice not issued and sent through the system</td><td>AED 100 per invoice</td><td>AED 5,000 a month</td></tr>
+          <tr><td>E-credit note not issued and sent through the system</td><td>AED 100 per credit note</td><td>AED 5,000 a month</td></tr>
+          <tr><td>Not telling your ASP about changes to your FTA-registered data</td><td>AED 250 per day or part day</td><td>AED 5,000 a month</td></tr>
+        </tbody>
+      </table></div>
+      <p>See our guide to <a href="/blog/uae-e-invoicing-non-compliance-fines">UAE e-invoicing non-compliance fines</a>.</p>
+    </section>
+
+    <section id="technical">
+      <h2>What are the technical requirements for UAE e-invoices?</h2>
+      <p>UAE e-invoices must be XML files in the PINT AE format, sent through an ASP over Peppol. A tax invoice has 51 mandatory fields and a commercial invoice has 49. Each business needs a Peppol participant ID, must meet the issue deadline and must keep its records. No QR code is required.</p>
+      <p>Most of this is handled by your ASP and your software. What stays with you is the quality of the data. An ASP can convert a correct record into XML, but it can't know your customer's right TRN or which tax category an item belongs to.</p>
+      <h3 class="sm" id="what-is-the-pint-ae-format">What is the PINT AE format?</h3>
+      <p>PINT AE is the UAE version of the Peppol international invoice standard. It defines the fields, code lists and validation rules. Businesses without VAT registration issue electronic commercial invoices in the same system.</p>
+      <p>You won't type XML yourself. Your software holds the data and your ASP builds the file. The code lists matter most in daily work: invoice type, unit of measure and tax category must use the accepted codes, not your internal abbreviations.</p>
+      <h3 class="sm" id="what-is-a-peppol-participant-id">What is a Peppol Participant ID?</h3>
+      <p>It is your address on the Peppol network: 0235 followed by your 10-digit Tax Identification Number (TIN). For a VAT-registered business, the TIN is the first 10 digits of the TRN.</p>
+      <p>For example, a business with TIN 1234567890 would be addressed as 0235:1234567890. Collect this ID from your regular customers and suppliers and store it in their master records, so invoices go to the right place.</p>
+      <h3 class="sm" id="how-soon-must-an-e-invoice-be-issued">How soon must an e-invoice be issued?</h3>
+      <p>VAT-registered businesses follow the VAT Law timeline, generally 14 days from the date of supply. Other issuers have 14 business days from the date of the transaction, which is the earlier of the transaction itself or receipt of payment.</p>
+      <p>As an example, a VAT-registered supplier delivering on 5 July 2027 would generally need the e-invoice sent by 19 July 2027. Payment dates and continuous supplies can change the starting point, so don't rely on month-end batch billing without checking it against these limits.</p>
+      <h3 class="sm" id="how-long-must-e-invoices-be-stored">How long must e-invoices be stored?</h3>
+      <p>Keep e-invoices, credit notes and related data for the period in the Tax Procedures Law, generally five years, and provide them to the FTA on request. Since 1 October 2026 the data no longer has to be stored inside the UAE.</p>
+      <p>Keep the original XML, not only a printed or PDF view of it. Check what your ASP stores, for how long and how you can export it. Your responsibility to keep the records doesn't end because you change provider.</p>
+    </section>
+
+    <section id="operations">
+      <h2>How does e-invoicing affect supply chain operations?</h2>
+      <p>E-invoicing moves invoice errors to the front of the process. Data that used to be fixed by phone after a PDF arrived now has to be right before the invoice passes validation. In return, buyers receive line-level data their systems can match automatically, provided order references, units and tax codes are filled in correctly.</p>
+      <p>This reaches beyond the finance team. Sales staff who open customer accounts, warehouse staff who record short deliveries and buyers who raise purchase orders all feed the invoice. Tell each of them which fields they now own.</p>
+      <h3 class="sm" id="how-does-it-automate-three-way-matching">How does it automate three-way matching?</h3>
+      <p>Your ERP can compare each incoming line with the purchase order and goods received note without retyping. E-invoicing supplies the data, but it doesn't do the matching. Ask suppliers to quote your PO number and use the same item codes and units that you do.</p>
+      <p>Say you order 100 cartons, receive 96 and are billed for 100. A system with clean references can flag the four-carton gap at once. If the supplier bills in pieces while you order in cartons, the match fails even though nothing is wrong, so agree units first.</p>
+      <h3 class="sm" id="how-are-freight-charges-surcharges-and-customs-duties-shown">How are freight charges, surcharges and customs duties shown?</h3>
+      <p>As invoice lines or as charges, each with its own amount and tax treatment. Set up separate charge codes for freight, fuel surcharge, handling and duty so they don't arrive as one lump sum. Foreign-currency tax invoices also need the VAT amount in AED.</p>
+      <p>Separate lines help your customer see what each amount is for and code it to the right cost account. They also help you, since a disputed surcharge can be corrected with a credit note for that amount without reworking the whole bill.</p>
+      <h3 class="sm" id="can-buyers-use-self-billing">Can buyers use self-billing?</h3>
+      <p>Yes, for VAT purposes, if there is an agreement with the supplier and the buyer is on the e-invoicing system. Self-billing isn't available for commercial invoices or for suppliers without VAT registration.</p>
+      <p>This suits arrangements where the buyer knows the quantity first, such as consignment or vendor-managed stock. Agree in writing who numbers the document, how the supplier checks it and how errors are corrected, so the same supply isn't invoiced by both sides.</p>
+    </section>
+
+    <section id="suppliers">
+      <h2>What should suppliers do to prepare?</h2>
+      <p>Suppliers should clean buyer data, fix item units and tax codes, pick one system event that creates the invoice, and set up a daily check for rejected documents. Manufacturers, distributors and wholesalers carry the issuing penalties, so test invoices, returns, rebates and exports before go-live rather than only a simple sale.</p>
+      <p>Pull a month of past invoices and credit notes and look at where they differed from a standard sale: free goods, rebates, advance payments, branch deliveries, exports. That sample is your test list, and it shows which data your system doesn't hold today.</p>
+      <h3 class="sm" id="which-buyer-data-should-you-clean-first">Which buyer data should you clean first?</h3>
+      <p>Start with the customers who get the most invoices. Check legal name, TIN or TRN, address, emirate, country code and Peppol ID. For a buyer not yet on the system, the guidelines give the placeholder endpoint 0235:9900000098. For an export buyer without a Peppol ID, use 0235:9900000099.</p>
+      <p>Sort your customer list by invoice count over the past year. Fixing the top accounts usually covers a large share of your volume quickly. Then add a rule that no new account can be opened with those fields blank.</p>
+      <h3 class="sm" id="which-erp-fields-need-mapping">Which ERP fields need mapping?</h3>
+      <p>Map seller and buyer identifiers, invoice type, dates, currency, line description, quantity, unit code, price, tax category, tax rate and totals. Replace free-text units such as "pcs" with standard codes, and link every credit note to its original invoice.</p>
+      <p>Build a simple table with three columns: the PINT AE field, where it sits in your ERP and who maintains it. Any row with an empty second column is a gap to close through a new field, a default value or a process change.</p>
+      <p>Selling through branches or van routes? See our <a href="/blog/uae-e-invoicing-distributors">e-invoicing guide for distributors and wholesalers</a>.</p>
+    </section>
+
+    <section id="forwarders">
+      <h2>What should freight forwarders and 3PLs do to prepare?</h2>
+      <p>Freight forwarders and 3PLs should sort every charge type before connecting an ASP: own service fees, pass-through costs, agent billing, import VAT paid for clients and airline cargo under an Airway Bill. Then map job and shipment references into the invoice data, so shippers can match each bill to a consignment.</p>
+      <p>Forwarding is harder than a goods sale because one job can mix your own fees with costs you paid to carriers, ports and customs. Take a few closed job files and label every charge on them. Where your team disagrees about a charge, settle it with your tax adviser before it goes into the system.</p>
+      <h3 class="sm" id="is-air-cargo-exempt-from-uae-e-invoicing">Is air cargo exempt from UAE e-invoicing?</h3>
+      <p>Only partly, and only for a time. The exclusion covers international goods transport by an airline where an Airway Bill is issued, for 24 months. Don't assume it covers a forwarder's own handling, clearance, trucking or warehousing fees. Confirm each charge with your tax adviser.</p>
+      <p>On a mixed job, the airline's international carriage may fall under the exclusion while your other services don't. Give excluded and in-scope charges separate codes now. That also makes it easier to bring air cargo in when the 24 months end.</p>
+      <h3 class="sm" id="how-should-disbursements-and-pass-through-charges-be-billed">How should disbursements and pass-through charges be billed?</h3>
+      <p>First decide whether each cost is a true disbursement paid for your client or a service you re-bill, because the VAT treatment differs. An agent may issue an invoice for a disclosed principal, but the principal stays responsible. If you import goods and pay import VAT for another party, you issue the e-invoice and can show that VAT as a document-level charge.</p>
+      <p>Keep the evidence with the job file: whose name is on the supplier's invoice, whether you added a margin and what your client agreement says. These facts usually decide how a cost is treated, and your tax adviser will ask for them.</p>
+      <h3 class="sm" id="where-do-bill-of-lading-and-container-numbers-go">Where do Bill of Lading and container numbers go?</h3>
+      <p>Agree this with your ASP. PINT AE has optional fields for a customs reference number and Incoterms on exports. For Bill of Lading, container and job numbers, ask which reference or note field your ASP will use, and tell your large customers so their systems read it.</p>
+      <p>Use the same field and format every time. A shipper can automate freight bill checks only if the container number is always in the same place and written the same way. Test this with two or three of your largest customers.</p>
+    </section>
+
+    <section id="buyers">
+      <h2>What should buyers do to prepare?</h2>
+      <p>Buyers need an appointed ASP, a Peppol ID and an accounts payable process that accepts structured invoices. Clean supplier records, require purchase order numbers, decide who handles mismatches and test receipt of invoices and credit notes. Retailers and procurement teams that rarely issue B2B invoices still have recipient obligations once their phase starts.</p>
+      <p>Receiving is easy to leave until last, and that's a mistake. If incoming e-invoices land in a queue nobody checks, approvals stall and suppliers start chasing. Decide where each invoice goes, who approves it and what happens when there is no matching order.</p>
+      <h3 class="sm" id="do-buyers-need-an-asp-to-receive-e-invoices">Do buyers need an ASP to receive e-invoices?</h3>
+      <p>Yes. A recipient in scope must appoint an ASP and process e-invoices and e-credit notes through the system. A recipient that falls out of compliance after going live can be penalised.</p>
+      <p>If you both sell and buy, one appointment normally covers sending and receiving, but confirm that your contract includes both. Check how received documents are priced, as a business with many suppliers can receive far more than it sends.</p>
+      <h3 class="sm" id="do-import-invoices-come-through-peppol">Do import invoices come through Peppol?</h3>
+      <p>No. Imports of goods and concerned services are not subject to e-invoicing, so keep your current process for overseas supplier invoices and reverse charge accounting.</p>
+      <p>Your overseas supplier will keep sending its usual invoice. That means accounts payable runs two routes side by side: structured data for UAE e-invoices and your existing entry process for imports. Make sure staff know which is which.</p>
+    </section>
+
+    <section id="connect">
+      <h2>How do you connect your ERP to an ASP?</h2>
+      <p>Connect your ERP to an ASP in five steps: clean master data, appoint an accredited provider, map your fields to PINT AE, test in a sandbox and go live with someone watching rejections. Cloud accounting tools may connect quickly. Large ERPs and transport systems need more mapping and testing, so start early.</p>
+      <p>The order of the steps matters. Mapping fields before the data is clean means testing the same errors repeatedly. Give each step a named owner from finance or IT and a target date, then work backwards from your go-live date.</p>
+      <ol class="steps">
+        <li>
+          <h3 id="clean-your-master-data">Clean your master data</h3>
+          <p>Fix customer, supplier and item records. Check TINs, TRNs, legal names, addresses, unit codes and tax categories.</p>
+          <p>Start with duplicate accounts, blank identifiers and free-text units, since these are quick to find with a system report.</p>
+        </li>
+        <li>
+          <h3 id="appoint-an-accredited-provider">Appoint an accredited provider</h3>
+          <p>Pick one from the Ministry of Finance list and appoint it on EmaraTax. Ask whether it connects to your ERP version and whether received invoices are counted in the price.</p>
+          <p>Check the provider's legal name against the official list, because some sellers work through another company's accreditation.</p>
+        </li>
+        <li>
+          <h3 id="map-your-erp-to-pint-ae">Map your ERP to PINT AE</h3>
+          <p>Connect by API, a ready connector or secure file transfer. Choose one event, such as invoice posting, as the trigger so nothing is sent twice.</p>
+          <p>Decide at the same time how statuses come back into your ERP, so users don't need to log in to a second portal to find failures.</p>
+        </li>
+        <li>
+          <h3 id="test-in-a-sandbox">Test in a sandbox</h3>
+          <p>Run a normal sale, a credit note, a foreign-currency invoice, an export, a self-billed invoice if you use them, an incoming supplier invoice and a deliberate failure.</p>
+          <p>Use real customer and item records, because made-up test data hides the problems you are trying to find.</p>
+        </li>
+        <li>
+          <h3 id="go-live-and-monitor-rejections">Go live and monitor rejections</h3>
+          <p>Name one person to clear the exception queue every day. Fix the cause in the master data, not just the one invoice.</p>
+          <p>Review the failure reasons every week for the first month, then adjust the data rules that let those errors in.</p>
+        </li>
+      </ol>
+      <p>Running a TMS or warehouse system next to your accounts package? Decide which one is the source of the invoice before you map anything. Two systems sending the same job is an easy way to bill a customer twice.</p>
+    </section>
+
+    <section id="cost">
+      <h2>How much does supply chain e-invoicing cost in the UAE?</h2>
+      <p>Cost depends mainly on your software and the number of invoices you send. With einvoicecost.ae, up to 500 invoices costs AED 4,000 on Excel, AED 6,000 on QuickBooks Online and AED 7,000 on QuickBooks Desktop in the first year, then AED 1,500 a year. Other ERPs add a quoted connector.</p>
+      <p>The invoice fee is only part of the budget. Allow for staff time on data cleaning, any ERP upgrade and the connection of side systems such as a TMS or warehouse software. Ask for a first-year total and a yearly total in writing before you sign.</p>
+      <div class="tablewrap"><table class="text">
+        <thead><tr><th>Your software</th><th>First year, up to 500 invoices</th><th>Each year after</th></tr></thead>
+        <tbody>
+          <tr><td>Excel</td><td>AED 4,000</td><td>AED 1,500</td></tr>
+          <tr><td>QuickBooks Online</td><td>AED 6,000</td><td>AED 1,500</td></tr>
+          <tr><td>QuickBooks Desktop</td><td>AED 7,000</td><td>AED 1,500</td></tr>
+          <tr><td>SAP, Oracle, Dynamics, Odoo and others</td><td>AED 4,000 + connector</td><td>AED 1,500</td></tr>
+        </tbody>
+      </table></div>
+      <p>Above 500 invoices, each extra invoice is AED 0.75. A forwarder on QuickBooks Online sending 3,000 a year pays AED 7,875 in the first year and AED 3,375 after. Invoices you receive aren't counted. Zoho Books, TallyPrime and Wafeq have e-invoicing built in. Prices exclude 5% VAT. See the <a href="/blog/uae-e-invoicing-cost">full UAE e-invoicing cost guide</a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <p>These are the three scope questions that come up outside the sections above: Free Zone status, VAT registration and QR codes. In short, a Free Zone licence or having no TRN does not by itself take you out of e-invoicing, and the UAE format does not need a QR code on any invoice.</p>
+      <div class="faq">
+        <details><summary>Do Free Zone companies need e-invoicing?</summary><p>Yes. Free Zone companies follow the same rules for B2B and B2G transactions. The invoice carries a Free Zone flag, and extra beneficiary details can be required.</p><p>Being in a Free Zone can affect the VAT treatment and the details on the invoice, but it doesn't remove the e-invoicing obligation. Check how your system identifies Free Zone supplies before testing.</p></details>
+        <details><summary>Do businesses that aren't VAT-registered need it?</summary><p>Yes, if they conduct business in the UAE and the transaction isn't excluded. They issue electronic commercial invoices.</p><p>You will need a TIN and an appointed ASP, and your phase is still set by your revenue. A small transport operator without a TRN should plan for this in the same way as a registered business.</p></details>
+        <details><summary>Do UAE e-invoices need a QR code?</summary><p>No. UAE e-invoices are XML files and don't carry a QR code or barcode.</p><p>If you print a PDF copy for a driver or store keeper, you can lay it out as you like. Just remember that the copy is not the e-invoice.</p></details>
+      </div>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="srclist">
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2025/10/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf" target="_blank" rel="noopener">Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/Ministerial-Decision-No.-197-of-2026-%E2%80%93-Amending-Certain-Provisions-of-Ministerial-Decision-No.-243-of-2025-on-the-Electronic-Invoicing-System_En.pdf" target="_blank" rel="noopener">Ministerial Decision No. 197 of 2026 (amendments)</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf" target="_blank" rel="noopener">Cabinet Decision No. 173 of 2026 (penalties)</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf" target="_blank" rel="noopener">Ministry of Finance: UAE Electronic Invoicing Guidelines</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoice-Mandatory-Field-Requirements.pdf" target="_blank" rel="noopener">Ministry of Finance: Mandatory Field Requirements</a></li>
+        <li><a href="https://tax.gov.ae/en/media.centre/News/federal.tax.authority.calls.on.persons.subject.to.einvoicing.to.comply.wit.the.prescribed.legal.deadlines.and.avoid.administrative.penalties.aspx" target="_blank" rel="noopener">Federal Tax Authority: e-invoicing deadlines</a></li>
+      </ul>
+      <p class="small">Rules checked on 7 December 2026. This guide is general information, not tax or legal advice.</p>
+    </section>
+
+    <RelatedGuides current="e-invoicing-supply-chain" />
+
+    <section class="final">
+      <div><h2>Get your exact price</h2><p class="sub">Message us your software and yearly invoice count. We reply with your price and next steps.</p></div>
+      <a class="btn-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </section>
+
+    <SiteFooter />
+  </main>
+</BaseLayout>

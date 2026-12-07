@@ -11,6 +11,8 @@ export default defineConfig({
     sitemap({
       serialize: (item) => {
         const lastmod = {
+          '/blog/e-invoicing-supply-chain': '2026-12-07',
+          '/blog/uae-e-invoicing-terms-of-use-eula': '2026-12-07',
           '/blog/uae-e-invoicing-erp-integration-guide': '2026-12-07',
           '/blog/uae-e-invoicing-asp-list': '2026-12-07',
           '/blog/uae-e-invoicing-non-compliance-fines': '2026-12-05',

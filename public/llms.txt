@@ -38,6 +38,8 @@ Above 500 invoices you pay for your exact number of invoices, no slabs or bracke
 - [Wafeq](https://einvoicecost.ae/wafeq)
 - [Other software](https://einvoicecost.ae/other-software)
 - [Switch to Zoho Books, Tally or Wafeq](https://einvoicecost.ae/switch-accounting-software)
+- [UAE E-Invoicing for Supply Chain: 2027 Compliance Guide](https://einvoicecost.ae/blog/e-invoicing-supply-chain): 5-corner model, deadlines, penalties and ERP/ASP steps for suppliers, freight forwarders and buyers
+- [UAE e-invoicing terms of use and EULA clauses](https://einvoicecost.ae/blog/uae-e-invoicing-terms-of-use-eula): licence, data accuracy, FTA reporting authority, record retention, PDPL, liability, suspension and disputes for users, vendors and ASPs
 - [UAE e-invoicing ERP integration guide](https://einvoicecost.ae/blog/uae-e-invoicing-erp-integration-guide): timelines, steps and ASP options for SAP, Oracle, Dynamics, Odoo, Zoho and Tally, by revenue tier and B2B/B2C
 - [UAE e-invoicing non-compliance fines: 2027 guide](https://einvoicecost.ae/blog/uae-e-invoicing-non-compliance-fines): fines under Cabinet Decision No. 173 of 2026, the AED 50,000 cap, deadlines and how to avoid penalties
 - [UAE e-invoicing ASP list: all 91 accredited providers](https://einvoicecost.ae/blog/uae-e-invoicing-asp-list): accredited service provider list, how to choose, costs, questions to ask, EmaraTax steps and deadlines

@@ -1,0 +1,217 @@
+---
+import SiteFooter from '../../components/SiteFooter.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+import { WA } from '../../config/prices.js';
+
+/** Update these whenever the rules change. */
+const PUBLISHED = '2026-12-07';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
+
+const URL = 'https://einvoicecost.ae/blog/uae-e-invoicing-terms-of-use-eula';
+const title = "UAE E-Invoicing Terms of Use: Key EULA Clauses and Templates";
+const description = "Understand UAE e-invoicing EULA clauses for users, vendors and ASPs, with sample templates on data accuracy, FTA reporting, liability and disputes.";
+
+const faqs = [
+  {
+    "q": "Does ASP validation mean my invoice is tax compliant?",
+    "a": "ASP validation does not mean your invoice is fully tax compliant. It confirms that the data passes the required format and field checks. An invoice can pass and still show the wrong VAT rate, amount or customer, which remains your responsibility to correct. Treat validation as a first check, not an audit. Review tax codes and customer records regularly. Example: An invoice bills 100 units when only 10 were delivered. All fields are complete, so it may pass validation although the amount is wrong."
+  },
+  {
+    "q": "Who owns the invoice data?",
+    "a": "Invoice data ownership usually stays with the customer, and the agreement should say so. The provider receives permission to process it to deliver the service and meet legal duties. Check for clauses allowing the provider to reuse, analyse or share your data for other purposes. Ownership is only useful if you can also access and export the data. Check rights over anonymised or combined data too. Example: A clause lets the provider use \"aggregated data\" for market reports. A customer can ask for that use to be removed or limited so its prices and clients cannot be identified."
+  },
+  {
+    "q": "Can an accounting firm process invoices for clients under a standard licence?",
+    "a": "An accounting firm usually cannot process invoices for clients under a standard single-business licence. It needs a partner, reseller or multi-tenant agreement that permits acting for others, along with written authority from each client. Using one company's account for several clients can breach the licence and mix their records. Example: A firm with 20 bookkeeping clients signs a multi-client plan and sets up a separate account for each, instead of sending all invoices through its own."
+  }
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://einvoicecost.ae/' },
+  { name: 'Blog', url: 'https://einvoicecost.ae/blog' },
+  { name: 'E-invoicing terms of use', url: URL },
+];
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: UPDATED_ISO,
+  author: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  publisher: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  mainEntityOfPage: URL,
+  inLanguage: 'en',
+};
+
+const toc = [["what-is-an-e-invoicing-eula-or-terms-of-use","What is an e-invoicing EULA or Terms of Use?"],["which-clauses-should-businesses-check-as-e-invoicing-users","Which clauses should businesses check as e-invoicing users?"],["which-clauses-matter-for-e-invoicing-vendors-and-asps","Which clauses matter for e-invoicing vendors and ASPs?"],["who-is-liable-for-rejected-invoices-and-tax-penalties","Who is liable for rejected invoices and tax penalties?"],["what-should-multi-tenant-erp-and-accounting-partners-include","What should multi-tenant ERP and accounting partners include?"],["when-can-a-provider-suspend-or-terminate-access","When can a provider suspend or terminate access?"],["which-law-and-courts-govern-a-uae-e-invoicing-agreement","Which law and courts govern a UAE e-invoicing agreement?"],["frequently-asked-questions","Frequently asked questions"]];
+---
+
+<BaseLayout title={title} description={description} canonicalURL={URL} ogType="article" faqs={faqs} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  </Fragment>
+
+  <div class="band-navy">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">einvoicecost<span>.ae</span></a>
+        <div class="top-right">
+          <a class="link" href="/#compare">Compare all software</a>
+          <a class="btn-top" href={`https://wa.me/${WA}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> WhatsApp</a>
+        </div>
+      </header>
+      <nav class="gnav" aria-label="Software guides"><span class="gl">Guides</span><div class="gscroll"><a href="/quickbooks-online">QuickBooks Online</a><a href="/quickbooks-desktop">QuickBooks Desktop</a><a href="/excel">Excel</a><a href="/zoho-books">Zoho Books</a><a href="/tally">Tally</a><a href="/wafeq">Wafeq</a><a href="/other-software">Other software</a><a href="/switch-accounting-software">Switch software</a></div></nav>
+      <p class="crumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › E-invoicing terms of use</p>
+      <p class="eyebrow">Blog · Contract guide</p>
+      <h1>{title}</h1>
+      <p class="byline"><span>Updated <b>{UPDATED}</b></span></p>
+    </div>
+  </div>
+
+  <main class="wrap blog">
+    <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+    <section id="what-is-an-e-invoicing-eula-or-terms-of-use">
+      <h2>What is an e-invoicing EULA or Terms of Use?</h2>
+      <p>An e-invoicing EULA or Terms of Use is the agreement that sets how a business may use a provider's platform to issue, exchange and report electronic invoices. It covers licence limits, data accuracy, tax reporting, data protection, liability, suspension and dispute resolution.</p>
+      <p>The two names are often used for one document. A EULA focuses on the right to use the software, while Terms of Use cover the wider service. Paid services may also have an order form or service level agreement, so check which document wins if they conflict.</p>
+      <p><b>Example:</b> A trading company subscribes to a platform. The order form allows 5,000 invoices a year, and the Terms of Use say what happens if the company exceeds that volume.</p>
+      <h3 class="sm" id="how-does-the-uae-five-corner-peppol-model-affect-these-terms">How does the UAE five-corner Peppol model affect these terms?</h3>
+      <p>The UAE five-corner Peppol model puts service providers between the supplier and buyer, with the Federal Tax Authority (FTA) as the fifth corner. The terms should therefore authorise the Accredited Service Provider (ASP) to validate and exchange invoices and report tax data, and state who handles failed transmissions.</p>
+      <p>The five corners are the supplier, the supplier's ASP, the buyer's ASP, the buyer and the FTA. An invoice can fail at more than one point, so the terms should say who monitors status messages, who is told about a rejection and how quickly.</p>
+      <p><b>Example:</b> A supplier in Dubai sends an invoice to a buyer in Sharjah. The supplier's ASP checks it and passes it to the buyer's ASP, and tax data goes to the FTA. If a required field is missing, the supplier needs to know so it can correct and resend.</p>
+      <h3 class="sm" id="who-needs-an-e-invoicing-agreement-users-vendors-or-asps">Who needs an e-invoicing agreement: users, vendors or ASPs?</h3>
+      <p>Users, vendors and ASPs all need an e-invoicing agreement, because each carries different duties. Users supply accurate invoice data. Software vendors provide the system or integration. ASPs validate, transmit and report invoices. Accounting firms and ERP partners serving several clients also need multi-client terms.</p>
+      <p>One company can fill more than one role. A software vendor that is not accredited may connect its product to a separate ASP, which means two sets of terms apply. Ask which company is responsible for each step.</p>
+      <p><b>Example:</b> A retailer uses accounting software from one company and an ASP from another. If an invoice is not sent, both agreements should make clear who investigates.</p>
+    </section>
+
+    <section id="which-clauses-should-businesses-check-as-e-invoicing-users">
+      <h2>Which clauses should businesses check as e-invoicing users?</h2>
+      <p>Businesses using an e-invoicing platform should check the clauses on licence scope, data accuracy, account security, fees, service levels, liability, suspension and data export. Pay closest attention to who bears the cost of rejected or late invoices, and whether you can retrieve your records when you leave.</p>
+      <p>Read these clauses against how your business actually invoices. Check volume limits, extra charges, renewal terms and price changes as well as the legal wording.</p>
+      <p><b>Example:</b> A distributor sends most of its invoices at month end. It should confirm there is no rate limit or support gap that would delay a large batch.</p>
+      <h3 class="sm" id="what-does-the-licence-allow-you-to-do">What does the licence allow you to do?</h3>
+      <p>The licence usually allows you to issue, receive, validate and archive invoices for your own business only. It is normally non-exclusive and non-transferable. Processing invoices for other companies, reverse engineering the software or bypassing security controls is typically prohibited unless a separate agreement permits it.</p>
+      <p>The licence is permission to use the service, not ownership of the software. Check how it defines "your business", especially if you have branches, subsidiaries or several legal entities.</p>
+      <p><b>Example:</b> A group has three companies with separate tax registrations. A licence granted to one company may not cover the other two unless they are named as users.</p>
+      <h3 class="sm" id="who-is-responsible-for-invoice-data-accuracy-and-tax-compliance">Who is responsible for invoice data accuracy and tax compliance?</h3>
+      <p>Responsibility for invoice data accuracy and tax compliance usually stays with the business issuing the invoice. That includes prices, VAT treatment, descriptions and tax registration details. An ASP checks that the invoice meets required format and field rules; it does not confirm that your tax treatment is correct.</p>
+      <p>Software can catch a missing field or a wrong format, but it cannot know what was really sold or agreed. Keep your own checks on master data, tax codes and approvals.</p>
+      <p><b>Example:</b> An invoice applies 0% VAT to a sale that should carry 5%. The file may pass format checks, yet the business still has to correct it, usually with a credit note and a new invoice.</p>
+      <h3 class="sm" id="how-should-you-protect-logins-api-keys-and-certificates">How should you protect logins, API keys and certificates?</h3>
+      <p>Protect logins, API keys and certificates by limiting access to named staff, using multi-factor authentication where available, rotating keys and removing leavers promptly. Many agreements treat anything sent with your credentials as authorised by you, so report any suspected compromise to the provider immediately.</p>
+      <p>API keys let one system send invoices to another without a person logging in, so a leaked key can be misused unnoticed. Store keys securely, never share them by email or chat, and review access regularly.</p>
+      <p><b>Example:</b> An employee who managed the ERP connection leaves. The company disables that login and replaces the API key on the same day.</p>
+    </section>
+
+    <section id="which-clauses-matter-for-e-invoicing-vendors-and-asps">
+      <h2>Which clauses matter for e-invoicing vendors and ASPs?</h2>
+      <p>The clauses that matter most for e-invoicing vendors and ASPs are authority to transmit and report, validation scope, record keeping, data protection, service levels, liability and suspension rights. Together they define what the provider promises to do and where its responsibility ends.</p>
+      <p>Clear boundaries help both sides. A provider can price and manage its risk, and a customer can see which tasks it still has to do itself.</p>
+      <p><b>Example:</b> The agreement states that the ASP validates and transmits invoices, while the customer creates them correctly and acts on rejection notices.</p>
+      <h3 class="sm" id="how-does-an-asp-get-authority-to-report-invoice-data-to-the-fta">How does an ASP get authority to report invoice data to the FTA?</h3>
+      <p>An ASP gets authority to report invoice data through its appointment by the business, recorded in the service agreement. The clause should expressly permit the ASP to validate, transmit and report invoices and credit notes. Where a partner signs for clients, it needs their authority first.</p>
+      <p>The authority should cover the legal entity, the types of documents and what happens when the appointment ends. Signing the contract may not be the only step, so follow the current official onboarding process too.</p>
+      <p><b>Example:</b> An accounting firm manages invoicing for a café. The café gives written authority naming the firm and the ASP before any invoice is sent for it.</p>
+      <h3 class="sm" id="how-long-must-e-invoice-records-and-audit-logs-be-kept">How long must e-invoice records and audit logs be kept?</h3>
+      <p>E-invoice records must be kept for the periods set by UAE tax law: generally at least five years for VAT records and seven for Corporate Tax records, with longer periods in some cases, such as real estate. The agreement should say how long the provider keeps audit logs.</p>
+      <p>The periods usually run from the end of the relevant tax period, not the invoice date. The legal duty to keep records stays with the business even when a provider stores them.</p>
+      <p><b>Example:</b> An invoice falls in a VAT period ending 31 March 2027, so five years runs to at least 31 March 2032. If it also supports a Corporate Tax return for calendar year 2027, keep it until at least 31 December 2034.</p>
+      <h3 class="sm" id="how-does-the-pdpl-apply-to-invoice-data">How does the PDPL apply to invoice data?</h3>
+      <p>The PDPL, Federal Decree-Law No. 45 of 2021, applies to personal data in invoices, such as names and contact details of individuals. The agreement should set processing purposes, security measures, breach reporting and overseas transfers. DIFC and ADGM have their own data protection laws.</p>
+      <p>The customer normally decides why the data is processed, and the provider processes it on the customer's behalf. The agreement should also say where data is hosted and which subcontractors can access it.</p>
+      <p><b>Example:</b> An invoice to a private customer shows a name, mobile number and home address. The provider should use these to deliver the service and meet legal duties, not for marketing.</p>
+      <h3 class="sm" id="what-uptime-and-service-levels-should-the-agreement-state">What uptime and service levels should the agreement state?</h3>
+      <p>The agreement should state a measurable uptime target, such as 99.9% a month, plus support hours, response times, maintenance notice and the remedy for missed targets. A promise of only "commercially reasonable efforts" is weaker than a firm commitment backed by service credits.</p>
+      <p>A percentage means little until you know how it is measured. Check whether maintenance is excluded, whether the target covers the API as well as the portal, and how you claim a credit.</p>
+      <p><b>Example:</b> In a 30-day month, 99.9% uptime allows about 43 minutes of unplanned downtime. A 99% target allows more than seven hours.</p>
+    </section>
+
+    <section id="who-is-liable-for-rejected-invoices-and-tax-penalties">
+      <h2>Who is liable for rejected invoices and tax penalties?</h2>
+      <p>Liability for rejected invoices and tax penalties depends on the cause and the contract. Providers usually exclude losses caused by wrong customer data or faulty ERP settings. Customers should ask the provider to accept responsibility for its own transmission or reporting failures. A contract does not remove your statutory tax duties.</p>
+      <p>Start by finding where the failure happened: your data, your system, the provider or an outside network. Logs with timestamps are the main evidence, so make sure the agreement gives you access to them.</p>
+      <p><b>Example:</b> If your ERP sends the wrong tax registration number, the provider is unlikely to accept the loss. If the ASP receives a correct invoice but fails to send it, you have a stronger claim.</p>
+      <h3 class="sm" id="can-a-provider-cap-its-liability">Can a provider cap its liability?</h3>
+      <p>A provider can generally cap contractual liability, often at the fees paid in the previous 12 months, but a cap does not cover everything. UAE law treats fraud, gross fault and harm outside the contract differently. Have counsel check the clause against the Civil Transactions Law in force since June 2026.</p>
+      <p>A cap limits how much can be recovered, while an exclusion removes certain types of loss altogether. Read both together. Customers can negotiate a higher cap for data breaches or reporting failures.</p>
+      <p><b>Example:</b> A business paid AED 12,000 in the past 12 months and suffers an AED 50,000 loss. With a valid fees-based cap, recovery from the provider could be limited to AED 12,000.</p>
+      <h3 class="sm" id="what-happens-during-fta-peppol-or-erp-outages">What happens during FTA, Peppol or ERP outages?</h3>
+      <p>During FTA, Peppol or ERP outages, most agreements excuse the provider for failures outside its control. A good clause also requires prompt notice, queuing and resubmission of invoices, and records showing when the outage occurred. Check separately what the law requires you to do during a system failure.</p>
+      <p>Agree a fallback before an outage happens. Name who watches system status, who contacts the provider and how pending invoices are tracked.</p>
+      <p><b>Example:</b> The provider's connection is down for four hours. Invoices wait in a queue, are sent once service returns and are then checked against the ERP so none is missed or sent twice.</p>
+    </section>
+
+    <section id="what-should-multi-tenant-erp-and-accounting-partners-include">
+      <h2>What should multi-tenant ERP and accounting partners include?</h2>
+      <p>Multi-tenant ERP and accounting partners should include authority to act for each client, client onboarding checks, tenant separation, field mapping responsibility, breach notification, indemnities and offboarding rules. Each client should accept terms consistent with the partner's agreement with the ASP.</p>
+      <p>A partner sits between the ASP and the end clients, so gaps between the two contracts become the partner's risk. Match notice periods, security duties and liability limits where possible.</p>
+      <p><b>Example:</b> The ASP requires breach notice within 24 hours, but the partner's client terms allow 72 hours. The partner could miss its own deadline.</p>
+      <h3 class="sm" id="who-verifies-end-clients-before-onboarding">Who verifies end clients before onboarding?</h3>
+      <p>Verification of end clients before onboarding usually falls to the partner under the contract. Checks typically cover identity, trade licence, tax registration details and the signatory's authority. The ASP may have its own verification duties, so the agreement should not assume the partner's checks replace them.</p>
+      <p>Keep a dated record of each check and repeat it when details change, such as a renewed licence or a new authorised signatory.</p>
+      <p><b>Example:</b> Before adding a new client, the partner collects the trade licence, tax registration details and a signed authority letter, then confirms they show the same legal name.</p>
+      <h3 class="sm" id="how-should-client-data-be-kept-separate">How should client data be kept separate?</h3>
+      <p>Client data should be kept separate through distinct tenant accounts, credentials and access permissions. Staff should see only the clients they handle. The agreement should prohibit mixing invoice data or API tokens between clients and require the partner to report any cross-client exposure quickly.</p>
+      <p>Separation protects confidential prices and customer lists, and prevents an invoice being sent under the wrong company. Test it before going live.</p>
+      <p><b>Example:</b> A bookkeeper handles Client A and Client B. Each has its own workspace and API token, so an invoice for Client A cannot be submitted with Client B's tax details.</p>
+      <h3 class="sm" id="when-does-a-partner-indemnify-the-asp">When does a partner indemnify the ASP?</h3>
+      <p>A partner typically indemnifies the ASP when the partner's own failure causes a claim or loss, such as onboarding a client without authority, failing verification checks or mapping ERP fields wrongly. Partners should ask for a cap and exclude losses caused by the ASP.</p>
+      <p>An indemnity is a promise to cover the other party's loss, and it can be wider than an ordinary damages claim. Check whether the general liability cap applies to it.</p>
+      <p><b>Example:</b> The partner maps the buyer's tax number into the wrong field, and a client claims against the ASP. The indemnity could require the partner to cover that claim.</p>
+    </section>
+
+    <section id="when-can-a-provider-suspend-or-terminate-access">
+      <h2>When can a provider suspend or terminate access?</h2>
+      <p>A provider can usually suspend or terminate access for suspected fraud, security risk, serious breach, unpaid fees or a legal direction. Because suspension can stop you invoicing, ask for notice where possible, a chance to fix the problem and suspension limited to the affected account.</p>
+      <p>Suspension is a temporary block, while termination ends the agreement. The terms should explain how access is restored and what happens to invoices already in progress.</p>
+      <p><b>Example:</b> One client account in a partner's system shows suspicious activity. The provider suspends that account only, and the other clients keep invoicing.</p>
+      <h3 class="sm" id="can-you-export-your-invoices-after-termination">Can you export your invoices after termination?</h3>
+      <p>You can export invoices after termination if the agreement gives you that right. Look for a stated export period, such as 30 days, usable formats such as XML or JSON, delivery receipts and audit logs, and any fees. Download your records before the period ends.</p>
+      <p>Plan the move to a new provider before giving notice. A PDF copy alone is not enough, because you also need the structured files and proof of delivery.</p>
+      <p><b>Example:</b> A contract ends on 30 June with a 30-day export window. The business downloads its XML files and receipts, checks the counts against its ledger and finishes before the window closes.</p>
+    </section>
+
+    <section id="which-law-and-courts-govern-a-uae-e-invoicing-agreement">
+      <h2>Which law and courts govern a UAE e-invoicing agreement?</h2>
+      <p>The law and courts governing a UAE e-invoicing agreement are usually those the parties choose in the contract. Common options are UAE federal law with onshore courts, DIFC law with DIFC Courts, or arbitration. Tax and e-invoicing obligations still apply whichever option you choose.</p>
+      <p>Governing law decides which rules interpret the contract. Jurisdiction or arbitration decides who hears the dispute. State both clearly and avoid naming two competing forums.</p>
+      <p><b>Example:</b> A clause chooses UAE federal law as applied in Dubai and gives the Dubai courts exclusive jurisdiction.</p>
+      <h3 class="sm" id="mainland-courts-difc-courts-or-diac-arbitration-which-fits">Mainland courts, DIFC Courts or DIAC arbitration: which fits?</h3>
+      <p>Mainland courts suit local businesses comfortable with Arabic proceedings. DIFC Courts suit parties wanting English-language, common law litigation. DIAC arbitration suits those wanting private proceedings, often with a foreign party. Compare cost, claim size and where a decision would need to be enforced.</p>
+      <p>The DIFC Courts also have a Small Claims Tribunal. It generally hears claims up to AED 500,000, or up to AED 1 million in non-employment cases where all parties agree in writing.</p>
+      <p><b>Example:</b> A software company and its customer expect modest fee disputes. They choose the DIFC Courts and agree in the contract to use the tribunal for eligible claims up to AED 1 million.</p>
+    </section>
+
+    <section id="frequently-asked-questions">
+      <h2>Frequently asked questions</h2>
+      <h3 class="sm" id="does-asp-validation-mean-my-invoice-is-tax-compliant">Does ASP validation mean my invoice is tax compliant?</h3>
+      <p>ASP validation does not mean your invoice is fully tax compliant. It confirms that the data passes the required format and field checks. An invoice can pass and still show the wrong VAT rate, amount or customer, which remains your responsibility to correct.</p>
+      <p>Treat validation as a first check, not an audit. Review tax codes and customer records regularly.</p>
+      <p><b>Example:</b> An invoice bills 100 units when only 10 were delivered. All fields are complete, so it may pass validation although the amount is wrong.</p>
+      <h3 class="sm" id="who-owns-the-invoice-data">Who owns the invoice data?</h3>
+      <p>Invoice data ownership usually stays with the customer, and the agreement should say so. The provider receives permission to process it to deliver the service and meet legal duties. Check for clauses allowing the provider to reuse, analyse or share your data for other purposes.</p>
+      <p>Ownership is only useful if you can also access and export the data. Check rights over anonymised or combined data too.</p>
+      <p><b>Example:</b> A clause lets the provider use "aggregated data" for market reports. A customer can ask for that use to be removed or limited so its prices and clients cannot be identified.</p>
+      <h3 class="sm" id="can-an-accounting-firm-process-invoices-for-clients-under-a-standard-licence">Can an accounting firm process invoices for clients under a standard licence?</h3>
+      <p>An accounting firm usually cannot process invoices for clients under a standard single-business licence. It needs a partner, reseller or multi-tenant agreement that permits acting for others, along with written authority from each client.</p>
+      <p>Using one company's account for several clients can breach the licence and mix their records.</p>
+      <p><b>Example:</b> A firm with 20 bookkeeping clients signs a multi-client plan and sets up a separate account for each, instead of sending all invoices through its own.</p>
+    </section>
+
+    <section id="note">
+      <p>Examples use made-up businesses and round numbers. This guide is general information, not tax or legal advice. Have a qualified lawyer review any agreement before you sign or publish it.</p>
+    </section>
+
+    <RelatedGuides current="uae-e-invoicing-terms-of-use-eula" />
+
+    <SiteFooter />
+  </main>
+</BaseLayout>
