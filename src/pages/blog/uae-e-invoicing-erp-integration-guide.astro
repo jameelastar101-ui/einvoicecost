@@ -1,0 +1,349 @@
+---
+import SiteFooter from '../../components/SiteFooter.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+import { WA, PRICES, price, aed } from '../../config/prices.js';
+
+/** Update these whenever the rules change. */
+const PUBLISHED = '2026-12-07';
+const UPDATED_ISO = '2026-12-07';
+const UPDATED = '7 December 2026';
+
+const URL = 'https://einvoicecost.ae/blog/uae-e-invoicing-erp-integration-guide';
+const title = "UAE E-Invoicing ERP Integration Guide: SAP, Oracle, Dynamics, Odoo, Zoho and Tally";
+const description = "UAE e-invoicing ERP integration guide: timelines, steps and ASP options for SAP, Oracle, Dynamics, Odoo, Zoho and Tally, by revenue tier and B2B/B2C.";
+
+const faqs = [
+  {
+    "q": "Can I integrate my ERP with e-invoicing without an ASP?",
+    "a": "No. Invoices must be transmitted through an MoF-accredited ASP on the Peppol network, so your ERP connects to the ASP, not directly to the FTA. In plain terms: The ASP is a required middle step. You pick one, and your ERP talks only to it."
+  },
+  {
+    "q": "Does my ERP need to be Peppol-certified?",
+    "a": "Not usually. Your ASP handles the Peppol connection. Your ERP must produce complete, accurate invoice data and receive status updates. In plain terms: Peppol certification sits with the ASP. Your ERP's job is good data and a working link to the ASP."
+  },
+  {
+    "q": "Is Excel enough if my ERP is not supported?",
+    "a": "Excel can't produce PINT-AE XML by itself. You still need an ASP, plus a way to upload or convert your invoice data. See our Excel e-invoicing page for options. Example: A small business that raises invoices in Excel can upload the data to an ASP's portal, which creates and sends the XML."
+  },
+  {
+    "q": "Do I need a separate integration for receiving supplier invoices?",
+    "a": "Yes. Inbound e-invoices arrive through your ASP, and your ERP needs a flow that turns them into draft vendor bills for matching. In plain terms: Sending and receiving are separate flows. Many businesses set up sending first and forget receiving."
+  },
+  {
+    "q": "What happens when an invoice is rejected?",
+    "a": "The ASP returns a rejection with an error code. It shows in the ERP, and you correct the data and re-issue the invoice. Example: A rejection for a missing buyer TIN is fixed by adding the TIN to the customer record and re-sending."
+  },
+  {
+    "q": "Can I use more than one ASP?",
+    "a": "No. The Ministry of Finance guidelines say a business in scope must appoint only one ASP, for both sending and receiving e-invoices. In plain terms: Choose a provider that can handle your sales invoices and your supplier invoices."
+  }
+];
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://einvoicecost.ae/' },
+  { name: 'Blog', url: 'https://einvoicecost.ae/blog' },
+  { name: 'ERP integration guide', url: URL },
+];
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: UPDATED_ISO,
+  author: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  publisher: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  mainEntityOfPage: URL,
+  inLanguage: 'en',
+};
+
+const toc = [["what-is-erp-integration-for-uae-e-invoicing","What Is ERP Integration for UAE E-Invoicing?"],["when-must-your-business-integrate-its-erp-deadlines-by-revenue-tier","When Must Your Business Integrate Its ERP? Deadlines by Revenue Tier"],["do-b2b-b2g-and-b2c-invoices-all-need-erp-integration","Do B2B, B2G and B2C Invoices All Need ERP Integration?"],["what-are-the-ways-to-integrate-an-erp-with-an-asp","What Are the Ways to Integrate an ERP with an ASP?"],["how-long-does-erp-integration-take-by-platform","How Long Does ERP Integration Take, by Platform?"],["what-are-the-steps-to-integrate-your-erp-with-uae-e-invoicing","What Are the Steps to Integrate Your ERP with UAE E-Invoicing?"],["how-do-you-prepare-your-erp-data-for-e-invoicing","How Do You Prepare Your ERP Data for E-Invoicing?"],["how-do-you-test-an-erp-e-invoicing-integration-before-go-live","How Do You Test an ERP E-Invoicing Integration Before Go-Live?"],["how-long-must-you-archive-e-invoices","How Long Must You Archive E-Invoices?"],["how-much-does-erp-integration-for-e-invoicing-cost","How Much Does ERP Integration for E-Invoicing Cost?"],["frequently-asked-questions","Frequently Asked Questions"],["next-steps-get-your-erp-ready","Next Steps: Get Your ERP Ready"],["sources","Sources"]];
+---
+
+<BaseLayout title={title} description={description} canonicalURL={URL} ogType="article" faqs={faqs} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  </Fragment>
+
+  <div class="band-navy">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">einvoicecost<span>.ae</span></a>
+        <div class="top-right">
+          <a class="link" href="/#compare">Compare all software</a>
+          <a class="btn-top" href={`https://wa.me/${WA}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> WhatsApp</a>
+        </div>
+      </header>
+      <nav class="gnav" aria-label="Software guides"><span class="gl">Guides</span><div class="gscroll"><a href="/quickbooks-online">QuickBooks Online</a><a href="/quickbooks-desktop">QuickBooks Desktop</a><a href="/excel">Excel</a><a href="/zoho-books">Zoho Books</a><a href="/tally">Tally</a><a href="/wafeq">Wafeq</a><a href="/other-software">Other software</a><a href="/switch-accounting-software">Switch software</a></div></nav>
+      <p class="crumb"><a href="/">Home</a> › <a href="/blog">Blog</a> › ERP integration guide</p>
+      <p class="eyebrow">Blog · Integration guide</p>
+      <h1>{title}</h1>
+      <p class="byline"><span>Updated <b>{UPDATED}</b></span></p>
+    </div>
+  </div>
+
+  <main class="wrap blog">
+    <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+    <section id="what-is-erp-integration-for-uae-e-invoicing">
+      <h2>What Is ERP Integration for UAE E-Invoicing?</h2>
+      <p>ERP integration for UAE e-invoicing connects your accounting or billing system to an Accredited Service Provider (ASP) on the Peppol network. Your ERP sends invoice data to the ASP, which converts it into structured PINT-AE XML (UBL 2.1) and delivers it to your customer and reports the tax data to the Federal Tax Authority (FTA). A PDF is no longer the e-invoice.</p>
+      <p><b>What this means:</b> Your ERP stays where you create invoices, but it no longer sends them directly to customers by email. It hands the data to an ASP, and the ASP does the formatting, delivery and reporting. The "invoice" is now the structured XML file. A PDF can still be shared as a readable copy, but it does not replace the e-invoice.</p>
+      <p><b>Example:</b> A Dubai trading company used to email PDF invoices from its accounting software. Under e-invoicing, the same invoice is posted in the ERP, sent to the ASP, converted to XML, delivered to the customer's system and reported to the FTA, usually within seconds.</p>
+      <h3 class="sm" id="how-the-five-corner-peppol-model-works">How the five-corner Peppol model works</h3>
+      <p>Five parties are involved: your ERP (corner 1), your ASP (corner 2), the buyer's ASP (corner 3), the buyer's ERP (corner 4) and the FTA (corner 5). Your ASP delivers the invoice to the buyer's ASP and reports the tax data to the FTA.</p>
+      <p><b>What this means:</b> Think of it as a postal system. You hand your letter to your local post office (your ASP). It passes the letter to the recipient's post office (the buyer's ASP), which delivers it to the recipient (the buyer's ERP). A copy of the tax details goes to the regulator (the FTA).</p>
+      <p><b>Example:</b> Your company, Al Noor Trading, invoices Gulf Retail LLC. Al Noor's ERP sends the invoice to Al Noor's ASP. That ASP delivers it to Gulf Retail's ASP, which passes it into Gulf Retail's ERP. Al Noor's ASP also reports the tax data to the FTA. Each company can use a different ASP and still exchange invoices.</p>
+      <h3 class="sm" id="what-an-erp-must-send-to-an-asp">What an ERP must send to an ASP</h3>
+      <p>Your ERP must send complete invoice and credit note data: parties, TINs, line items, VAT breakdown, payment terms and, for credit notes, a reference to the original invoice. It also needs to receive status updates back from the ASP.</p>
+      <p><b>What this means:</b> The ASP can only convert and validate what your ERP gives it. If a field is missing, the invoice is rejected. The connection also works both ways: the ASP tells your ERP whether each invoice was delivered, accepted or rejected.</p>
+      <p><b>Example:</b> An invoice for 100 units of a product is posted without the customer's TIN. The ASP rejects it and sends back an error. The ERP should show that status to the user so the TIN can be added and the invoice re-sent.</p>
+      <h3 class="sm" id="what-pint-ae-ubl-2-1-xml-means-for-your-invoices">What PINT-AE (UBL 2.1) XML means for your invoices</h3>
+      <p>PINT-AE is the UAE's Peppol invoice format, built on UBL 2.1 and containing 51 mandatory fields. Your ASP usually generates the XML, but your ERP must hold clean data for every required field.</p>
+      <p><b>What this means:</b> UBL 2.1 is the international XML standard for invoices. PINT-AE is the UAE version of it, with its own required fields. You rarely write XML yourself, but your ERP must store the right data in the right places.</p>
+      <p><b>Example:</b> Fields such as the seller's TIN, buyer's TIN, VAT category per line and payment terms must all exist in the ERP. If your ERP only has a free-text "notes" box for payment terms, you'll need to add a proper field.</p>
+    </section>
+
+    <section id="when-must-your-business-integrate-its-erp-deadlines-by-revenue-tier">
+      <h2>When Must Your Business Integrate Its ERP? Deadlines by Revenue Tier</h2>
+      <p>Your integration deadline depends on your gross revenue and on whether you bill government entities. Larger businesses go first.</p>
+      <p><b>What this means:</b> The UAE is rolling out e-invoicing in phases. Revenue is measured from your most recent financial statements, so check which tier you fall into before planning.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Entity type</th><th>ASP appointment deadline</th><th>Go-live date</th></tr></thead><tbody>
+        <tr><td>Revenue of AED 50 million or more</td><td class="txt">30 October 2026 (passed)</td><td class="txt">1 January 2027</td></tr>
+        <tr><td>Revenue under AED 50 million</td><td class="txt">31 March 2027</td><td class="txt">1 July 2027</td></tr>
+        <tr><td>Government entities</td><td class="txt">31 March 2027</td><td class="txt">1 October 2027</td></tr>
+      </tbody></table></div>
+      <p><b>How to read the table:</b> Two dates matter for each tier. The first is when you must have an ASP appointed. The second is when you must be sending e-invoices in production.</p>
+      <h3 class="sm" id="businesses-with-revenue-of-aed-50-million-or-more">Businesses with revenue of AED 50 million or more</h3>
+      <p>Your ASP deadline has passed, and go-live is 1 January 2027. Finish user acceptance testing and production cutover now.</p>
+      <p><b>What this means:</b> If you're in this tier and haven't appointed an ASP, you're already late. Focus on the shortest path to go-live: pick an ASP quickly, use a native connector if one exists, and test the core invoice types first.</p>
+      <p><b>Example:</b> A distributor with AED 120 million revenue and an ASP appointed in September should now be running final sandbox tests, not still choosing between providers.</p>
+      <h3 class="sm" id="businesses-with-revenue-under-aed-50-million">Businesses with revenue under AED 50 million</h3>
+      <p>You must appoint an ASP by 31 March 2027 and go live on 1 July 2027. That leaves time to audit your data, choose an ASP and complete integration.</p>
+      <p><b>What this means:</b> You have roughly four months to select an ASP and about seven months to finish integration, but the time passes quickly. Starting the data audit now gives you buffer.</p>
+      <p><b>Example:</b> A small contracting firm with AED 15 million revenue can spend December to February cleaning customer TIN records and comparing ASPs, appoint one by March, and test through May and June.</p>
+      <h3 class="sm" id="suppliers-billing-government-entities-b2g">Suppliers billing government entities (B2G)</h3>
+      <p>Government entities have their own go-live date. If you supply them, you follow your own revenue-tier deadline, not theirs.</p>
+      <p><b>What this means:</b> The October 2027 date applies to the government bodies themselves. As a supplier, your deadline is January or July 2027, depending on your revenue.</p>
+      <p><b>Example:</b> A company with AED 30 million revenue that supplies a government department must be live by 1 July 2027, even though the department's own date is 1 October 2027.</p>
+      <h3 class="sm" id="what-happens-if-you-miss-the-asp-appointment-deadline">What happens if you miss the ASP appointment deadline?</h3>
+      <p>Appointing an ASP late costs AED 5,000, then AED 5,000 for each month or part of a month it continues, up to AED 50,000 in any 12 consecutive months (Cabinet Decision No. 173 of 2026).</p>
+      <p><b>What this means:</b> The penalty is tied to appointing an ASP, so it's the first thing to get right. Other failures, such as missed e-invoices, have their own penalties. See our <a href="/blog/uae-e-invoicing-non-compliance-fines">UAE e-invoicing fines guide</a>.</p>
+      <p><b>Example:</b> A business that appoints its ASP four months late could face AED 20,000 in penalties (4 x AED 5,000), before any other consequences.</p>
+    </section>
+
+    <section id="do-b2b-b2g-and-b2c-invoices-all-need-erp-integration">
+      <h2>Do B2B, B2G and B2C Invoices All Need ERP Integration?</h2>
+      <p>B2B and B2G invoices are fully in scope and need integration. B2C sales are outside the system for now, and so is a business whose transactions are exclusively B2C.</p>
+      <p><b>What this means:</b> The rule depends on who the customer is. Sales to businesses and government must be e-invoiced. Sales to individual consumers currently don't need to be.</p>
+      <h3 class="sm" id="b2b-and-b2g-invoices-fully-in-scope">B2B and B2G invoices: fully in scope</h3>
+      <p>Every invoice and credit note between businesses or government entities must be sent as structured PINT-AE XML through an ASP, unless the transaction is specifically excluded. This applies even if your business is not VAT-registered.</p>
+      <p><b>What this means:</b> Being below the VAT threshold doesn't exempt you. If you invoice another business, the invoice goes through an ASP. Credit notes follow the same rule as invoices.</p>
+      <p><b>Example:</b> A non-VAT-registered consultancy that bills a corporate client still needs an ASP and a structured invoice for that client.</p>
+      <h3 class="sm" id="b2c-sales-what-is-excluded">B2C sales: what is excluded</h3>
+      <p>Sales to individuals, such as POS receipts and consumer e-commerce, are outside the e-invoicing system under Article 5(2) of Ministerial Decision No. 244 of 2025, until a future decision changes this.</p>
+      <p><b>What this means:</b> You don't need to send each retail receipt through the Peppol network today. This may change, so design your ERP so it can be extended later.</p>
+      <p><b>Example:</b> A supermarket's till receipts to walk-in shoppers are out of scope. A café's online orders from individuals are also out of scope.</p>
+      <h3 class="sm" id="do-b2c-only-businesses-need-an-asp-to-receive-e-invoices">Do B2C-only businesses need an ASP to receive e-invoices?</h3>
+      <p>Not if your transactions are exclusively B2C. Article 5(2) of Ministerial Decision No. 244 of 2025 keeps such a business outside the system until the Minister decides otherwise. Any B2B or B2G transaction changes this.</p>
+      <p><b>What this means:</b> Check every income stream before relying on "we only sell to consumers". If you also invoice businesses or government, you are in scope, and the same ASP must handle both sending and receiving.</p>
+      <p><b>Example:</b> A restaurant chain sells mostly to diners but also invoices companies for catering. Those catering invoices bring it into scope, so it appoints an ASP and receives its suppliers' e-invoices through it.</p>
+      <h3 class="sm" id="how-to-set-up-invoice-routing-for-mixed-b2b-and-b2c-businesses">How to set up invoice routing for mixed B2B and B2C businesses</h3>
+      <p>Add a routing flag when the invoice is created. Invoices with a customer TIN or a corporate flag go through the ASP, and individual consumer receipts follow standard VAT receipt rules.</p>
+      <p><b>What this means:</b> Your ERP or POS needs a simple rule to decide, for each sale, whether it goes to the ASP. The customer record is the usual place to hold that flag.</p>
+      <p><b>Example:</b> A building materials shop sells to contractors (with TINs) and to walk-in homeowners. When the cashier selects a contractor account, the invoice is routed to the ASP. When the sale is to a walk-in customer, it is issued as a normal receipt.</p>
+    </section>
+
+    <section id="what-are-the-ways-to-integrate-an-erp-with-an-asp">
+      <h2>What Are the Ways to Integrate an ERP with an ASP?</h2>
+      <p>There are two main ways to integrate: a native connector for supported platforms, or a custom API or middleware build for complex setups.</p>
+      <p><b>What this means:</b> The choice is between plugging in something ready-made and building the link yourself. Your ERP and its complexity usually decide which.</p>
+      <h3 class="sm" id="native-erp-or-asp-connectors">Native ERP or ASP connectors</h3>
+      <p>A native connector is faster to set up. It works best when your data model already matches the mandatory invoice fields.</p>
+      <p><b>What this means:</b> The ERP or the ASP has already built the link. You switch it on, enter credentials and map a few settings. The catch is that if your data doesn't match the expected fields, the connector can't fill the gaps for you.</p>
+      <p><b>Example:</b> Zoho is itself an ASP. A Zoho Books user cleans customer TIN data, enables the UAE e-invoicing setting, selects Zoho as the ASP on EmaraTax and starts sending invoices.</p>
+      <h3 class="sm" id="direct-api-or-middleware-integration">Direct API or middleware integration</h3>
+      <p>Use this for custom or complex ERPs that need custom field mapping, pre-validation rules or multi-entity routing.</p>
+      <p><b>What this means:</b> A developer or integrator builds the connection using the ASP's API, or uses middleware that sits between the ERP and the ASP. It takes longer, but gives you control over mapping and rules.</p>
+      <p><b>Example:</b> A group with four legal entities on SAP, each with different tax setups, uses middleware to route invoices to the right Peppol ID and apply entity-specific rules.</p>
+      <h3 class="sm" id="which-option-fits-your-erp-and-your-budget">Which option fits your ERP and your budget?</h3>
+      <p>Choose a native connector if your ERP has one (Zoho, Tally, Odoo, Business Central). Choose API or middleware if you run SAP, a heavily customised system or several legal entities.</p>
+      <p><b>What this means:</b> Start with the simplest option that works. Only move to a custom build if the connector can't handle your invoices.</p>
+      <p><b>Example:</b> A single-entity company on TallyPrime picks the native route. A manufacturer with a custom in-house ERP picks API integration.</p>
+    </section>
+
+    <section id="how-long-does-erp-integration-take-by-platform">
+      <h2>How Long Does ERP Integration Take, by Platform?</h2>
+      <p>Integration takes from 1 to 3 weeks for Zoho Books or TallyPrime, up to 12 to 20 weeks for SAP. These are typical ranges, and your own timeline depends on data quality and customisation.</p>
+      <p><b>What this means:</b> The more standard your ERP and your data, the shorter the project. Use these figures as planning ranges, not guarantees.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>ERP platform</th><th>Approach</th><th>Typical timeline</th></tr></thead><tbody>
+        <tr><td>SAP S/4HANA / ECC</td><td class="txt">SAP DRC or certified middleware (API/IDoc)</td><td class="txt">12–20 weeks</td></tr>
+        <tr><td>Oracle Fusion / NetSuite</td><td class="txt">Oracle e-invoicing or ASP SuiteApp via REST API</td><td class="txt">8–14 weeks</td></tr>
+        <tr><td>Dynamics 365 Finance and Operations</td><td class="txt">Electronic Reporting or ISV/ASP connector</td><td class="txt">8–14 weeks</td></tr>
+        <tr><td>Dynamics 365 Business Central</td><td class="txt">Native ISV/ASP connector</td><td class="txt">4–8 weeks</td></tr>
+        <tr><td>Odoo</td><td class="txt">ASP module or custom REST middleware</td><td class="txt">3–6 weeks</td></tr>
+        <tr><td>Zoho Books / TallyPrime</td><td class="txt">Built-in e-invoicing</td><td class="txt">1–3 weeks</td></tr>
+        <tr><td>Custom / legacy ERP</td><td class="txt">Staging database or direct REST/JSON-to-XML via ASP</td><td class="txt">10–16 weeks</td></tr>
+      </tbody></table></div>
+      <p><b>How to use the table:</b> Work backwards from your go-live date. A business on SAP that must be live on 1 July 2027 should start about five months earlier at the latest, to leave room for testing and delays.</p>
+      <h3 class="sm" id="sap-s-4hana-and-ecc-integration-timeline">SAP S/4HANA and ECC integration timeline</h3>
+      <p>Expect 12 to 20 weeks, using SAP Document and Reporting Compliance or certified middleware. The effort goes into eDocument Cockpit setup, custom Z-table mapping, intercompany and free-zone tax codes, and inbound AP matching.</p>
+      <p><b>What this means:</b> SAP projects take longer because of custom configuration and the number of systems involved, not because the e-invoicing rules are harder.</p>
+      <p><b>Example:</b> A company with custom Z-tables for pricing must map those fields to PINT-AE before it can send a single compliant invoice.</p>
+      <h3 class="sm" id="oracle-fusion-and-netsuite-integration-timeline">Oracle Fusion and NetSuite integration timeline</h3>
+      <p>Expect 8 to 14 weeks. Typical work includes custom fields for 10-digit TINs, automatic credit note references to the original invoice, and webhook listeners.</p>
+      <p><b>What this means:</b> These cloud ERPs are flexible but need configuration. Webhook listeners are small services that receive status updates from the ASP.</p>
+      <p><b>Example:</b> A NetSuite user adds a TIN field to customer records and sets up a rule so every credit note carries the original invoice number.</p>
+      <h3 class="sm" id="microsoft-dynamics-365-integration-timeline">Microsoft Dynamics 365 integration timeline</h3>
+      <p>Finance and Operations takes 8 to 14 weeks, mainly extending the Electronic Reporting data models to the PINT-AE schema. Business Central takes 4 to 8 weeks using a connector app.</p>
+      <p><b>What this means:</b> Business Central is the lighter option and often fits smaller businesses. Finance and Operations suits larger, more complex setups.</p>
+      <p><b>Example:</b> A mid-size company on Business Central installs an ASP's connector app and finishes in about six weeks. A group on Finance and Operations needs the longer build.</p>
+      <h3 class="sm" id="odoo-integration-timeline">Odoo integration timeline</h3>
+      <p>Expect 3 to 6 weeks. You add the mandatory PINT-AE fields to invoices, enforce validation before posting, and handle ASP webhooks.</p>
+      <p><b>What this means:</b> Odoo is quick to adapt. Validation before posting means users can't confirm an invoice with missing e-invoicing data.</p>
+      <p><b>Example:</b> An Odoo user adds a required TIN field, so a sales invoice can't be posted until the customer's TIN is filled in.</p>
+      <h3 class="sm" id="zoho-books-and-tallyprime-integration-timeline">Zoho Books and TallyPrime integration timeline</h3>
+      <p>Expect 1 to 3 weeks, since both have e-invoicing built in and are accredited providers themselves. Most of the work is activating settings, cleaning customer TRN and TIN records, and appointing the provider on EmaraTax.</p>
+      <p><b>What this means:</b> The software is ready. The time goes into your data and your EmaraTax appointment.</p>
+      <p><b>Example:</b> A small business spends one week fixing TRNs across 300 customers, one day completing the setup and a few days testing.</p>
+      <h3 class="sm" id="custom-or-legacy-erp-integration-timeline">Custom or legacy ERP integration timeline</h3>
+      <p>Expect 10 to 16 weeks. You must build a payload builder, a schema validator, retry queues for downtime and an archive store.</p>
+      <p><b>What this means:</b> With no ready-made connector, you build every part yourself. Retry queues matter because the ASP or your network may be down, and invoices must not be lost.</p>
+      <p><b>Example:</b> An in-house system writes each new invoice to a staging table. A service reads the table, builds the payload, sends it to the ASP, and retries later if the ASP is unavailable.</p>
+    </section>
+
+    <section id="what-are-the-steps-to-integrate-your-erp-with-uae-e-invoicing">
+      <h2>What Are the Steps to Integrate Your ERP with UAE E-Invoicing?</h2>
+      <p>Integration runs in four phases over roughly 12 weeks: scoping and ASP selection, field mapping, build and validation, then testing and go-live. Complex ERPs take longer.</p>
+      <p><b>What this means:</b> The order matters. Skipping the data audit or mapping phase usually causes rejected invoices later.</p>
+      <h3 class="sm" id="phase-1-scope-your-invoice-flows-audit-master-data-and-choose-an-asp-weeks-1-3">Phase 1: Scope your invoice flows, audit master data and choose an ASP (weeks 1–3)</h3>
+      <p>Separate B2B, B2G, export, reverse-charge import and B2C flows to see which invoices need ASP calls. Clean your customer and vendor records, sign with an MoF-accredited ASP and register your Peppol endpoint on EmaraTax.</p>
+      <p><b>What this means:</b> First work out which of your invoices are affected. Then fix the data they depend on, and then appoint the ASP.</p>
+      <p><b>Example:</b> A company lists its sales streams: local corporate sales, government contracts, exports and online consumer sales. The first three go through the ASP. Exports are in scope even when the overseas buyer has no Peppol ID. Only the consumer sales stay outside for now.</p>
+      <h3 class="sm" id="phase-2-map-the-51-pint-ae-fields-and-set-up-inbound-invoices-weeks-4-6">Phase 2: Map the 51 PINT-AE fields and set up inbound invoices (weeks 4–6)</h3>
+      <p>Align your ERP's header, line, discount, VAT, payment and credit note fields to the PINT-AE data dictionary. Build the inbound AP flow so supplier e-invoices arrive as draft vendor bills for PO matching.</p>
+      <p><b>What this means:</b> Mapping means deciding which ERP field feeds each required e-invoice field. The inbound flow is the receiving side: supplier invoices should land in your system automatically, ready for checking.</p>
+      <p><b>Example:</b> "Payment terms" in the ERP maps to the payment terms field in the XML. A supplier's e-invoice arrives and creates a draft bill that your team matches against the purchase order.</p>
+      <h3 class="sm" id="phase-3-build-validation-rules-and-status-callbacks-weeks-7-10">Phase 3: Build validation rules and status callbacks (weeks 7–10)</h3>
+      <p>Block posting of B2B and B2G invoices when mandatory fields are missing, so the ASP doesn't reject them. Set up webhooks or polling to show statuses in the ERP: Sent, Delivered, FTA Reported or Rejected with error code.</p>
+      <p><b>What this means:</b> Catching errors in the ERP is cheaper than catching them at the ASP. A webhook is the ASP pushing a status update to you. Polling is your ERP asking the ASP for updates on a schedule.</p>
+      <p><b>Example:</b> A finance user tries to post an invoice with no customer TIN. The ERP blocks it with a clear message. Later, the invoice shows as "Delivered", then "FTA Reported".</p>
+      <h3 class="sm" id="phase-4-test-in-the-sandbox-go-live-and-set-up-archiving-weeks-11-12-and-after">Phase 4: Test in the sandbox, go live and set up archiving (weeks 11–12 and after)</h3>
+      <p>Run end-to-end tests in the ASP sandbox, then cut over to production and enable statutory archiving.</p>
+      <p><b>What this means:</b> The sandbox is a safe test environment that behaves like production. Go live only when the main scenarios pass. Archiving must start from the first real invoice.</p>
+      <p><b>Example:</b> A company runs 50 test invoices covering standard sales, credit notes and rejections. When all pass, it switches the ERP to the ASP's production credentials.</p>
+    </section>
+
+    <section id="how-do-you-prepare-your-erp-data-for-e-invoicing">
+      <h2>How Do You Prepare Your ERP Data for E-Invoicing?</h2>
+      <p>Preparing your data means checking that TINs, VAT codes, customer and supplier records, and mandatory invoice fields are complete and correct before you build any mappings.</p>
+      <p><b>What this means:</b> Most failed invoices come from bad data, not bad software. Fixing records first saves rework during testing.</p>
+      <h3 class="sm" id="cleaning-tin-trn-and-customer-records">Cleaning TIN, TRN and customer records</h3>
+      <p>Each UAE business customer and vendor needs a valid 10-digit TIN. For businesses registered with the FTA, it is the first 10 digits of the 15-digit TRN. Check legal names and Emirate or country codes as well.</p>
+      <p><b>What this means:</b> The TIN is the identifier the system uses to recognise a business. Names must match official records, and addresses need the right Emirate or country code.</p>
+      <p><b>Example:</b> A customer is saved as "Al Noor Tr." with a 15-digit TRN in the TIN field. It needs the full legal name and the first 10 digits as the TIN.</p>
+      <h3 class="sm" id="setting-up-peppol-ids-including-vat-group-members">Setting up Peppol IDs, including VAT group members</h3>
+      <p>Confirm your Peppol ID setup and sandbox access with your ASP. VAT group members need individual entity setups.</p>
+      <p><b>What this means:</b> A Peppol ID is your address on the network. In a VAT group, each member entity needs its own, instead of sharing one for the group.</p>
+      <p><b>Example:</b> A VAT group with three companies needs three separate Peppol setups, even though it files one VAT return.</p>
+      <h3 class="sm" id="mandatory-invoice-fields-to-check-before-mapping">Mandatory invoice fields to check before mapping</h3>
+      <p>Check header data, line items, discounts, VAT breakdown, payment terms and, for credit notes, the original invoice reference.</p>
+      <p><b>What this means:</b> Use this as a checklist before you start building. If your ERP can't store one of these, plan to add a field.</p>
+      <p><b>Example:</b> If your ERP has no field linking a credit note to its original invoice, you must add one, since the XML needs that reference.</p>
+    </section>
+
+    <section id="how-do-you-test-an-erp-e-invoicing-integration-before-go-live">
+      <h2>How Do You Test an ERP E-Invoicing Integration Before Go-Live?</h2>
+      <p>Test in your ASP's sandbox using real scenarios, including edge cases and rejections, before you switch to production.</p>
+      <p><b>What this means:</b> Sample data that works isn't enough. Test the awkward cases, because that's where production problems appear.</p>
+      <h3 class="sm" id="standard-invoices-zero-rated-and-exempt-supplies">Standard invoices, zero-rated and exempt supplies</h3>
+      <p>Confirm each VAT category produces valid XML and the correct tax breakdown.</p>
+      <p><b>What this means:</b> Standard-rated, zero-rated and exempt sales are reported differently. Each needs the right category code.</p>
+      <p><b>Example:</b> Test one invoice with 5% VAT, one zero-rated export and one exempt supply. Check that each shows the right VAT category in the output.</p>
+      <h3 class="sm" id="credit-notes-and-original-invoice-references">Credit notes and original invoice references</h3>
+      <p>Test full and partial credit notes. Each must reference the original invoice.</p>
+      <p><b>What this means:</b> Credit notes are a common source of errors because they depend on an earlier invoice.</p>
+      <p><b>Example:</b> Issue an invoice for AED 10,000, then a partial credit note for AED 2,500. Confirm the credit note points back to the original invoice number.</p>
+      <h3 class="sm" id="free-zone-transactions">Free zone transactions</h3>
+      <p>Test free-zone and designated-zone transactions, because their tax treatment differs from mainland sales.</p>
+      <p><b>What this means:</b> Tax codes and rules for free-zone sales differ, so a setup that works for mainland invoices may fail here.</p>
+      <p><b>Example:</b> A mainland company selling to a free-zone customer should test that invoice type separately, not assume it behaves like a local sale.</p>
+      <h3 class="sm" id="rejection-and-re-issuance-handling">Rejection and re-issuance handling</h3>
+      <p>Force errors and check that the rejection code appears in the ERP. Then confirm users can correct and re-issue the invoice.</p>
+      <p><b>What this means:</b> Rejections will happen. Your team needs to see why an invoice failed and fix it quickly.</p>
+      <p><b>Example:</b> Send an invoice with an invalid TIN on purpose. The ERP should show "Rejected" with the error code. The user fixes the TIN and re-sends, and the status changes to "Delivered".</p>
+    </section>
+
+    <section id="how-long-must-you-archive-e-invoices">
+      <h2>How Long Must You Archive E-Invoices?</h2>
+      <p>Keep e-invoices, credit notes and their associated data for 5 years in general, and 7 years for real estate records. Corporate Tax records have their own 7-year rule.</p>
+      <p><b>What this means:</b> You must keep the structured invoice and the data that proves it is genuine, not just a PDF.</p>
+      <h3 class="sm" id="retention-periods-for-vat-corporate-tax-and-real-estate">Retention periods for VAT, Corporate Tax and real estate</h3>
+      <p>For VAT-registered businesses, the 5 years run from the end of the tax period. For others, and for real estate records, the period runs from the end of the calendar year. Audits, disputes and voluntary disclosures can extend it. The legal duty stays with your business even if your ASP stores the files, so plan storage during the build phase.</p>
+      <p><b>What this means:</b> If more than one rule applies, follow the longer one. Decide early where archived files will live and how you'll retrieve them in an audit.</p>
+      <p><b>Example:</b> A trading company that falls under both VAT and Corporate Tax rules should plan to keep its records for at least 7 years.</p>
+    </section>
+
+    <section id="how-much-does-erp-integration-for-e-invoicing-cost">
+      <h2>How Much Does ERP Integration for E-Invoicing Cost?</h2>
+      <p>ERP integration cost depends on your ERP type, invoice volume, customisation and ASP fees. Native connectors on Zoho or Tally cost far less than SAP or custom builds.</p>
+      <p>With einvoicecost.ae, software without built-in e-invoicing, such as Odoo or an in-house system, costs <b>{aed(price('other', 500).firstYear)}</b> in the first year for up to 500 invoices, <b>plus the connector</b>, then {aed(price('other', 500).everyYear)} a year. The connector is quoted on WhatsApp. Zoho Books, TallyPrime and Wafeq have e-invoicing built in, and our optional setup is {aed(PRICES.help)} one time, with software charges separate. Prices exclude 5% VAT. See the <a href="/blog/uae-e-invoicing-cost">UAE e-invoicing price guide</a>.</p>
+      <p><b>What this means:</b> There is no single price. The same rule that sets the timeline sets the cost: the more customisation, the higher the bill.</p>
+      <h3 class="sm" id="what-drives-the-cost">What drives the cost</h3>
+      <p>The main drivers are how much custom mapping your ERP needs, the number of legal entities, whether you buy middleware, and your ASP's per-invoice or subscription fees.</p>
+      <p><b>What this means:</b> There are two kinds of cost. One is the setup project, and the other is the recurring ASP fee.</p>
+      <p><b>Example:</b> A single-entity company on Zoho Books has low setup and a modest ASP fee. A five-entity group on SAP pays for consultants and middleware, and its ASP fee grows with invoice volume.</p>
+      <h3 class="sm" id="ways-to-keep-integration-costs-down">Ways to keep integration costs down</h3>
+      <p>Use a native connector where one exists, clean your customer data before the project starts, and keep customisation to the PINT-AE minimum.</p>
+      <p><b>What this means:</b> The biggest savings come from avoiding rework. Clean data and minimal customisation mean fewer failed tests.</p>
+      <p><b>Example:</b> A company that fixes its TIN records before the consultant starts avoids paying for days of rework.</p>
+    </section>
+
+    <section id="frequently-asked-questions">
+      <h2>Frequently Asked Questions</h2>
+      <h3 class="sm" id="can-i-integrate-my-erp-with-e-invoicing-without-an-asp">Can I integrate my ERP with e-invoicing without an ASP?</h3>
+      <p>No. Invoices must be transmitted through an MoF-accredited ASP on the Peppol network, so your ERP connects to the ASP, not directly to the FTA.</p>
+      <p><i>In plain terms:</i> The ASP is a required middle step. You pick one, and your ERP talks only to it.</p>
+      <h3 class="sm" id="does-my-erp-need-to-be-peppol-certified">Does my ERP need to be Peppol-certified?</h3>
+      <p>Not usually. Your ASP handles the Peppol connection. Your ERP must produce complete, accurate invoice data and receive status updates.</p>
+      <p><i>In plain terms:</i> Peppol certification sits with the ASP. Your ERP's job is good data and a working link to the ASP.</p>
+      <h3 class="sm" id="is-excel-enough-if-my-erp-is-not-supported">Is Excel enough if my ERP is not supported?</h3>
+      <p>Excel can't produce PINT-AE XML by itself. You still need an ASP, plus a way to upload or convert your invoice data. See our Excel e-invoicing page for options.</p>
+      <p><i>Example:</i> A small business that raises invoices in Excel can upload the data to an ASP's portal, which creates and sends the XML.</p>
+      <h3 class="sm" id="do-i-need-a-separate-integration-for-receiving-supplier-invoices">Do I need a separate integration for receiving supplier invoices?</h3>
+      <p>Yes. Inbound e-invoices arrive through your ASP, and your ERP needs a flow that turns them into draft vendor bills for matching.</p>
+      <p><i>In plain terms:</i> Sending and receiving are separate flows. Many businesses set up sending first and forget receiving.</p>
+      <h3 class="sm" id="what-happens-when-an-invoice-is-rejected">What happens when an invoice is rejected?</h3>
+      <p>The ASP returns a rejection with an error code. It shows in the ERP, and you correct the data and re-issue the invoice.</p>
+      <p><i>Example:</i> A rejection for a missing buyer TIN is fixed by adding the TIN to the customer record and re-sending.</p>
+      <h3 class="sm" id="can-i-use-more-than-one-asp">Can I use more than one ASP?</h3>
+      <p>No. The Ministry of Finance guidelines say a business in scope must appoint only one ASP, for both sending and receiving e-invoices.</p>
+      <p><i>In plain terms:</i> Choose a provider that can handle your sales invoices and your supplier invoices.</p>
+    </section>
+
+    <section id="next-steps-get-your-erp-ready">
+      <h2>Next Steps: Get Your ERP Ready</h2>
+      <p>Audit your master data, confirm your revenue tier and deadline, and shortlist an ASP that supports your ERP. See our guides for <a href="/zoho-books">Zoho Books</a>, <a href="/tally">TallyPrime</a>, <a href="/quickbooks-online">QuickBooks Online</a>, <a href="/quickbooks-desktop">QuickBooks Desktop</a> and <a href="/excel">Excel</a>. For Odoo and other systems, see <a href="/other-software">other software</a>.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="srclist">
+        <li><a href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/" target="_blank" rel="noopener">UAE Ministry of Finance: e-invoicing</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf" target="_blank" rel="noopener">Ministry of Finance: UAE Electronic Invoicing Guidelines</a></li>
+        <li><a href="https://tax.gov.ae/Datafolder/Files/Pdf/2026/legislation/Ministerial%20Decision%20No.%20244%20of%202025%20on%20The%20Implementation%20of%20the%20Electronic%20Invoicing%20System%20-%20publishing%20-%2007%202026.pdf" target="_blank" rel="noopener">Federal Tax Authority: Ministerial Decision No. 244 of 2025 and amendments</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/10/Cabinet-Decision-No.-173-of-2026-On-the-Violations-and-Administrative-Penalties-Resulting-from-Violation-of-the-Legislation-Regulating-the-Electronic-Invoicing-System_En.pdf" target="_blank" rel="noopener">Cabinet Decision No. 173 of 2026 on e-invoicing violations and penalties</a></li>
+        <li><a href="/blog/uae-e-invoicing-cost">einvoicecost.ae: UAE e-invoicing price guide</a></li>
+      </ul>
+      <p>Examples use made-up businesses and round numbers. Timelines are typical ranges and depend on your data quality and customisation. This guide is general information, not tax or legal advice. Check deadlines and penalties with the FTA or MoF.</p>
+    </section>
+
+    <RelatedGuides current="uae-e-invoicing-erp-integration-guide" />
+
+    <SiteFooter />
+  </main>
+</BaseLayout>
