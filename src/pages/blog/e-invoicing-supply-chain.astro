@@ -241,7 +241,7 @@ const toc = [["what","What is it?"],["model","The 5-corner model"],["deadlines",
 
     <section id="model">
       <h2>How does the UAE 5-corner e-invoicing model work?</h2>
-      <p>The supplier sends invoice data to its Accredited Service Provider. That provider validates it, converts it to PINT AE and sends it over the Peppol network to the buyer's provider, which delivers it to the buyer. Tax data goes to the Federal Tax Authority, the fifth corner. The FTA does not pre-approve invoices.</p>
+      <p>The supplier sends invoice data to its Accredited Service Provider. That provider validates it, converts it to PINT AE and sends it over the <a href="/blog/peppol-e-invoicing-uae-guide">Peppol network</a> to the buyer's provider, which delivers it to the buyer. Tax data goes to the Federal Tax Authority, the fifth corner. The FTA does not pre-approve invoices.</p>
       <p>Think of it like email between two providers, with strict rules about what each message must contain. You don't need to use the same ASP as your customer or supplier. Each side picks its own, and the Peppol network connects the two.</p>
       <h3 class="sm" id="who-are-the-five-corners">Who are the five corners?</h3>
       <p>Two businesses, their two service providers and the tax authority.</p>
@@ -258,7 +258,7 @@ const toc = [["what","What is it?"],["model","The 5-corner model"],["deadlines",
       </table></div>
       <h3 class="sm" id="what-does-an-accredited-service-provider-asp-do">What does an Accredited Service Provider (ASP) do?</h3>
       <p>An ASP is a provider accredited under Ministry of Finance rules to run your side of the exchange. It checks each document against the UAE rules, sends and receives it over Peppol, reports the tax data and returns status messages. Both issuers and recipients appoint one.</p>
-      <p>When you compare providers, ask practical questions. Does it connect to your software version? Can your team see why a document failed? Is support available when your warehouse is dispatching? How do you get your data back if you leave?</p>
+      <p>When you <a href="/blog/uae-e-invoicing-asp-list">compare providers</a>, ask practical questions. Does it connect to your software version? Can your team see why a document failed? Is support available when your warehouse is dispatching? How do you get your data back if you leave?</p>
       <h3 class="sm" id="what-happens-if-an-e-invoice-is-rejected">What happens if an e-invoice is rejected?</h3>
       <p>A document that fails validation gets a failure status back through the providers. Correct the data in your source system and send it again. A commercial dispute is a different thing: if the price or quantity is wrong on a valid e-invoice, the supplier corrects it with an e-credit note.</p>
       <p>Common causes are a wrong identifier, a missing mandatory field, an invalid code or totals that don't add up. A rejected document has not met your obligation to issue and send it, so treat the failure queue as urgent while the issue deadline is still running.</p>
@@ -376,7 +376,7 @@ const toc = [["what","What is it?"],["model","The 5-corner model"],["deadlines",
 
     <section id="connect">
       <h2>How do you connect your ERP to an ASP?</h2>
-      <p>Connect your ERP to an ASP in five steps: clean master data, appoint an accredited provider, map your fields to PINT AE, test in a sandbox and go live with someone watching rejections. Cloud accounting tools may connect quickly. Large ERPs and transport systems need more mapping and testing, so start early.</p>
+      <p><a href="/blog/uae-e-invoicing-erp-integration-guide">Connect your ERP to an ASP</a> in five steps: clean master data, appoint an accredited provider, map your fields to PINT AE, test in a sandbox and go live with someone watching rejections. Cloud accounting tools may connect quickly. Large ERPs and transport systems need more mapping and testing, so start early.</p>
       <p>The order of the steps matters. Mapping fields before the data is clean means testing the same errors repeatedly. Give each step a named owner from finance or IT and a target date, then work backwards from your go-live date.</p>
       <ol class="steps">
         <li>
@@ -415,10 +415,10 @@ const toc = [["what","What is it?"],["model","The 5-corner model"],["deadlines",
       <div class="tablewrap"><table class="text">
         <thead><tr><th>Your software</th><th>First year, up to 500 invoices</th><th>Each year after</th></tr></thead>
         <tbody>
-          <tr><td>Excel</td><td>AED 4,000</td><td>AED 1,500</td></tr>
-          <tr><td>QuickBooks Online</td><td>AED 6,000</td><td>AED 1,500</td></tr>
-          <tr><td>QuickBooks Desktop</td><td>AED 7,000</td><td>AED 1,500</td></tr>
-          <tr><td>SAP, Oracle, Dynamics, Odoo and others</td><td>AED 4,000 + connector</td><td>AED 1,500</td></tr>
+          <tr><td><a href="/excel">Excel</a></td><td>AED 4,000</td><td>AED 1,500</td></tr>
+          <tr><td><a href="/quickbooks-online">QuickBooks Online</a></td><td>AED 6,000</td><td>AED 1,500</td></tr>
+          <tr><td><a href="/quickbooks-desktop">QuickBooks Desktop</a></td><td>AED 7,000</td><td>AED 1,500</td></tr>
+          <tr><td><a href="/other-software">SAP, Oracle, Dynamics, Odoo and others</a></td><td>AED 4,000 + connector</td><td>AED 1,500</td></tr>
         </tbody>
       </table></div>
       <p>Above 500 invoices, each extra invoice is AED 0.75. A forwarder on QuickBooks Online sending 3,000 a year pays AED 7,875 in the first year and AED 3,375 after. Invoices you receive aren't counted. Zoho Books, TallyPrime and Wafeq have e-invoicing built in. Prices exclude 5% VAT. See the <a href="/blog/uae-e-invoicing-cost">full UAE e-invoicing cost guide</a>.</p>

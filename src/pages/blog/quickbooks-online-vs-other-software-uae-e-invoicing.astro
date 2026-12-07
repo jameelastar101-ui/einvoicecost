@@ -132,7 +132,7 @@ const toc = [
 
     <section id="routes">
       <h2>What does "built-in ASP" mean, and why does it change the price?</h2>
-      <p>Every UAE e-invoice must pass through an Accredited Service Provider (ASP). The ASP converts your invoice into a data file called PINT AE. It then sends that file over the Peppol network to your customer's ASP. It also reports the tax data to the Federal Tax Authority (FTA).</p>
+      <p>Every UAE e-invoice must pass through an <a href="/blog/uae-e-invoicing-asp-list">Accredited Service Provider (ASP)</a>. The ASP converts your invoice into a data file called PINT AE. It then sends that file over the Peppol network to your customer's ASP. It also reports the tax data to the Federal Tax Authority (FTA).</p>
       <p>So the real question is simple. Who is your ASP? There are two routes.</p>
       <p><b>Route one: your software company is the ASP.</b> Zoho, Tally and Wafeq are on the Ministry of Finance list. You appoint them on EmaraTax, the FTA portal. You use one login and one support team. Nothing else is needed.</p>
       <p><b>Route two: you hire an outside ASP.</b> QuickBooks Online, <a href="/quickbooks-desktop">QuickBooks Desktop</a>, <a href="/excel">Excel</a>, Xero, Odoo, Sage and SAP are not ASPs. They create the invoice. They cannot convert it or send it. So you add an ASP, and a connector that moves invoices from your software to the ASP.</p>
@@ -368,7 +368,7 @@ With VAT          = Price x 1.05`}</pre></div>
 
     <section id="other">
       <h2>What about Xero, Odoo, Sage, SAP and other software?</h2>
-      <p>Most accounting and ERP software in the UAE is not an ASP. That includes Xero, Odoo, Sage, SAP, Oracle, Dynamics 365 and ERPNext. They follow route two. They need an outside ASP and a connection.</p>
+      <p>Most accounting and ERP software in the UAE is not an ASP. That includes Xero, Odoo, Sage, SAP, Oracle, Dynamics 365 and ERPNext. They follow route two. They need an outside ASP and a connection. See our guide to <a href="/blog/uae-e-invoicing-erp-integration-guide">ERP e-invoicing</a>.</p>
       <p>The price structure is the same as for QuickBooks. Onboarding is {aed(P.onboarding)}. Setup is {aed(P.setup)}. The platform fee is {aed(P.platform)} a year. E-invoicing is {aed(P.feeMin)} a year for up to {fmt(N0)} invoices. That makes <b>{aed(price('other', N0).firstYear)} plus a connector</b> in year one, then {aed(every())} a year. Only the connector price changes, because every system connects in its own way. It may use an app module, an API, a desktop agent or a file upload.</p>
       <p>So if you use Xero, do not assume e-invoicing is bundled. Confirm it with your vendor and check the Ministry of Finance ASP list. Or message us your software name and invoice count. We reply with the connector price, usually the same day. See our <a href="/other-software">other software page</a>.</p>
       <p>Software also changes over time. A vendor may add its own ASP later. If yours does, compare its price with the outside route before you pay twice.</p>

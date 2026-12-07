@@ -138,7 +138,7 @@ const feeAt = (n: number) => invoiceFee(n);
 
     <section id="flow">
       <h2>How a contractor invoice travels</h2>
-      <p>Instead of emailing a PDF, you create the invoice data in your software, your ASP checks it, converts it to the UAE format (<b>PINT AE</b>) and sends it over the Peppol network to your client's ASP, and your client receives it in its own system. The tax data is reported to the Federal Tax Authority (FTA). This is called the five-corner model.</p>
+      <p>Instead of emailing a PDF, you create the invoice data in your software, your ASP checks it, converts it to the UAE format (<b>PINT AE</b>) and sends it over the Peppol network to your client's ASP, and your client receives it in its own system. The tax data is reported to the Federal Tax Authority (FTA). This is called the <a href="/blog/peppol-e-invoicing-uae-guide">five-corner model</a>.</p>
       <p><b>The FTA does not approve each invoice before it is valid.</b> The UAE uses a decentralised model, not a clearance model like Saudi Arabia. Your ASP does the checking, and invoices with missing data are rejected by the ASP before they go out. That is why correct customer details and VAT codes matter more than speed.</p>
     </section>
 
@@ -250,7 +250,7 @@ Every year after = ${fmt(P.platform)} + ${fmt(feeAt(900))} = ${fmt(every('other'
 
     <section id="software" class="wide">
       <h2>Software contractors use</h2>
-      <p>Whether your software is an ASP itself decides most of your cost. Software that is not an ASP needs an outside ASP plus a connector or an upload template.</p>
+      <p>Whether your software is an ASP itself decides most of your cost. Software that is not an ASP needs an outside ASP plus a connector or an upload template. See our guide to <a href="/blog/uae-e-invoicing-erp-integration-guide">ERP e-invoicing integration</a>. You can also <a href="/switch-accounting-software">switch to software with e-invoicing built in</a>.</p>
       <div class="tablewrap"><table class="w700"><thead><tr><th>Software</th><th>Is it an ASP?</th><th>Typical user</th><th>Our price, up to {N0} invoices</th></tr></thead><tbody>
         <tr><td><a href="/tally">TallyPrime</a></td><td>Yes</td><td>Subcontractors, trading and fit-out firms</td><td class="txt">Setup {aed(P.help)}, optional. Needs active TSS.</td></tr>
         <tr><td><a href="/zoho-books">Zoho Books</a></td><td>Yes</td><td>Small and mid-size contractors</td><td class="txt">Setup {aed(P.help)}, optional. Packs paid to Zoho.</td></tr>

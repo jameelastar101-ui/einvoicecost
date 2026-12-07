@@ -166,7 +166,7 @@ const feeAt = (n: number) => invoiceFee(n);
         <tr><td>Sale to a government entity (B2G)</td><td class="txt">E-invoice once your own phase has started. Government entities themselves go live on 1 October 2027.</td></tr>
         <tr><td>Retail counter sale to a consumer (B2C)</td><td class="txt">Not an e-invoice for now. A counter sale to a business is still B2B.</td></tr>
       </tbody></table></div>
-      <p class="small">Your tax adviser decides the VAT treatment of each event. Your system should link every credit note to the invoice it corrects.</p>
+      <p class="small">Your tax adviser decides the VAT treatment of each event. Your system should link every credit note to the invoice it corrects. See our <a href="/blog/e-invoicing-supply-chain">supply chain e-invoicing guide</a>.</p>
     </section>
 
     <section id="master">
@@ -190,7 +190,7 @@ const feeAt = (n: number) => invoiceFee(n);
 
     <section id="software" class="wide">
       <h2>Software and ERP options</h2>
-      <p>Whether your software is an ASP itself decides most of your cost. No system sends PINT AE invoices to the UAE network on its own unless it has a built-in or certified e-invoicing module. Software that is not an ASP needs an outside ASP plus a connector or an upload template.</p>
+      <p>Whether your software is an ASP itself decides most of your cost. No system sends PINT AE invoices to the UAE network on its own unless it has a built-in or certified e-invoicing module. Software that is not an ASP needs an outside ASP plus a connector or an upload template. You can also <a href="/switch-accounting-software">switch to software with e-invoicing built in</a>.</p>
       <div class="tablewrap"><table class="w900"><thead><tr><th>Your software</th><th>Is it an ASP?</th><th>How e-invoicing works</th><th>Our price, up to {N0} invoices</th></tr></thead><tbody>
         <tr><td>TallyPrime</td><td>Yes</td><td class="txt">Built in. Link your ASP details and generate the e-invoice from the voucher.</td><td class="txt">Setup {aed(P.help)}, optional. Needs active TSS.</td></tr>
         <tr><td>Zoho Books</td><td>Yes</td><td class="txt">Built in. Packs are paid to Zoho. Needs Professional plan or higher.</td><td class="txt">Setup {aed(P.help)}, optional.</td></tr>
@@ -210,7 +210,7 @@ const feeAt = (n: number) => invoiceFee(n);
         <li><b>SME accounting software (TallyPrime, Zoho Books, QuickBooks, Xero).</b> You link your ASP details in the settings and generate the e-invoice from the invoice. The main risk is blank customer TRNs, postal codes and unit codes.</li>
         <li><b>Custom or legacy systems.</b> Build a direct REST API integration, or drop structured JSON or CSV files into an ASP's secure SFTP or middleware gateway, which converts them to PINT AE XML.</li>
       </ul>
-      <p>Older, unsupported versions of on-premise ERPs, such as outdated Tally, SAP ECC or legacy Sage, may need a paid upgrade before they can produce PINT AE data.</p>
+      <p>Older, unsupported versions of on-premise ERPs, such as outdated Tally, SAP ECC or legacy Sage, may need a paid upgrade before they can produce PINT AE data. See our <a href="/blog/uae-e-invoicing-erp-integration-guide">ERP integration guide</a>.</p>
     </section>
 
     <section id="cost">
@@ -280,7 +280,7 @@ Average per invoice = ${fmt(feeAt(10000))} ÷ 10,000 = ${(feeAt(10000) / 10000).
     <section id="start">
       <h2>Connect to an ASP in 6 steps</h2>
       <ol class="steps5">
-        <li><div><div class="st-head"><h3>Choose your ASP</h3></div><p>Pick a provider from the Ministry of Finance register of accredited providers (86 at the time of writing). Confirm it supports your software version and has a way to see and fix rejected invoices.</p></div></li>
+        <li><div><div class="st-head"><h3>Choose your ASP</h3></div><p><a href="/blog/uae-e-invoicing-asp-list">Pick a provider</a> from the Ministry of Finance register of accredited providers (86 at the time of writing). Confirm it supports your software version and has a way to see and fix rejected invoices.</p></div></li>
         <li><div><div class="st-head"><h3>Appoint it on EmaraTax</h3></div><p>Log in with UAE Pass or your authorised credentials, open your entity profile, go to the e-invoicing tab, find your ASP and start the authorisation.</p></div></li>
         <li><div><div class="st-head"><h3>Complete the ASP onboarding</h3></div><p>Enter your EmaraTax email and your 10-digit TIN, check the pre-filled trade licence details and submit.</p></div></li>
         <li><div><div class="st-head"><h3>Receive your Peppol ID</h3></div><p>Your ASP creates your Peppol participant ID, which uses 0235 followed by your 10-digit TIN. EmaraTax then shows your Peppol status as active.</p></div></li>

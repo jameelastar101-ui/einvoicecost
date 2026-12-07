@@ -109,7 +109,7 @@ const toc = [["what-is-peppol-e-invoicing-in-the-uae","What Is Peppol E-Invoicin
     <section id="how-does-the-uae-5-corner-model-work">
       <h2>How Does the UAE 5-Corner Model Work?</h2>
       <p>The invoice travels from the supplier to the buyer through each side's ASP, while the tax data goes to the FTA as the fifth corner.</p>
-      <p>The first four corners handle the business exchange between seller and buyer, much like a postal service with a sorting office on each side. The fifth corner handles tax reporting. You and your buyer can use different ASPs, because the providers communicate over the same network.</p>
+      <p>The first four corners handle the business exchange between seller and buyer, much like a postal service with a sorting office on each side. The fifth corner handles tax reporting. You and your buyer can use different ASPs, because the providers communicate over the same network. See our guide to <a href="/blog/e-invoicing-supply-chain">e-invoicing across the supply chain</a>.</p>
       <p><b>Example:</b> Your company uses ASP A and your customer uses ASP B. You do not need to join ASP B, as the invoice moves from A to B over Peppol.</p>
       <h3 class="sm">What happens at each of the five corners?</h3>
       <div class="tablewrap"><table><thead><tr><th>Corner</th><th>Who</th><th>What happens</th></tr></thead><tbody>
@@ -167,11 +167,11 @@ const toc = [["what-is-peppol-e-invoicing-in-the-uae","What Is Peppol E-Invoicin
       <h3 class="sm">When must businesses with revenue of AED 50 million or more comply?</h3>
       <p>They must go live by <b>1 January 2027</b>. The date to appoint an ASP was 30 October 2026, so any business that has not appointed one should act now.</p>
       <p>With go-live close, focus on the essentials first: appoint the ASP, finish onboarding, connect your main billing system and test your most common invoice types. Also check how you will receive supplier invoices.</p>
-      <p><b>Example:</b> A distributor with annual revenue of AED 80 million falls in this group and must be ready to exchange e-invoices from 1 January 2027.</p>
+      <p><b>Example:</b> A distributor with annual revenue of AED 80 million falls in this group and must be ready to exchange e-invoices from 1 January 2027. See our guide to <a href="/blog/uae-e-invoicing-distributors">e-invoicing for distributors</a>.</p>
       <h3 class="sm">When must businesses with revenue below AED 50 million comply?</h3>
       <p>They must appoint an ASP by <b>31 March 2027</b> and go live by <b>1 July 2027</b>.</p>
       <p>Smaller businesses have more time, but should not leave it until the last weeks. Starting early lets you compare providers, clean your records and fix software gaps. Some may also need to upgrade older accounting software.</p>
-      <p><b>Example:</b> A contracting company with annual revenue of AED 12 million must appoint an ASP by 31 March 2027 and go live by 1 July 2027.</p>
+      <p><b>Example:</b> A contracting company with annual revenue of AED 12 million must appoint an ASP by 31 March 2027 and go live by 1 July 2027. See our guide to <a href="/blog/uae-e-invoicing-contractors">e-invoicing for contractors</a>.</p>
       <h3 class="sm">When must government entities comply?</h3>
       <p>Government entities must appoint an ASP by <b>31 March 2027</b> and go live by <b>1 October 2027</b>.</p>
       <p>This date applies to government entities' own implementation. It does not delay the obligations of private businesses that supply them.</p>
@@ -181,7 +181,7 @@ const toc = [["what-is-peppol-e-invoicing-in-the-uae","What Is Peppol E-Invoicin
     <section id="who-must-comply-with-uae-e-invoicing">
       <h2>Who Must Comply With UAE E-Invoicing?</h2>
       <p>Any person conducting business in the UAE falls within the mandate, regardless of VAT registration, unless excluded.</p>
-      <p>VAT registration is not the test. A business below the VAT registration threshold can still be in scope if it conducts business in the UAE and makes B2B or B2G transactions. Review your transaction types before assuming you are outside the mandate.</p>
+      <p>VAT registration is not the test. A business below the VAT registration threshold can still be in scope if it conducts business in the UAE and makes B2B or B2G transactions. Review your transaction types before assuming you are outside the mandate. See our guide to <a href="/blog/uae-e-invoicing-small-traders">e-invoicing rules for small traders</a>.</p>
       <p><b>Example:</b> A small consultancy that is not VAT-registered and bills other companies should plan for e-invoicing in line with its revenue group.</p>
       <h3 class="sm">How are B2B and B2G invoices treated?</h3>
       <p>Both are in scope. Your own revenue group sets your go-live date, including when your customer is a government entity with a later date. If a buyer has not yet implemented e-invoicing and has no Participant ID, use the address <b>0235:9900000098</b> and also give the buyer a regular tax invoice, such as a PDF.</p>
@@ -236,21 +236,21 @@ const toc = [["what-is-peppol-e-invoicing-in-the-uae","What Is Peppol E-Invoicin
       <p><b>Example:</b> A business issuing a few invoices a month may manage with a web portal, while one issuing thousands will usually need an automated integration.</p>
       <h3 class="sm">How do SAP, Oracle and Microsoft Dynamics connect?</h3>
       <p>Usually through an API, middleware or a connector supplied by the ASP. Check how rejected invoices appear inside your ERP and how supplier invoices are received.</p>
-      <p>These systems often have custom fields, several company codes and high invoice volumes, so mapping and testing can take longer. Involve your ERP partner early and check that statuses and errors flow back into the system your finance team uses.</p>
+      <p>These systems often have custom fields, several company codes and high invoice volumes, so mapping and testing can take longer. Involve your ERP partner early and check that statuses and errors flow back into the system your finance team uses. See our guide to <a href="/blog/uae-e-invoicing-erp-integration-guide">ERP integration for e-invoicing</a>.</p>
       <p><b>Example:</b> A group with three companies on SAP tests each company's TIN, invoice templates and tax codes separately before going live.</p>
       <h3 class="sm">How do Odoo, NetSuite and TallyPrime connect?</h3>
       <p>Usually through a plugin or API connector. Ask the provider which versions it supports and whether all mandatory fields are mapped.</p>
-      <p>A ready-made connector can shorten setup, but custom changes in your software may need extra work. Ask whether the connector handles sales, purchases and credit notes, and what happens when your software is updated.</p>
+      <p>A ready-made connector can shorten setup, but custom changes in your software may need extra work. Ask whether the connector handles sales, purchases and credit notes, and what happens when your software is updated. See how to get a <a href="/other-software">price for your software connector</a>.</p>
       <p><b>Example:</b> A company that added a custom discount field in Odoo checks that the connector carries the discount correctly into the invoice totals.</p>
       <p>Read more: <a href="/blog/tally-e-invoicing-uae-guide">Tally e-invoicing UAE guide</a></p>
       <h3 class="sm">How do Zoho Books, QuickBooks and Xero connect?</h3>
       <p>Through a built-in feature or an ASP integration, depending on the product and edition.</p>
-      <p>Check your exact product, edition and region, because features can differ between them. Confirm whether the service is included in your subscription or charged separately, and whether incoming supplier invoices are supported.</p>
+      <p>Check your exact product, edition and region, because features can differ between them. Confirm whether the service is included in your subscription or charged separately, and whether incoming supplier invoices are supported. See our guide to <a href="/blog/quickbooks-desktop-e-invoicing-uae-guide">QuickBooks Desktop editions and e-invoicing</a>.</p>
       <p><b>Example:</b> Before choosing, a QuickBooks user asks the ASP whether it supports QuickBooks Online, QuickBooks Desktop or both.</p>
       <p>Read more: <a href="/blog/zoho-e-invoicing-uae-guide">Zoho e-invoicing guide</a> and <a href="/blog/quickbooks-online-vs-other-software-uae-e-invoicing">QuickBooks Online vs other software</a></p>
       <h3 class="sm">What are the options for Excel or custom billing systems?</h3>
       <p>Depending on the ASP, you can upload files, enter invoices in a web portal, or build an SFTP or API link.</p>
-      <p>File upload or manual entry can work for low volumes, but depends on careful data entry. Use a fixed template with required columns and avoid changing it without testing. A custom system with high volume will usually benefit from an API or automated file transfer.</p>
+      <p>File upload or manual entry can work for low volumes, but depends on careful data entry. Use a fixed template with required columns and avoid changing it without testing. A custom system with high volume will usually benefit from an API or automated file transfer. See our guide to <a href="/excel">e-invoicing from Excel</a>.</p>
       <p><b>Example:</b> A trader keeps invoices in Excel, fills in the ASP's template with customer TIN, items and VAT, uploads the file and then checks the rejection report.</p>
     </section>
 
@@ -267,8 +267,8 @@ const toc = [["what-is-peppol-e-invoicing-in-the-uae","What Is Peppol E-Invoicin
       <p>Treat this as a small project with an owner, a timeline and clear tasks. Finance usually leads, with help from IT, sales and purchasing. Start with the steps that take longest, usually data cleaning and software integration.</p>
       <p><b>Example:</b> A company with a July 2027 go-live might select its ASP in January, clean data in February and March, integrate in April, test in May and train staff in June.</p>
       <h3 class="sm">How do you choose an Accredited Service Provider?</h3>
-      <p>Check that the provider is on the Ministry of Finance list. Then compare software compatibility, price per invoice, setup fees, support and how errors are reported.</p>
-      <p>Compare the total cost, not only the price per invoice. Ask about annual fees, setup charges, charges for received invoices, support hours, data export and contract exit terms.</p>
+      <p>Check that the provider is on the Ministry of Finance list. Then compare software compatibility, price per invoice, setup fees, support and how errors are reported. See our guide to <a href="/blog/uae-e-invoicing-asp-list">choosing an Accredited Service Provider</a>.</p>
+      <p>Compare the total cost, not only the price per invoice. Ask about annual fees, setup charges, charges for received invoices, support hours, data export and <a href="/blog/uae-e-invoicing-terms-of-use-eula">contract exit terms</a>.</p>
       <p><b>Example:</b> One provider may have a low per-invoice price but a high setup fee. Compare both providers on first-year cost using your own invoice volume.</p>
       <h3 class="sm">What customer and vendor data needs cleaning?</h3>
       <p>Check legal names, TINs or TRNs, registration details, addresses, emirates and VAT categories.</p>

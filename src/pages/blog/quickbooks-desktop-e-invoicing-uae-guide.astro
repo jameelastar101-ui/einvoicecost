@@ -241,7 +241,7 @@ With VAT           = Price × 1.05`}</pre></div>
       <p>Small traders buy and sell goods. They need item codes, units and stock levels. Premier suits most of them. Pro works if the stock list is short.</p>
       <p><b>Example.</b> A spare parts shop in Sharjah sells 50 brake pads to a local garage at AED 80 each. That is AED 4,000, plus AED 200 VAT, so AED 4,200. The shop sends about 900 invoices and credit notes a year to garages and workshops.</p>
       <p>The invoice fee is 500 + 0.75 × (900 − 500) = AED {fmt(feeAt(900))}. First year: 1,000 + 1,500 + 3,000 + 1,000 + {fmt(feeAt(900))} = <b>{aed(first(900))}</b>. Every year after: 1,000 + {fmt(feeAt(900))} = <b>{aed(every(900))}</b>.</p>
-      <p>Here is a trap for traders. The same shop also sells over the counter to walk-in customers. Those B2C sales are outside e-invoicing for now. They do not count toward your invoice fee. Only sales to businesses and government do. So count your business invoices, not every receipt.</p>
+      <p>Here is a trap for traders. The same shop also sells over the counter to walk-in customers. Those B2C sales are outside e-invoicing for now. They do not count toward your invoice fee. Only sales to businesses and government do. So count your business invoices, not every receipt. See our guide to <a href="/blog/uae-e-invoicing-small-traders">small trader rules</a>.</p>
       <ul class="know">
         <li><b>Fix:</b> one item code per product, with a clear name and unit.</li>
         <li><b>Fix:</b> mark each customer as a business (with TRN) or a retail walk-in.</li>
