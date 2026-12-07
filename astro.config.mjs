@@ -7,5 +7,10 @@ export default defineConfig({
   // Extensionless URLs (/tally) served from tally.html on Netlify, matching the live site.
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      serialize: (item) =>
+        item.url.endsWith('/blog/uae-e-invoicing-asp-list') ? { ...item, lastmod: '2026-12-07' } : item,
+    }),
+  ],
 });

@@ -1,0 +1,528 @@
+---
+import SiteFooter from '../../components/SiteFooter.astro';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/guide.css';
+import '../../styles/blog.css';
+import { PRICES as P, WA, fmt, aed, price, everyYearText } from '../../config/prices.js';
+
+/** Update these when the Ministry list, prices or rules change. */
+const PUBLISHED = '2026-12-07';
+const UPDATED_ISO = '2026-12-07';
+const CHECKED = '5 December 2026';
+
+const URL = 'https://einvoicecost.ae/blog/uae-e-invoicing-asp-list';
+const title = 'UAE E-Invoicing ASP List: Find the Best ASP (2027)';
+const description =
+  'See all 91 accredited e-invoicing service providers in the UAE, how to choose the right ASP for your software and budget, and when to appoint one.';
+const ogDescription = 'All 91 Ministry of Finance accredited e-invoicing providers, how to compare them, what they cost and the deadlines.';
+
+const N0 = P.feeCovered; // 500
+const row = (name: string, k: string, suffix = '') => ({ name, first: fmt(price(k, N0).firstYear) + suffix, after: everyYearText() });
+const priceRows = [
+  row('Excel or no software', 'excel'),
+  row('QuickBooks Online', 'qbo'),
+  row('QuickBooks Desktop', 'qbd'),
+  row('Other software', 'other', ' + connector'),
+];
+
+const faqs = [
+  {
+    "q": "Which ASP is best for a small business in the UAE?",
+    "p": [
+      "The best one works with your current software, has a low total yearly cost and helps you fix errors. If you use Zoho Books, TallyPrime or Wafeq, check their own service first.",
+      "For a small business, the total yearly cost matters more than the price per invoice. If you send few invoices, a built-in service or a simple file-upload route is often enough. If you use other software, check that a connector exists for your version. Then compare the first-year and later-year totals from three providers, and ask who will fix rejected invoices."
+    ]
+  },
+  {
+    "q": "Is Zoho Books an accredited service provider?",
+    "p": [
+      "Yes. It is covered by Zoho Software Trading LLC, which is on the Ministry of Finance list.",
+      "This means Zoho Books users appoint Zoho on EmaraTax and do not need an outside ASP or a connector. Zoho Books needs a suitable paid plan, and e-invoicing is sold in packs, so check the current pricing on Zoho's site. If you want help with the setup, a consultant can guide you through the steps."
+    ]
+  },
+  {
+    "q": "Can you change your ASP later?",
+    "p": [
+      "Yes. Check your contract's notice period and exit fees first. Plan the switch with both providers so invoices aren't interrupted, and keep a copy of your invoice data.",
+      "To switch, you first clear your current ASP for your TIN in EmaraTax, then appoint the new one. Your new ASP then registers your Peppol ID. Don't switch just before your go-live date, and don't end the old contract until the new connection has passed testing. Ask your current provider how you can get your invoice data back."
+    ]
+  },
+  {
+    "q": "Can you send invoices directly to the FTA?",
+    "p": [
+      "No. E-invoices go through an Accredited Service Provider, which delivers them and reports the tax data.",
+      "Your ASP checks the invoice and sends the tax data to the FTA for you, so you don't need to connect to the FTA yourself. It also sends the invoice to your customer's ASP, so the same process serves both your customer and the tax authority."
+    ]
+  },
+  {
+    "q": "Is a PDF invoice a valid e-invoice?",
+    "p": [
+      "No. For transactions in scope, a PDF, scan or paper invoice is not an e-invoice. It must be structured data in the PINT AE format, sent through an ASP.",
+      "You can still send a PDF to your customer as a courtesy copy, but it is not the official invoice. The official invoice is the structured file that moves through the ASPs. If you need to correct an invoice after it has been sent, you issue an electronic credit note instead of editing the original."
+    ]
+  }
+].map((f) => ({ ...f, a: f.p.join(' ') }));
+
+const breadcrumbs = [
+  { name: 'Home', url: 'https://einvoicecost.ae/' },
+  { name: 'UAE e-invoicing ASP list', url: URL },
+];
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: PUBLISHED,
+  dateModified: UPDATED_ISO,
+  author: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  publisher: { '@type': 'Organization', name: 'einvoicecost.ae', url: 'https://einvoicecost.ae' },
+  mainEntityOfPage: URL,
+  inLanguage: 'en',
+};
+
+const toc = [["what-is-an-asp-in-uae-e-invoicing","What is an ASP in UAE e-invoicing?"],["do-you-need-an-asp-for-uae-e-invoicing","Do you need an ASP for UAE e-invoicing?"],["which-providers-are-on-the-uae-e-invoicing-asp-list","Which providers are on the UAE e-invoicing ASP list?"],["how-do-you-choose-the-best-asp-for-your-business","How do you choose the best ASP for your business?"],["how-much-does-an-asp-cost-in-the-uae","How much does an ASP cost in the UAE?"],["what-questions-should-you-ask-an-asp-before-signing","What questions should you ask an ASP before signing?"],["how-do-you-appoint-an-asp-on-emaratax","How do you appoint an ASP on EmaraTax?"],["when-is-the-deadline-to-appoint-an-asp","When is the deadline to appoint an ASP?"],["faq","Frequently asked questions"],["sources","Sources"]];
+---
+
+<BaseLayout title={title} description={description} ogDescription={ogDescription} canonicalURL={URL} ogType="article" faqs={faqs} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(article)} />
+  </Fragment>
+
+  <div class="band-navy">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="/">einvoicecost<span>.ae</span></a>
+        <div class="top-right">
+          <a class="link" href="/#compare">Compare all software</a>
+          <a class="btn-top" href={`https://wa.me/${WA}`} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg> WhatsApp</a>
+        </div>
+      </header>
+      <nav class="gnav" aria-label="Software guides"><span class="gl">Guides</span><div class="gscroll"><a href="/quickbooks-online">QuickBooks Online</a><a href="/quickbooks-desktop">QuickBooks Desktop</a><a href="/excel">Excel</a><a href="/zoho-books">Zoho Books</a><a href="/tally">Tally</a><a href="/wafeq">Wafeq</a><a href="/other-software">Other software</a><a href="/switch-accounting-software">Switch software</a></div></nav>
+      <p class="crumb"><a href="/">Home</a> › Blog › UAE e-invoicing ASP list</p>
+      <p class="eyebrow">Blog · Accredited service providers</p>
+      <h1>{title}</h1>
+      <p class="byline"><span>List checked on <b>{CHECKED}</b></span></p>
+      <div class="answer" id="answer">
+        <p><b>Quick answer:</b> The UAE Ministry of Finance lists 91 Accredited Service Providers (ASPs) for e-invoicing. An ASP checks your invoices, sends them to your customer and reports the data to the Federal Tax Authority. The best ASP for you is one that works with your software, fits your invoice volume and has clear pricing.</p>
+        <p>If your business revenue is under AED 50 million, you must appoint an ASP by <b>31 March 2027</b> and start e-invoicing on <b>1 July 2027</b>. Businesses with AED 50 million or more had to appoint one by 30 October 2026, and they go live on <b>1 January 2027</b>.</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap blog">
+    <nav class="toc" aria-label="Contents"><b>In this guide</b><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+
+    <section>
+      <p>Every phase has two dates, and they mean different things. The <b>appointment date</b> is when you must have an ASP in place. The <b>go-live date</b> is when your invoices must be e-invoices. The Ministry of Finance moved the large-business appointment date from 31 July to 30 October 2026, but the 1 January 2027 go-live date did not change.</p>
+      <p>With 91 names to pick from, the choice can feel hard. You don't need to compare them all. Start with the software you use today, count your invoices, then shortlist three providers.</p>
+      <p>In this guide you will find:</p>
+      <ul class="know">
+        <li>What an ASP does and whether you need one</li>
+        <li>The full list of accredited providers</li>
+        <li>How to compare ASPs and what they cost</li>
+        <li>Questions to ask before you sign</li>
+        <li>How to appoint your ASP on EmaraTax</li>
+      </ul>
+    </section>
+
+    <section id="what-is-an-asp-in-uae-e-invoicing">
+      <h2>What is an ASP in UAE e-invoicing?</h2>
+      <p>An ASP, or Accredited Service Provider, is a company approved by the UAE Ministry of Finance to send, receive and report e-invoices for businesses. You can't send an e-invoice straight to the Federal Tax Authority (FTA) or to your customer's system yourself. It has to go through an ASP.</p>
+      <p>The UAE uses a decentralised model. Your business connects to one ASP, your customer connects to another, and the two ASPs exchange the invoice over the Peppol network. The FTA receives the tax data from the process, so you never deal with it directly for each invoice. Before a company can appear on the list, the Ministry checks things such as Peppol certification, information security, insurance and e-invoicing experience.</p>
+      <h3 class="sm">What does an ASP do with your invoices?</h3>
+      <p>An ASP takes the invoice from your software, checks it, converts it into the UAE format and delivers it. It also reports the tax data to the FTA.</p>
+      <p>In practice, the ASP checks that the mandatory fields are present, for example your TRN, your customer's TRN or tax ID, the VAT rate and the totals. It then turns the invoice into a structured file in the PINT AE format and sends it. The ASP also sends you a status, so you can see whether the invoice was accepted or rejected.</p>
+      <p>The UAE uses a <b>five-corner model</b>:</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Corner</th><th>Who</th><th>What happens</th></tr></thead><tbody>
+        <tr><td>1</td><td class="txt">You, the seller</td><td class="txt">You create the invoice in your software</td></tr>
+        <tr><td>2</td><td class="txt">Your ASP</td><td class="txt">Checks it, converts it to PINT AE and sends it over the Peppol network</td></tr>
+        <tr><td>3</td><td class="txt">Your customer's ASP</td><td class="txt">Receives it and passes it on</td></tr>
+        <tr><td>4</td><td class="txt">Your customer, the buyer</td><td class="txt">Gets the invoice in their system</td></tr>
+        <tr><td>5</td><td class="txt">FTA</td><td class="txt">Receives the invoice's tax data</td></tr>
+      </tbody></table></div>
+      <p><b>PINT AE</b> is the UAE's standard format for e-invoices. <b>Peppol</b> is the secure network that connects one ASP to another.</p>
+      <p>If an invoice has missing or wrong details, it fails the checks. You then need to correct the data and send it again.</p>
+      <p>Because the ASP checks each invoice before sending it, most mistakes are caught early. The usual causes of rejection are a missing customer TRN, a wrong VAT code or a total that does not add up. Once an e-invoice has been sent, it can't be edited. You correct it by issuing a credit note, which also goes through your ASP.</p>
+      <h3 class="sm">Is your accounting software the same as an ASP?</h3>
+      <p>Not usually. Accounting software creates your invoice. An ASP sends it and reports it.</p>
+      <p>Some software companies are also on the accredited list, including:</p>
+      <ul class="know">
+        <li><b>Zoho Books</b> (Zoho Software Trading LLC)</li>
+        <li><b>TallyPrime</b> (Tally Software Solutions FZCO)</li>
+        <li><b>Wafeq</b> (Wafeq FZ-LLC)</li>
+      </ul>
+      <p>If you use one of these, you can appoint your software company as your ASP.</p>
+      <p>If you use software such as QuickBooks or Excel, you need a separate ASP and a way to send your invoice data to it. This can be a connector or a file upload.</p>
+      <p>Think of your software as the place where the invoice is written, and the ASP as the service that checks, sends and reports it. Being on the list does not mean a product is covered in every plan. For example, TallyPrime needs a version that supports UAE e-invoicing, and Zoho Books needs a suitable paid plan. QuickBooks, Xero, Sage and Odoo do not appear by name on the list, so they connect to an outside ASP. A connector sends the invoice data from your software to the ASP automatically. A file upload means you export the data and upload it yourself, which suits businesses with fewer invoices.</p>
+      <p class="callout"><b>Tip:</b> A PDF sent by email is not an e-invoice in the UAE. You can still send a PDF as a copy, but the official invoice must go through your ASP.</p>
+    </section>
+
+    <section id="do-you-need-an-asp-for-uae-e-invoicing">
+      <h2>Do you need an ASP for UAE e-invoicing?</h2>
+      <p>Yes, if your business sells to other businesses or to government and those transactions are in scope. You need an ASP both to send e-invoices and to receive them.</p>
+      <p>The Ministry requires both the issuer and the recipient of an invoice to appoint an ASP, and each must meet its duties through the ASP it appointed. So the rule is not only for sellers. A business that only buys from in-scope suppliers still needs a way to receive e-invoices once its own phase starts.</p>
+      <h3 class="sm">Who must appoint an ASP?</h3>
+      <p>Businesses with business-to-business (B2B) or business-to-government (B2G) transactions in the UAE must appoint an ASP, unless an exclusion applies.</p>
+      <ul class="know">
+        <li><b>VAT registration doesn't decide it.</b> Businesses that aren't registered for VAT can also be in scope.</li>
+        <li><b>Small businesses are not exempt.</b> Your revenue mainly decides <i>when</i> you must start.</li>
+        <li><b>Free zone businesses are not automatically exempt.</b></li>
+        <li><b>Sales to consumers (B2C) are outside e-invoicing for now.</b></li>
+      </ul>
+      <p>Some activities and transactions are also excluded. Ask your tax adviser if you are not sure about yours.</p>
+      <p>If you are not registered for VAT, you use a Tax Identification Number (TIN) instead of a TRN, and you are still in scope. Your revenue sets your phase: AED 50 million or more comes first, and under AED 50 million comes second. The exclusions are listed in the Ministry's decisions and cover specific cases, such as some government activities and some financial and international transport services. Don't assume you are excluded because you are small, in a free zone or not registered for VAT.</p>
+      <h3 class="sm">Do you need an ASP to receive supplier invoices?</h3>
+      <p>Yes. Once e-invoicing applies to you, your suppliers' e-invoices reach you through your ASP. You appoint one ASP for both sending and receiving.</p>
+      <p>Before you sign, ask whether the provider charges for invoices you receive. Some count them in your invoice limit.</p>
+      <p>When a supplier sends you an e-invoice, their ASP delivers it to your ASP using your Peppol ID. This is your business's address on the Peppol network, and your ASP creates it when you register. If you have no ASP, there is nowhere for the invoice to go. The cost question matters because a provider that counts received invoices can use up your yearly allowance much faster than one that counts only the invoices you send.</p>
+      <h3 class="sm">Do you need an ASP if you use SAP, QuickBooks or Excel?</h3>
+      <p>Yes. Every in-scope business needs an ASP, whatever software it uses. What changes is how you connect.</p>
+      <p>Your software changes the way you connect, and that affects the cost. A software company that is also an ASP removes the need for a second contract and a connector. With other software you appoint an outside ASP and link the two using a connector, an API, middleware or a file upload. Large ERPs such as SAP often need a short integration project. Ask the provider to confirm in writing that it supports your exact software and version.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>What you use</th><th>What you need</th></tr></thead><tbody>
+        <tr><td><a href="/zoho-books">Zoho Books</a>, <a href="/tally">TallyPrime</a> or <a href="/wafeq">Wafeq</a></td><td class="txt">The software company is on the ASP list, so you can appoint it directly</td></tr>
+        <tr><td><a href="/quickbooks-online">QuickBooks Online</a> or <a href="/quickbooks-desktop">Desktop</a></td><td class="txt">A separate ASP and a connector</td></tr>
+        <tr><td><a href="/excel">Excel or no software</a></td><td class="txt">A separate ASP, usually with file upload</td></tr>
+        <tr><td>SAP</td><td class="txt">SAP Middle East &amp; North Africa LLC is on the list. Check whether its service covers your SAP version, or use another ASP that connects to SAP</td></tr>
+        <tr><td>Odoo, Xero, Sage or <a href="/other-software">other software</a></td><td class="txt">Check with your software company, then choose an ASP that connects to it</td></tr>
+      </tbody></table></div>
+      <p class="callout"><b>Not sure where you stand?</b> Write down the name and version of your software and how many invoices you send in a year. You will need both to compare providers.</p>
+    </section>
+
+    <section id="which-providers-are-on-the-uae-e-invoicing-asp-list">
+      <h2>Which providers are on the UAE e-invoicing ASP list?</h2>
+      <p>The Ministry of Finance list has 91 Accredited Service Providers. They are shown below in the Ministry's alphabetical order.</p>
+      <p>You don't need to read all 91 names. The list includes software companies, e-invoicing specialists, accounting and consulting firms, and large technology and telecom companies. Some focus on large enterprises, others on small businesses, and the list does not say which. Use it to confirm that a provider is accredited, then shortlist providers that support your software.</p>
+      <h3 class="sm">How many accredited ASPs are there in the UAE?</h3>
+      <p>There are <b>91 accredited ASPs</b>, as checked on 5 December 2026. The number can change as the Ministry adds providers.</p>
+      <p>Earlier directories showed fewer providers. Our own cost guide listed 86 on 11 November 2026. Since 1 October 2026, Ministerial Decision No. 168 of 2026 has replaced the earlier "pre-approved" stage with direct accreditation, so more providers are being added to the list. Check the Ministry's page again before you sign.</p>
+      <p class="small"><b>List checked on {CHECKED}</b></p>
+      <div class="tablewrap"><table class="asplist"><thead><tr><th>#</th><th>Company name</th><th>Accreditation no.</th><th>Website</th></tr></thead><tbody>
+        <tr><td>1</td><td>Abcore Technology - L.L.C - S.P.C</td><td>127761</td><td>www.abcore.ae</td></tr>
+        <tr><td>2</td><td>Advintek Consulting Services LLC</td><td>196766</td><td>www.einvoice.advintek.ae</td></tr>
+        <tr><td>3</td><td>Amazon Web Services EMEA SARL (Branch)</td><td>165787</td><td>www.aws.amazon.com</td></tr>
+        <tr><td>4</td><td>Ardentax IT Solutions - FZCO</td><td>189050</td><td>www.ardentaxit.tax</td></tr>
+        <tr><td>5</td><td>Avalara Gulf Technologies LLC</td><td>134809</td><td>www.avalara.com</td></tr>
+        <tr><td>6</td><td>Azdan Business Analytics</td><td>147900</td><td>www.azdan.com</td></tr>
+        <tr><td>7</td><td>Azentio Software Orion (Middle East) FZ-LLC</td><td>141846</td><td>www.azentio.com</td></tr>
+        <tr><td>8</td><td>BBIT Accqrate Technology FZCO</td><td>101071</td><td>www.bbit-accqrate.com/ae/en</td></tr>
+        <tr><td>9</td><td>BDO Digital Solutions FZ-LLC</td><td>185520</td><td>www.bdo.ae/en-gb/home</td></tr>
+        <tr><td>10</td><td>Bee Aura Tech FZ LLC</td><td>179804</td><td>www.bauratec.com</td></tr>
+        <tr><td>11</td><td>Casim L.L.C-FZ</td><td>178533</td><td>www.casim.ae</td></tr>
+        <tr><td>12</td><td>Chaturvedi Software House L.L.C</td><td>104596</td><td>www.fincore.solutions</td></tr>
+        <tr><td>13</td><td>Citytech Software DMCC</td><td>164921</td><td>www.citytechme.com</td></tr>
+        <tr><td>14</td><td>Cloud Consulting LLC-FZ (DocFlow)</td><td>181172</td><td>www.docflow.ae</td></tr>
+        <tr><td>15</td><td>Comarch Middle East FZ LLC</td><td>110668</td><td>www.comarch.com/trade-and-services/data-management/e-invoicing/</td></tr>
+        <tr><td>16</td><td>Complyance Electronics L.L.C</td><td>112219</td><td>www.complyance.io</td></tr>
+        <tr><td>17</td><td>Covoro AI – FZCO</td><td>142208</td><td>www.covoro.ai/uae</td></tr>
+        <tr><td>18</td><td>Cygnet Digital IT Solution L.L.C</td><td>101139</td><td>www.cygnet.one</td></tr>
+        <tr><td>19</td><td>Dariba Technologies LLC</td><td>158550</td><td>www.daribatech.com</td></tr>
+        <tr><td>20</td><td>Data Hub Integrated Solutions Moro LLC</td><td>129478</td><td>www.morohub.com/en</td></tr>
+        <tr><td>21</td><td>Defmacro Software DMCC (ClearTax)</td><td>163162</td><td>www.cleartax.com/ae</td></tr>
+        <tr><td>22</td><td>Deloitte &amp; Touche - M E</td><td>123513</td><td>www.deloitte.com/middle-east/en.html</td></tr>
+        <tr><td>23</td><td>Dofort Biztech L.L.C</td><td>187633</td><td>www.doforttech.com</td></tr>
+        <tr><td>24</td><td>DP World Digital GCC FZE</td><td>117846</td><td>www.einvoicing.dpworld.com/home</td></tr>
+        <tr><td>25</td><td>Ecosio Emea Information Technology Services - FZCO</td><td>132670</td><td>www.ecosio.com</td></tr>
+        <tr><td>26</td><td>EDICOM Middle East Services</td><td>102434</td><td>www.edicomgroup.com</td></tr>
+        <tr><td>27</td><td>ELITE COMPUTER SYSTEMS AND SOFTWARE DESIGNING - L.L.C</td><td>125617</td><td>www.eliteitdesign.com</td></tr>
+        <tr><td>28</td><td>EY Consulting LLC</td><td>165308</td><td>www.ey.com/en_gl/services/tax/e-invoicing-solution</td></tr>
+        <tr><td>29</td><td>Flick Network L.L.C</td><td>138271</td><td>www.flick.network/en</td></tr>
+        <tr><td>30</td><td>Focus Softnet</td><td>134577</td><td>www.focussoftnet.com</td></tr>
+        <tr><td>31</td><td>Fonoa Gulf Technology Services LLC</td><td>149104</td><td>www.fonoa.com</td></tr>
+        <tr><td>32</td><td>Fyient Line Technology LLC</td><td>158998</td><td>www.fyient.com</td></tr>
+        <tr><td>33</td><td>Fynamics Techno Solutions – FZCO</td><td>159905</td><td>www.fynamicstax.com/uae</td></tr>
+        <tr><td>34</td><td>Gaambit Global Audit &amp; Advisory Services LLC</td><td>104125</td><td>www.gaambitglobal.com</td></tr>
+        <tr><td>35</td><td>Global Experts of Information Technology Consultants</td><td>160689</td><td>www.global-experts.co.uk</td></tr>
+        <tr><td>36</td><td>GSS Management Consultancy</td><td>167585</td><td>www.gssmcgulf.com</td></tr>
+        <tr><td>37</td><td>Hamt Information Technology L.L.C (EVATRA)</td><td>144576</td><td>www.hlbhamt.com</td></tr>
+        <tr><td>38</td><td>Hamwi Computer Software</td><td>131375</td><td>www.fatorly.com</td></tr>
+        <tr><td>39</td><td>Infinite IT Solutions FZCO</td><td>171157</td><td>www.infinite-it.com</td></tr>
+        <tr><td>40</td><td>Infocus Technologies L.L.C-FZ</td><td>154195</td><td>www.infocustechnologiesllcfz.com</td></tr>
+        <tr><td>41</td><td>Information Dynamics LLC</td><td>187021</td><td>www.infodynamic.net</td></tr>
+        <tr><td>42</td><td>InvoiceNow biz - F.Z.C</td><td>184465</td><td>www.invoicenow.biz</td></tr>
+        <tr><td>43</td><td>InvoiceQ For Information Technology Limited</td><td>114413</td><td>www.ae.invoiceq.com</td></tr>
+        <tr><td>44</td><td>KASA Advisory Services</td><td>153288</td><td>www.kasaadvisory.com</td></tr>
+        <tr><td>45</td><td>KGRN Chartered Accountants</td><td>120915</td><td>www.kgrnaudit.com</td></tr>
+        <tr><td>46</td><td>KPI Suitetech DMCC</td><td>142349</td><td>www.kpi.co</td></tr>
+        <tr><td>47</td><td>LightIdea Information Technology L.L.C</td><td>111062</td><td>www.lightidea.org</td></tr>
+        <tr><td>48</td><td>Mac &amp; Ross Chartered Accountants LLC</td><td>130476</td><td>www.macnross.com</td></tr>
+        <tr><td>49</td><td>Marmin AI Software Design LLC</td><td>160945</td><td>www.marmin.ai</td></tr>
+        <tr><td>50</td><td>MARS IT Solutions LLC</td><td>104786</td><td>www.marsgroup.ae</td></tr>
+        <tr><td>51</td><td>McBitss Technologies CO LLC SOC</td><td>143578</td><td>www.mcbitss.com</td></tr>
+        <tr><td>52</td><td>Microvista Technologies LLC</td><td>157529</td><td>www.microvistatech.com/e-invoicing-in-uae</td></tr>
+        <tr><td>53</td><td>Moore JFC Consulting LLC</td><td>158006</td><td>www.moorejfcgroup.com</td></tr>
+        <tr><td>54</td><td>Namiri Technology Services L.L.C</td><td>104802</td><td>www.digitax.tech</td></tr>
+        <tr><td>55</td><td>New Age Software Limited</td><td>100511</td><td>www.newage-global.com</td></tr>
+        <tr><td>56</td><td>Osmena Information Technology L.L.C</td><td>147777</td><td>www.aiverix.ae</td></tr>
+        <tr><td>57</td><td>Orchida Soft Computer Systems LLC</td><td>194498</td><td>www.orchidatax.com/country-compliance/uae/</td></tr>
+        <tr><td>58</td><td>Oxinus Holding Limited</td><td>198978</td><td>www.oxinus.holdings</td></tr>
+        <tr><td>59</td><td>PACT Software Services LLC</td><td>129353</td><td>www.pactsoft.com</td></tr>
+        <tr><td>60</td><td>Pagero Gulf FZ-LLC</td><td>153759</td><td>www.pagero.com</td></tr>
+        <tr><td>61</td><td>Platform ACube Technologies LLC (A-Cube)</td><td>188961</td><td>www.acubeapi.com/en/uae</td></tr>
+        <tr><td>62</td><td>Qvalia Technologies</td><td>193458</td><td>www.qvalia.com</td></tr>
+        <tr><td>63</td><td>Ravera EInvoicing Services - FZCO</td><td>199307</td><td>www.ravera.ae</td></tr>
+        <tr><td>64</td><td>Resilience Tax Consultant LLC</td><td>197640</td><td>www.resilienceuae.com</td></tr>
+        <tr><td>65</td><td>RTC Novatech Solutions</td><td>139410</td><td>www.rtcsuite.com</td></tr>
+        <tr><td>66</td><td>SAP Middle East &amp; North Africa LLC</td><td>197202</td><td>www.sap.com/index.html</td></tr>
+        <tr><td>67</td><td>Samsotech LLC</td><td>192161</td><td>www.samsotech-id.com</td></tr>
+        <tr><td>68</td><td>Skill Quotient Technologies</td><td>193219</td><td>www.skillquotientgroup.com</td></tr>
+        <tr><td>69</td><td>SNB Accounting Management &amp; Tax Consultancy LLC</td><td>192393</td><td>www.snbconsulting.ae</td></tr>
+        <tr><td>70</td><td>Spendconsole FZ LLC</td><td>152306</td><td>www.spendconsole.ai</td></tr>
+        <tr><td>71</td><td>SunTec (Xelerate) Business Solutions DMCC</td><td>180240</td><td>www.suntecgroup.com/suntec-e-invoicing</td></tr>
+        <tr><td>72</td><td>Suntech Business Solutions DMCC</td><td>106799</td><td>www.suntech-global.com/</td></tr>
+        <tr><td>73</td><td>Tally Software Solutions FZCO</td><td>162503</td><td>www.tallysolutions.com</td></tr>
+        <tr><td>74</td><td>TAXILLA FINOPS 360 – FZCO</td><td>128546</td><td>www.taxilla.com</td></tr>
+        <tr><td>75</td><td>Tax Star L.L.C-FZ</td><td>175257</td><td>www.taxstar.app</td></tr>
+        <tr><td>76</td><td>Taxlabs.ai</td><td>166926</td><td>www.taxlab.ai</td></tr>
+        <tr><td>77</td><td>Techventures Information Technology Services</td><td>105700</td><td>www.techventuresglobal.com</td></tr>
+        <tr><td>78</td><td>TronStride FZC</td><td>182493</td><td>www.tronstride.com</td></tr>
+        <tr><td>79</td><td>UHY James Advisory LLC</td><td>148957</td><td>www.uhy-ae.com</td></tr>
+        <tr><td>80</td><td>Unified SSK Information Technology L.L.C</td><td>163006</td><td>www.unifiedssk.com</td></tr>
+        <tr><td>81</td><td>UTC Information Technology Network Services Co. L.L.C.</td><td>185561</td><td>www.eand.com/en/etisalat-enterprise.html</td></tr>
+        <tr><td>82</td><td>VATit Consultant Gulf Ltd</td><td>106062</td><td>www.eezi.io</td></tr>
+        <tr><td>83</td><td>Veutel International FZC LLC</td><td>149302</td><td>www.veutel.com</td></tr>
+        <tr><td>84</td><td>Victorian Fin Technology L.L.C</td><td>126326</td><td>www.victorianuae.com</td></tr>
+        <tr><td>85</td><td>Vostok Trading LLC</td><td>194753</td><td>www.vostok.ae</td></tr>
+        <tr><td>86</td><td>Wafeq FZ-LLC</td><td>129932</td><td>www.wafeq.com/en-ae</td></tr>
+        <tr><td>87</td><td>Web Masters LLC</td><td>169664</td><td>www.webmasterstech.com</td></tr>
+        <tr><td>88</td><td>Webtel Technologies solutions- FZCO</td><td>133108</td><td>www.webtel.in</td></tr>
+        <tr><td>89</td><td>Young Global Technologies L.L.C-FZ</td><td>193284</td><td>www.youngglobal.co</td></tr>
+        <tr><td>90</td><td>Zennovate IT Solutions</td><td>116145</td><td>www.zennovatesystems.com</td></tr>
+        <tr><td>91</td><td>Zoho Software Trading LLC</td><td>121988</td><td>www.zoho.com</td></tr>
+      </tbody></table></div>
+      <p class="small">Source: <a href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/" target="_blank" rel="noopener">UAE Ministry of Finance list of eInvoicing Accredited Service Providers</a>. Checked on 5 December 2026. Being listed here is not a recommendation.</p>
+      <h3 class="sm">How do you check if an ASP is accredited?</h3>
+      <ol class="olist">
+        <li>Open the Ministry of Finance list.</li>
+        <li>Search for the provider's <b>legal company name</b>, which may differ from its brand name.</li>
+        <li>Match the accreditation number with the one the provider gives you.</li>
+        <li>Check again on the day you sign.</li>
+      </ol>
+      <p>If a seller isn't on the list, ask which accredited provider handles your invoices.</p>
+      <p>The legal name matters because a brand you know may belong to a different company. Some sellers resell an accredited provider's service under their own name. That is fine, but you should know who the accredited company is, because that is the name you select on EmaraTax. Save a screenshot or a note of the date you checked, together with the accreditation number, in your contract file.</p>
+      <h3 class="sm">Which accounting software companies are also ASPs?</h3>
+      <p>Zoho (Zoho Books), Tally (TallyPrime) and Wafeq are on the list. So are some business software companies, such as SAP and Focus Softnet. Being listed doesn't mean every product or version is covered, so confirm yours in writing.</p>
+      <p>Appointing your software company as your ASP can be the simplest route, because the connection is built in and you deal with one supplier. The price and the plan you need still depend on the software company's terms, so read them before you decide. Software that is not on the list, such as QuickBooks, needs an outside ASP.</p>
+    </section>
+
+    <section id="how-do-you-choose-the-best-asp-for-your-business">
+      <h2>How do you choose the best ASP for your business?</h2>
+      <p>First confirm the provider is on the Ministry's list. Then choose the one that connects to your software, handles your volume, supports you well and has a clear total price. No single ASP is best for everyone.</p>
+      <p>The Ministry has published guidance on selecting an ASP. It points to integration with your systems, support, data security and pricing as the main points to assess. A practical way to apply this is to follow four steps: pick the providers that support your software, count your yearly invoices, send the same questions to three of them, and ask each to show a test with your own sample invoice. The one that passes the test, answers clearly and gives a transparent price is usually the best choice.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>If this is you</th><th>Look for</th></tr></thead><tbody>
+        <tr><td>You use Zoho Books, TallyPrime or Wafeq</td><td class="txt">Your software company's own ASP service first</td></tr>
+        <tr><td>You use QuickBooks or another outside software</td><td class="txt">A working connector for your exact version</td></tr>
+        <tr><td>You have no software, or use Excel</td><td class="txt">A simple file upload and help with errors</td></tr>
+        <tr><td>You use a large ERP, such as SAP or Oracle</td><td class="txt">Proven integration projects with your ERP</td></tr>
+        <tr><td>You have a small budget and few invoices</td><td class="txt">A low yearly cost, not only a low price per invoice</td></tr>
+      </tbody></table></div>
+      <h3 class="sm">Does the ASP connect with your ERP or accounting software?</h3>
+      <p>Ask for proof, not just "yes". Check that the connection works with your software name, version and any custom fields. It should handle sales invoices, credit notes and the invoices you receive.</p>
+      <p>Ask to see a demo using a sample of your own invoice.</p>
+      <p>Providers connect to software in different ways: a ready-made connector, an API, a file upload or a custom integration. Ask which one yours would use, who builds it and who keeps it working when your software updates. A ready-made connector for your exact version is normally faster and cheaper than a custom one. Check that it covers purchase invoices as well as sales invoices, because you need to receive e-invoices too.</p>
+      <h3 class="sm">How does the integration process work?</h3>
+      <p>Integration links your software to the ASP so invoice data can move between them. It usually follows these steps:</p>
+      <ol class="olist">
+        <li><b>Review:</b> the provider checks your software and invoice data.</li>
+        <li><b>Mapping:</b> your fields are matched to the PINT AE fields.</li>
+        <li><b>Connection:</b> by connector, API or file upload.</li>
+        <li><b>Testing:</b> sample invoices are sent and errors are fixed.</li>
+        <li><b>Go-live:</b> real invoices start moving through the ASP.</li>
+      </ol>
+      <p>Ask how long each step takes and who does the work.</p>
+      <p>Data mapping and cleaning usually take more time than the technical connection. This is because the ASP can only send what your software holds, so missing customer TRNs or unclear tax codes must be fixed first. A good provider gives you a written plan with a named contact, a test period and a go-live date. Make sure you know which tasks are yours and which are theirs.</p>
+      <h3 class="sm">What support should an ASP provide?</h3>
+      <p>Your ASP should help you quickly when an invoice is rejected. Before signing, ask:</p>
+      <ul class="know">
+        <li>Who fixes rejected invoices, you or them?</li>
+        <li>What are the support hours and languages?</li>
+        <li>How fast do they reply to urgent problems?</li>
+        <li>Is support their own team or another company?</li>
+        <li>Is training included?</li>
+      </ul>
+      <p>Support matters most in the first weeks, when real invoices start to be rejected for small data errors. It also matters near the deadlines, when many businesses are onboarding at the same time and slow replies can put your go-live date at risk. Ask for the response times in writing and check whether support is in-house or handled by another company.</p>
+      <h3 class="sm">How does an ASP keep your invoice data secure?</h3>
+      <p>Accredited providers must meet the Ministry's information security requirements. You should still ask:</p>
+      <ul class="know">
+        <li>Where is your invoice data stored?</li>
+        <li>Who can see it?</li>
+        <li>How long is it kept, and can you download it?</li>
+        <li>What happens to your data if you leave?</li>
+      </ul>
+      <p>The Ministry's selection guidance asks businesses to find out where e-invoicing data is stored, whether in the UAE or overseas. Your invoices are tax records, so you also need to know how long the provider keeps them and whether you can export them. Ask about this before signing, not when you want to leave.</p>
+      <h3 class="sm">Can the ASP handle your invoice volume and branches?</h3>
+      <p>Count your yearly sales invoices and credit notes, then add room for growth. Tell the provider about your busiest month, branches, companies and foreign currencies.</p>
+      <p>If you are in a VAT group, ask how each company will be set up and charged.</p>
+      <p>Volume affects both the price and the plan you need. Give the provider your yearly invoice count and credit notes, your busiest month and any growth you expect. Ask what happens when you go above your limit. If you have several companies, branches or currencies, ask how each one is set up, because each entity in a VAT group needs its own connection through an ASP.</p>
+    </section>
+
+    <section id="how-much-does-an-asp-cost-in-the-uae">
+      <h2>How much does an ASP cost in the UAE?</h2>
+      <p>The cost depends on your software, your invoice count and how much setup help you need. Compare the total for the first year and for each later year, not just the price per invoice.</p>
+      <p>A low price per invoice can hide high setup or renewal fees. For example, an ASP charging AED 1 per invoice plus AED 3,000 for setup costs AED 3,500 in the first year for 500 invoices. An ASP charging AED 3 per invoice with no setup fee costs AED 1,500. The first looks cheaper per invoice but costs more at this volume. This is an illustration only, not a real quote.</p>
+      <h3 class="sm">What pricing models do ASPs use?</h3>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Model</th><th>How you pay</th><th>Check this</th></tr></thead><tbody>
+        <tr><td>Per invoice</td><td class="txt">A fee for each invoice</td><td class="txt">Do received invoices count?</td></tr>
+        <tr><td>Invoice packs</td><td class="txt">Prepaid bundles</td><td class="txt">Do unused invoices expire?</td></tr>
+        <tr><td>Yearly plan</td><td class="txt">A fixed fee up to a limit</td><td class="txt">What happens above the limit?</td></tr>
+        <tr><td>Included in software</td><td class="txt">Part of your software plan</td><td class="txt">Which plan do you need?</td></tr>
+        <tr><td>Custom quote</td><td class="txt">Priced for your system</td><td class="txt">What is left out?</td></tr>
+      </tbody></table></div>
+      <p>Per-invoice pricing suits businesses with few or irregular invoices. Packs and yearly plans give a predictable cost, but you should check what happens when the pack or limit runs out. When e-invoicing is included in your software plan, the cost can be very low, but you may need a higher plan. A custom quote is common for ERPs and larger businesses, so ask for a written list of what is and isn't included.</p>
+      <p>Here is what <b>einvoicecost.ae</b> charges for {N0} invoices a year, in AED, excluding 5% VAT:</p>
+      <div class="tablewrap"><table class="narrow"><thead><tr><th>Your software</th><th>First year</th><th>Each year after</th></tr></thead><tbody>
+        {priceRows.map((r) => <tr><td>{r.name}</td><td>{r.first}</td><td>{r.after}</td></tr>)}
+      </tbody></table></div>
+      <p>For Zoho Books, TallyPrime and Wafeq, there is no outside ASP fee. You pay your software company under its own terms, and our optional setup is {aed(P.help)}, one time.</p>
+      <p>The first-year price is the total of several one-time and yearly items: ASP registration and onboarding, setup, a connector where one is needed, a yearly platform fee and the e-invoicing fee. The connector is the main reason QuickBooks costs more than Excel, because Excel invoices are uploaded and need no connector. From the second year you pay only the platform fee and the e-invoicing fee. Above {N0} invoices a year, you pay for your exact invoice count with no brackets or slabs, and received supplier invoices are not counted.</p>
+      <p>See the <a href="/blog/uae-e-invoicing-cost">full UAE e-invoicing cost guide</a> for other invoice counts.</p>
+      <h3 class="sm">Are there free UAE e-invoicing options?</h3>
+      <p>Partly. Accredited providers must offer each end user <b>100 free e-invoice exchange and reporting services a year</b>. This may not cover setup, connectors, software plans or other fees.</p>
+      <p>The 100 free invoices are a minimum commitment that accredited providers make under the Ministry's accreditation rules. They don't make the whole service free. Setup, connectors, your software plan and renewal fees can still apply. Some software already includes e-invoicing in its price. At the time of writing, Wafeq includes it in its paid plans, TallyPrime does not charge for it with an active TSS subscription, and Zoho Books sells packs with the first 100 free. Check each provider's current terms, because these can change.</p>
+      <p>Ask each provider:</p>
+      <ul class="know">
+        <li>How are the 100 free invoices applied to your quote?</li>
+        <li>Do received invoices use up the free number?</li>
+        <li>What do you pay from invoice 101?</li>
+      </ul>
+      <h3 class="sm">What hidden fees should you check?</h3>
+      <ul class="know">
+        <li>Registration or onboarding fee</li>
+        <li>Setup, data mapping and connector fees</li>
+        <li>Yearly platform or renewal fee</li>
+        <li>Charges for extra invoices, users, companies or branches</li>
+        <li>Support, training and change requests</li>
+        <li>Software upgrade needed to connect</li>
+        <li>Fees to download your data or leave</li>
+        <li>5% VAT on top of the quoted price</li>
+      </ul>
+      <p>The three fees that surprise people most are the connector, the yearly renewal and the cost of leaving. Ask for one written quote that shows the first year and later years separately, and states whether VAT is included. A provider that is open about these items is usually easier to work with once your invoices are live.</p>
+    </section>
+
+    <section id="what-questions-should-you-ask-an-asp-before-signing">
+      <h2>What questions should you ask an ASP before signing?</h2>
+      <p>Ask about accreditation, software connection, price, support and how you can leave. Send the same questions to at least three providers, and get the answers in writing.</p>
+      <p>Sending identical questions makes the answers comparable, so you compare facts rather than sales pitches. Put each provider's answers in one sheet, and mark any that are vague or missing. Vague answers on price, support or exit terms are a signal to ask again before you sign.</p>
+      <ol class="olist">
+        <li><b>What is your legal company name and accreditation number?</b> Match both with the Ministry of Finance list.</li>
+        <li><b>Have you connected my software and version before?</b> Ask for a demo or a reference from a similar business.</li>
+        <li><b>What is my total price for the first year and each later year?</b> Ask for every fee in one quote.</li>
+        <li><b>What counts as an invoice?</b> Check credit notes, received invoices and rejected invoices that are sent again.</li>
+        <li><b>How do you apply the 100 free e-invoices each year?</b></li>
+        <li><b>Who prepares and maps my invoice data?</b> Find out what your team must do.</li>
+        <li><b>How long will setup take?</b> Ask for dates for testing and go-live.</li>
+        <li><b>Who fixes rejected invoices, and how fast?</b></li>
+        <li><b>Where is my data stored, and for how long?</b></li>
+        <li><b>How do I cancel or move to another ASP?</b> Check notice periods, automatic renewal, exit fees and how you get your data back.</li>
+      </ol>
+      <p>If you only have time for three questions, ask numbers 1, 3 and 10. The first confirms the provider is accredited. The third gives you the full price. The tenth shows how easy it will be to leave if the service does not work for you. Everything else can be tested during the demo.</p>
+      <h3 class="sm">What warning signs should you watch for?</h3>
+      <p>Think twice if a provider:</p>
+      <ul class="know">
+        <li>Can't name the accredited company behind its service</li>
+        <li>Gives a price without asking about your software or invoice count</li>
+        <li>Won't show how a rejected invoice is handled</li>
+        <li>Leaves setup, connector or renewal fees out of the quote</li>
+        <li>Pushes you to sign before you have seen the contract terms</li>
+      </ul>
+      <p>None of these signs proves a provider is bad, but each one is a reason to ask more questions. A good provider will show how it handles a rejected invoice, give a quote based on your actual volume and let you read the terms before you commit.</p>
+      <p class="callout"><b>Tip:</b> Put the answers side by side in one sheet. It is much easier to compare total cost and support that way.</p>
+    </section>
+
+    <section id="how-do-you-appoint-an-asp-on-emaratax">
+      <h2>How do you appoint an ASP on EmaraTax?</h2>
+      <p>First agree terms with your chosen ASP, then appoint it in EmaraTax, the Federal Tax Authority's online portal. Your ASP then completes onboarding, connects your system and tests it with you.</p>
+      <p>Signing the contract and appointing the ASP are two separate steps. The contract is the commercial agreement. The appointment is made in EmaraTax and links the ASP to your business's TIN. You can appoint only one ASP at a time, and it handles both the invoices you send and the ones you receive. Your ASP then registers your Peppol ID, which is your address on the network and is based on your TIN.</p>
+      <ol class="olist">
+        <li><b>Choose your ASP</b> and sign its agreement.</li>
+        <li><b>Log in to EmaraTax</b> and open the correct business profile.</li>
+        <li><b>Go to the e-invoicing section</b> and choose the option to appoint a service provider.</li>
+        <li><b>Select your ASP</b> by its legal company name.</li>
+        <li><b>Verify and submit</b>, following the on-screen steps.</li>
+        <li><b>Complete onboarding with your ASP</b>, which sets up your Peppol ID.</li>
+      </ol>
+      <p>Some software, such as TallyPrime, starts this process from inside the program. Screens can differ or change, so follow your ASP's current instructions.</p>
+      <p>The names of the menus on EmaraTax can change, so use the steps your ASP gives you as the main guide. Some providers send you an email or a one-time code during verification. Have the registered email or phone ready, because the person who owns the EmaraTax account usually has to approve the appointment.</p>
+      <h3 class="sm">What should you prepare before onboarding?</h3>
+      <ul class="know">
+        <li>EmaraTax login, and access to the registered email or phone for verification</li>
+        <li>Your Tax Identification Number (TIN) and, if registered, your VAT TRN</li>
+        <li>Legal business name and address, as on your trade licence</li>
+        <li>Your software name and version</li>
+        <li>Yearly invoice and credit note count</li>
+        <li>A named person in your team to manage setup</li>
+      </ul>
+      <p>Having these items ready avoids delays. The most common hold-ups are an EmaraTax account that nobody can log in to and company details that don't match the trade licence. If your accountant manages your tax account, tell them early so they can approve the appointment on time.</p>
+      <h3 class="sm">How do you get your ERP ready for e-invoicing?</h3>
+      <p>Clean your data before you connect. Missing or wrong details can cause invoices to be rejected.</p>
+      <ul class="know">
+        <li><b>Your company:</b> legal name, address, TIN and TRN</li>
+        <li><b>Customers and suppliers:</b> legal name, TRN or tax ID, full address</li>
+        <li><b>Items:</b> clear description, unit and VAT category</li>
+        <li><b>Invoices:</b> unique numbers, correct currency and totals</li>
+        <li><b>Credit notes:</b> linked to the original invoice</li>
+      </ul>
+      <p>Also check whether your software needs an upgrade or a connector.</p>
+      <p>Customer data is the most common problem. Every customer needs a verified TRN or tax ID, a legal name and a full address. Every item needs a tax category, such as standard rated, zero-rated, exempt, out of scope or reverse charge, and a clear unit. Run a report of customers and items with blank fields and fix them before the connection is built. This is far quicker than fixing rejected invoices one at a time.</p>
+      <h3 class="sm">How should you test before go-live?</h3>
+      <p>Test with real examples from your business, not only a simple invoice.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Test</th><th>What to confirm</th></tr></thead><tbody>
+        <tr><td>Standard tax invoice</td><td class="txt">It is accepted and delivered</td></tr>
+        <tr><td>Credit note</td><td class="txt">It links to the original invoice</td></tr>
+        <tr><td>Zero-rated or foreign currency invoice, if you use them</td><td class="txt">Tax and totals are correct</td></tr>
+        <tr><td>Invoice with an error</td><td class="txt">You see why it failed and how to fix it</td></tr>
+        <tr><td>Supplier invoice</td><td class="txt">It reaches your system</td></tr>
+      </tbody></table></div>
+      <p>Don't wait until the week before your go-live date.</p>
+      <p>Ask the provider for a test environment, often called a sandbox, so you can send test invoices without affecting real customers. Include your finance team in the testing, because they will be the ones handling rejections after go-live. Keep a record of the tests you ran and the results. If a test fails, fix the data in your software, not only in the one invoice, so the error doesn't return.</p>
+    </section>
+
+    <section id="when-is-the-deadline-to-appoint-an-asp">
+      <h2>When is the deadline to appoint an ASP?</h2>
+      <p>The date depends on your annual revenue and type of organisation.</p>
+      <div class="tablewrap"><table class="text"><thead><tr><th>Who</th><th>Appoint an ASP by</th><th>E-invoicing starts</th></tr></thead><tbody>
+        <tr><td>Revenue of AED 50 million or more</td><td class="txt">30 October 2026 (passed)</td><td class="txt">1 January 2027</td></tr>
+        <tr><td>Revenue under AED 50 million</td><td class="txt"><b>31 March 2027</b></td><td class="txt"><b>1 July 2027</b></td></tr>
+        <tr><td>Government entities</td><td class="txt">31 March 2027</td><td class="txt">1 October 2027</td></tr>
+      </tbody></table></div>
+      <p>The appointment date and the go-live date are not the same. You must have an ASP by the first date, but you can use the time before go-live to connect your software and test. Businesses that are ready earlier can start e-invoicing voluntarily, since the pilot phase began on 1 July 2026.</p>
+      <h3 class="sm">When must businesses under AED 50 million appoint one?</h3>
+      <p>By <b>31 March 2027</b>, with e-invoicing starting on <b>1 July 2027</b>. Start early, so you have time to clean data, connect your software and test.</p>
+      <p>Work back from the deadline. For example, you could choose your ASP by January 2027, appoint it and begin setup in February, and finish testing in March. Many businesses will be looking for providers near the deadline, so early starters will find it easier to get a demo and a place in the setup queue.</p>
+      <h3 class="sm">What if your revenue is AED 50 million or more?</h3>
+      <p>Your appointment date was 30 October 2026, and you go live on 1 January 2027. If you haven't appointed an ASP, do it now and ask your tax adviser about penalties.</p>
+      <p>The 30 October 2026 appointment date has passed, but the go-live date of 1 January 2027 has not. Appoint a provider as soon as you can, because setup and testing still take time. A provider with a ready connector for your software can be faster than a custom project.</p>
+      <h3 class="sm">What is the penalty for appointing late?</h3>
+      <p>The penalty is <b>AED 5,000 for each month</b> of delay. After your mandatory start date, an invoice not issued and sent electronically can cost AED 100, up to AED 5,000 a month.</p>
+      <p>So there are two different penalties. The first applies if you don't appoint an ASP on time. The second applies after your go-live date, to each in-scope invoice that is not issued and sent electronically. Credit notes have their own limit. For the exact rules, read the Cabinet Decision on violations and penalties for e-invoicing, or ask your tax adviser.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary>{f.p.map((t) => <p>{t}</p>)}</details>)}
+      </div>
+    </section>
+
+    <section class="final">
+      <div><h2>Choose your ASP with confidence</h2><p class="sub">Start with your software and invoice count, shortlist three providers and compare their written answers. <b>Need help?</b> Message us with your software name and yearly invoice count.</p></div>
+      <a class="btn-wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener">WhatsApp einvoicecost.ae on +971 50 875 9256</a>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="srclist">
+        <li><a href="https://mof.gov.ae/en/about-us/initiatives/einvoicing/einvoicing-accredited-service-providers-asps/" target="_blank" rel="noopener">UAE Ministry of Finance: eInvoicing Accredited Service Providers</a></li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/" target="_blank" rel="noopener">UAE Ministry of Finance: targeted amendments to eInvoicing decisions</a></li>
+        <li><a href="https://mof.gov.ae/en/news/ministry-of-finance-issues-decision-on-accreditation-of-einvoicing-service-providers-under-updated-regulatory-framework/" target="_blank" rel="noopener">UAE Ministry of Finance: Decision No. 168 of 2026 on accreditation</a></li>
+        <li><a href="https://mof.gov.ae/wp-content/uploads/2026/02/Considerations-for-selecting-an-Accredited-Service-Provider_V-1.0-23Feb2024.pdf" target="_blank" rel="noopener">UAE Ministry of Finance: Considerations for selecting an Accredited Service Provider</a></li>
+      </ul>
+      <p class="small">Prices and rules checked on 5 December 2026. We update this page when they change.</p>
+    </section>
+
+    <RelatedGuides current="uae-e-invoicing-asp-list" />
+
+    <SiteFooter />
+  </main>
+</BaseLayout>

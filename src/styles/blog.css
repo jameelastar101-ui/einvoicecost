@@ -29,3 +29,7 @@
 .srclist{margin:16px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 .blog .faq details p{max-width:72ch}
 @media (max-width:640px){.toc ol{grid-template-columns:minmax(0,1fr)}}
+/* ASP list post: text tables wrap; the long provider list stays on one line per row and scrolls sideways. */
+.blog .tablewrap table.text th,.blog .tablewrap table.text td{text-align:left;white-space:normal;vertical-align:top}
+.blog .tablewrap table.asplist{min-width:760px;font-size:14px}
+.blog .tablewrap table.asplist th,.blog .tablewrap table.asplist td{text-align:left;padding:8px 12px}
